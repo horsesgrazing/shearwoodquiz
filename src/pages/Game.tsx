@@ -276,7 +276,7 @@ const Game = () => {
           {!showResult && !alreadyAnswered && (
             <GameTimer 
               questionIndex={gameState.current_question_index}
-              duration={10}
+              duration={isMusicRound ? 20 : 10}
               disabled={showResult || alreadyAnswered}
             />
           )}
