@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import { isImageAvatar } from '@/data/players';
 
 interface PlayerCardProps {
   name: string;
@@ -8,6 +9,8 @@ interface PlayerCardProps {
 }
 
 export const PlayerCard = ({ name, avatar, onClick, isHost }: PlayerCardProps) => {
+  const hasImage = isImageAvatar(avatar);
+
   return (
     <button
       onClick={onClick}
@@ -19,9 +22,19 @@ export const PlayerCard = ({ name, avatar, onClick, isHost }: PlayerCardProps) =
         isHost && "border-accent/50 glow-gold"
       )}
     >
-      <span className="text-4xl mb-2 animate-float" style={{ animationDelay: `${Math.random()}s` }}>
-        {avatar}
-      </span>
+      {hasImage ? (
+        <div className="w-16 h-16 mb-2 rounded-full overflow-hidden border-2 border-primary/30 shadow-lg">
+          <img 
+            src={avatar} 
+            alt={name} 
+            className="w-full h-full object-cover"
+          />
+        </div>
+      ) : (
+        <span className="text-4xl mb-2 animate-float" style={{ animationDelay: `${Math.random()}s` }}>
+          {avatar}
+        </span>
+      )}
       <span className={cn(
         "font-semibold text-base",
         isHost ? "text-gradient-gold" : "text-foreground"

@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { usePlayerContext } from '@/contexts/PlayerContext';
+import { isImageAvatar } from '@/data/players';
 
 interface Player {
   id: string;
@@ -28,6 +29,20 @@ export const LeaderboardTable = ({ players, compact = false }: LeaderboardTableP
     if (rank === 2) return "text-silver";
     if (rank === 3) return "text-bronze";
     return "text-muted-foreground";
+  };
+
+  const renderAvatar = (avatar: string | null) => {
+    if (!avatar) return <span className="text-2xl">🎄</span>;
+    
+    if (isImageAvatar(avatar)) {
+      return (
+        <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/30 shadow-md">
+          <img src={avatar} alt="" className="w-full h-full object-cover" />
+        </div>
+      );
+    }
+    
+    return <span className="text-2xl">{avatar}</span>;
   };
 
   if (players.length === 0) {
@@ -61,7 +76,7 @@ export const LeaderboardTable = ({ players, compact = false }: LeaderboardTableP
             )}>
               {getRankIcon(rank)}
             </span>
-            <span className="text-2xl">{player.avatar || "🎄"}</span>
+            {renderAvatar(player.avatar)}
             <span className={cn(
               "flex-1 font-medium text-sm",
               isCurrentPlayer ? "text-foreground" : "text-foreground/90"
