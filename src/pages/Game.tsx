@@ -4,9 +4,10 @@ import { usePlayerContext } from '@/contexts/PlayerContext';
 import { useGameState } from '@/hooks/useGameState';
 import { usePlayer } from '@/hooks/usePlayer';
 import { useLeaderboard } from '@/hooks/useLeaderboard';
-import { questions } from '@/data/questions';
+import { questions, getMainQuestions } from '@/data/questions';
 import { isHost } from '@/data/players';
 import { AnswerButton } from '@/components/AnswerButton';
+import { MusicRoundInput } from '@/components/MusicRoundInput';
 import { QuizHeader } from '@/components/QuizHeader';
 import { BottomNav } from '@/components/BottomNav';
 import { Button } from '@/components/ui/button';
@@ -17,7 +18,7 @@ const Game = () => {
   const navigate = useNavigate();
   const { currentPlayer } = usePlayerContext();
   const { gameState, loading: gameLoading } = useGameState();
-  const { hasAnsweredQuestion, getAnswer, submitAnswer } = usePlayer(currentPlayer);
+  const { hasAnsweredQuestion, getAnswer, submitAnswer, submitMusicAnswer } = usePlayer(currentPlayer);
   const { getPlayerRank, getPlayerScore } = useLeaderboard();
   
   const [selectedOption, setSelectedOption] = useState<'A' | 'B' | 'C' | 'D' | null>(null);
@@ -25,6 +26,9 @@ const Game = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [waitingForNext, setWaitingForNext] = useState(false);
   const [lastQuestionIndex, setLastQuestionIndex] = useState(-1);
+  const [musicSubmission, setMusicSubmission] = useState<{ artist: string; year: number } | null>(null);
+
+  const mainQuestions = getMainQuestions();
 
   useEffect(() => {
     if (!currentPlayer) {
@@ -41,8 +45,9 @@ const Game = () => {
       setSelectedOption(null);
       setShowResult(false);
       setWaitingForNext(false);
+      setMusicSubmission(null);
       
-      const currentQuestion = questions[gameState.current_question_index];
+      const currentQuestion = mainQuestions[gameState.current_question_index];
       if (currentQuestion && hasAnsweredQuestion(currentQuestion.id)) {
         const existingAnswer = getAnswer(currentQuestion.id);
         if (existingAnswer) {
@@ -51,7 +56,7 @@ const Game = () => {
         }
       }
     }
-  }, [gameState?.current_question_index, lastQuestionIndex, hasAnsweredQuestion, getAnswer]);
+  }, [gameState?.current_question_index, lastQuestionIndex, hasAnsweredQuestion, getAnswer, mainQuestions]);
 
   if (gameLoading || !gameState) {
     return (
@@ -156,7 +161,7 @@ const Game = () => {
     );
   }
 
-  const currentQuestion = questions[gameState.current_question_index];
+  const currentQuestion = mainQuestions[gameState.current_question_index];
   if (!currentQuestion) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
@@ -191,11 +196,40 @@ const Game = () => {
     }
   };
 
+  const handleMusicSubmit = async (artistGuess: string, yearGuess: number) => {
+    if (isSubmitting) return;
+    
+    setIsSubmitting(true);
+    setMusicSubmission({ artist: artistGuess, year: yearGuess });
+    
+    try {
+      const points = await submitMusicAnswer(currentQuestion.id, artistGuess, yearGuess);
+      setShowResult(true);
+      
+      if (points > 0) {
+        confetti({
+          particleCount: points === 2 ? 150 : 80,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#22c55e', '#f59e0b', '#ef4444', '#ffffff']
+        });
+        toast.success(`${points === 2 ? 'Perfect! Both correct!' : 'Partial correct!'} +${points} points 🎉`);
+      } else {
+        toast.error('Unlucky! 😅');
+      }
+    } catch (error) {
+      toast.error('Failed to submit answer');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   const handleNextClick = () => {
     setWaitingForNext(true);
   };
 
   const alreadyAnswered = hasAnsweredQuestion(currentQuestion.id);
+  const isMusicRound = currentQuestion.type === 'music';
 
   return (
     <div className="min-h-screen bg-background bg-holly-pattern pb-28">
@@ -209,7 +243,7 @@ const Game = () => {
               {currentQuestion.round}
             </span>
             <span className="text-xs text-muted-foreground font-medium">
-              Q{gameState.current_question_index + 1}/{questions.length}
+              Q{gameState.current_question_index + 1}/{mainQuestions.length}
             </span>
           </div>
           <h2 className="font-display font-bold text-xl text-foreground leading-snug">
@@ -217,45 +251,26 @@ const Game = () => {
           </h2>
         </div>
 
-        {/* Answer Options */}
-        <div className="space-y-3 mb-5">
-          {(['A', 'B', 'C', 'D'] as const).map((option) => (
-            <AnswerButton
-              key={option}
-              option={option}
-              text={currentQuestion.options[option]}
-              selected={selectedOption === option}
-              disabled={showResult || alreadyAnswered}
-              isCorrect={currentQuestion.correctOption === option}
-              showResult={showResult}
-              onClick={() => !showResult && !alreadyAnswered && setSelectedOption(option)}
-            />
-          ))}
-        </div>
-
-        {/* Submit or Next Button */}
-        {!showResult && !alreadyAnswered ? (
-          <Button
-            onClick={handleSubmit}
-            disabled={!selectedOption || isSubmitting}
-            className="w-full h-14 text-base font-semibold btn-christmas-red rounded-xl"
-          >
-            {isSubmitting ? 'Submitting...' : '🔒 Lock In Answer'}
-          </Button>
-        ) : (
+        {/* Music Round or Multiple Choice */}
+        {isMusicRound && !showResult && !alreadyAnswered ? (
+          <MusicRoundInput
+            question={currentQuestion}
+            onSubmit={handleMusicSubmit}
+            disabled={alreadyAnswered}
+            isSubmitting={isSubmitting}
+            showResult={showResult}
+          />
+        ) : isMusicRound && showResult ? (
           <div className="space-y-4">
-            <div className={`p-4 rounded-xl text-center ${
-              getAnswer(currentQuestion.id)?.is_correct 
-                ? 'bg-correct/20 border-2 border-correct' 
-                : 'bg-incorrect/20 border-2 border-incorrect'
-            }`}>
-              <p className="font-display font-bold text-xl">
-                {getAnswer(currentQuestion.id)?.is_correct ? '🎉 CORRECT!' : '😅 Unlucky!'}
-              </p>
-              <p className="text-xs text-muted-foreground mt-1">
-                Score: {getPlayerScore(currentPlayer || '')} • Rank: #{getPlayerRank(currentPlayer || '')}
-              </p>
-            </div>
+            <MusicRoundInput
+              question={currentQuestion}
+              onSubmit={handleMusicSubmit}
+              disabled={true}
+              isSubmitting={false}
+              showResult={true}
+              submittedArtist={musicSubmission?.artist || getAnswer(currentQuestion.id)?.selected_option?.split('|')[0]}
+              submittedYear={musicSubmission?.year || parseInt(getAnswer(currentQuestion.id)?.selected_option?.split('|')[1] || '0')}
+            />
             
             <Button
               onClick={handleNextClick}
@@ -264,6 +279,59 @@ const Game = () => {
               Continue →
             </Button>
           </div>
+        ) : (
+          <>
+            {/* Answer Options */}
+            <div className="space-y-3 mb-5">
+              {(['A', 'B', 'C'] as const).map((option) => (
+                currentQuestion.options[option] && (
+                  <AnswerButton
+                    key={option}
+                    option={option}
+                    text={currentQuestion.options[option]!}
+                    selected={selectedOption === option}
+                    disabled={showResult || alreadyAnswered}
+                    isCorrect={currentQuestion.correctOption === option}
+                    showResult={showResult}
+                    onClick={() => !showResult && !alreadyAnswered && setSelectedOption(option)}
+                  />
+                )
+              ))}
+            </div>
+
+            {/* Submit or Next Button */}
+            {!showResult && !alreadyAnswered ? (
+              <Button
+                onClick={handleSubmit}
+                disabled={!selectedOption || isSubmitting}
+                className="w-full h-14 text-base font-semibold btn-christmas-red rounded-xl"
+              >
+                {isSubmitting ? 'Submitting...' : '🔒 Lock In Answer'}
+              </Button>
+            ) : (
+              <div className="space-y-4">
+                <div className={`p-4 rounded-xl text-center ${
+                  getAnswer(currentQuestion.id)?.is_correct 
+                    ? 'bg-correct/20 border-2 border-correct' 
+                    : 'bg-incorrect/20 border-2 border-incorrect'
+                }`}>
+                  <p className="font-display font-bold text-xl">
+                    {getAnswer(currentQuestion.id)?.is_correct ? '🎉 CORRECT!' : '😅 Unlucky!'}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Score: {getPlayerScore(currentPlayer || '')} • Rank: #{getPlayerRank(currentPlayer || '')}
+                  </p>
+                </div>
+                
+                <Button
+                  onClick={handleNextClick}
+                  className="w-full h-14 text-base font-semibold btn-christmas-green rounded-xl"
+                >
+                  Continue →
+                </Button>
+              </div>
+            )}
+          </>
         )}
       </div>
 

@@ -4,7 +4,9 @@ import { usePlayerContext } from '@/contexts/PlayerContext';
 import { useGameState } from '@/hooks/useGameState';
 import { useHostControls } from '@/hooks/useHostControls';
 import { useLeaderboard } from '@/hooks/useLeaderboard';
-import { questions, getTotalQuestions } from '@/data/questions';
+import { getMainQuestions } from '@/data/questions';
+
+const questions = getMainQuestions();
 import { isHost } from '@/data/players';
 import { QuizHeader } from '@/components/QuizHeader';
 import { BottomNav } from '@/components/BottomNav';
@@ -54,7 +56,7 @@ const Host = () => {
   }
 
   const currentQuestion = questions[gameState.current_question_index];
-  const totalQuestions = getTotalQuestions();
+  const totalQuestions = questions.length;
   const isLastQuestion = gameState.current_question_index >= totalQuestions - 1;
   const isFirstQuestion = gameState.current_question_index === 0;
 
