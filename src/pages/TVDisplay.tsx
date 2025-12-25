@@ -66,6 +66,56 @@ const TVDisplay = () => {
     setTimerActive(false);
   }, []);
 
+  // Winner reveal animation effect (hooks must be declared before any early returns)
+  useEffect(() => {
+    if (gameState?.status === 'finished' && !hasPlayedVictoryRef.current) {
+      hasPlayedVictoryRef.current = true;
+      setRevealPhase('suspense');
+
+      // After suspense, reveal the winner
+      const revealTimer = setTimeout(() => {
+        setRevealPhase('winner');
+        playVictory();
+
+        // Fire confetti
+        const duration = 3000;
+        const end = Date.now() + duration;
+
+        const frame = () => {
+          confetti({
+            particleCount: 7,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0, y: 0.7 },
+            colors: ['#FFD700', '#FFA500', '#22c55e', '#ef4444', '#ffffff'],
+          });
+          confetti({
+            particleCount: 7,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1, y: 0.7 },
+            colors: ['#FFD700', '#FFA500', '#22c55e', '#ef4444', '#ffffff'],
+          });
+
+          if (Date.now() < end) {
+            requestAnimationFrame(frame);
+          }
+        };
+        frame();
+      }, 2500);
+
+      return () => clearTimeout(revealTimer);
+    }
+  }, [gameState?.status, playVictory]);
+
+  // Reset reveal phase when game restarts
+  useEffect(() => {
+    if (gameState?.status !== 'finished') {
+      setRevealPhase(null);
+      hasPlayedVictoryRef.current = false;
+    }
+  }, [gameState?.status]);
+
   if (loading || !gameState) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
@@ -135,55 +185,6 @@ const TVDisplay = () => {
     return sortedPlayers.length >= 2 && sortedPlayers[0].score === sortedPlayers[1].score;
   };
 
-  // Winner reveal animation effect
-  useEffect(() => {
-    if (gameState?.status === 'finished' && !hasPlayedVictoryRef.current) {
-      hasPlayedVictoryRef.current = true;
-      setRevealPhase('suspense');
-      
-      // After suspense, reveal the winner
-      const revealTimer = setTimeout(() => {
-        setRevealPhase('winner');
-        playVictory();
-        
-        // Fire confetti
-        const duration = 3000;
-        const end = Date.now() + duration;
-        
-        const frame = () => {
-          confetti({
-            particleCount: 7,
-            angle: 60,
-            spread: 55,
-            origin: { x: 0, y: 0.7 },
-            colors: ['#FFD700', '#FFA500', '#22c55e', '#ef4444', '#ffffff']
-          });
-          confetti({
-            particleCount: 7,
-            angle: 120,
-            spread: 55,
-            origin: { x: 1, y: 0.7 },
-            colors: ['#FFD700', '#FFA500', '#22c55e', '#ef4444', '#ffffff']
-          });
-          
-          if (Date.now() < end) {
-            requestAnimationFrame(frame);
-          }
-        };
-        frame();
-      }, 2500);
-      
-      return () => clearTimeout(revealTimer);
-    }
-  }, [gameState?.status, playVictory]);
-
-  // Reset reveal phase when game restarts
-  useEffect(() => {
-    if (gameState?.status !== 'finished') {
-      setRevealPhase(null);
-      hasPlayedVictoryRef.current = false;
-    }
-  }, [gameState?.status]);
 
   // Finished screen
   if (gameState.status === 'finished') {
