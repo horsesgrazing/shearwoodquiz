@@ -28,7 +28,6 @@ const Game = () => {
   const [selectedOption, setSelectedOption] = useState<'A' | 'B' | 'C' | 'D' | null>(null);
   const [showResult, setShowResult] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [waitingForNext, setWaitingForNext] = useState(false);
   const [lastQuestionIndex, setLastQuestionIndex] = useState(-1);
   const [musicSubmission, setMusicSubmission] = useState<{ artist: string; year: number } | null>(null);
 
@@ -48,7 +47,6 @@ const Game = () => {
       setLastQuestionIndex(gameState.current_question_index);
       setSelectedOption(null);
       setShowResult(false);
-      setWaitingForNext(false);
       setMusicSubmission(null);
       
       const currentQuestion = mainQuestions[gameState.current_question_index];
@@ -91,13 +89,6 @@ const Game = () => {
       hasPlayedVictoryRef.current = false;
     }
   }, [gameState?.status]);
-
-  // Auto-advance from waiting when question changes
-  useEffect(() => {
-    if (waitingForNext && gameState) {
-      setWaitingForNext(false);
-    }
-  }, [gameState?.current_question_index, waitingForNext]);
 
   if (gameLoading || !gameState) {
     return (
@@ -191,34 +182,6 @@ const Game = () => {
     );
   }
 
-  if (waitingForNext) {
-    return (
-      <div className="min-h-screen bg-background bg-holly-pattern pb-28">
-        <QuizHeader />
-        <div className="flex flex-col items-center justify-center px-6 py-12">
-          <div className="text-5xl animate-float mb-6">📺</div>
-          <h2 className="font-display font-bold text-xl text-foreground mb-2 text-center">
-            Waiting for next question...
-          </h2>
-          <p className="text-muted-foreground text-center mb-8 text-sm">
-            Watch the TV for the next question!
-          </p>
-          <div className="card-christmas rounded-2xl p-6 w-full max-w-xs text-center">
-            <p className="text-sm text-muted-foreground mb-2">Your position</p>
-            <p className="font-display font-bold text-4xl text-gradient-gold mb-4">
-              #{rank}
-            </p>
-            <p className="text-sm text-muted-foreground mb-1">Score</p>
-            <p className="font-display font-bold text-2xl text-accent">
-              {score} points
-            </p>
-          </div>
-        </div>
-        <BottomNav />
-      </div>
-    );
-  }
-
   const currentQuestion = mainQuestions[gameState.current_question_index];
   if (!currentQuestion) {
     return (
@@ -286,9 +249,6 @@ const Game = () => {
     }
   };
 
-  const handleNextClick = () => {
-    setWaitingForNext(true);
-  };
 
   const alreadyAnswered = hasAnsweredQuestion(currentQuestion.id);
   const isMusicRound = currentQuestion.type === 'music';
@@ -332,24 +292,15 @@ const Game = () => {
             showResult={showResult}
           />
         ) : isMusicRound && showResult ? (
-          <div className="space-y-4">
-            <MusicRoundInput
-              question={currentQuestion}
-              onSubmit={handleMusicSubmit}
-              disabled={true}
-              isSubmitting={false}
-              showResult={true}
-              submittedArtist={musicSubmission?.artist || getAnswer(currentQuestion.id)?.selected_option?.split('|')[0]}
-              submittedYear={musicSubmission?.year || parseInt(getAnswer(currentQuestion.id)?.selected_option?.split('|')[1] || '0')}
-            />
-            
-            <Button
-              onClick={handleNextClick}
-              className="w-full h-14 text-base font-semibold btn-christmas-green rounded-xl"
-            >
-              Continue →
-            </Button>
-          </div>
+          <MusicRoundInput
+            question={currentQuestion}
+            onSubmit={handleMusicSubmit}
+            disabled={true}
+            isSubmitting={false}
+            showResult={true}
+            submittedArtist={musicSubmission?.artist || getAnswer(currentQuestion.id)?.selected_option?.split('|')[0]}
+            submittedYear={musicSubmission?.year || parseInt(getAnswer(currentQuestion.id)?.selected_option?.split('|')[1] || '0')}
+          />
         ) : (
           <>
             {/* Answer Options */}
@@ -380,26 +331,20 @@ const Game = () => {
                 {isSubmitting ? 'Submitting...' : '🔒 Lock In Answer'}
               </Button>
             ) : (
-              <div className="space-y-4">
-                <div className={`p-4 rounded-xl text-center ${
-                  getAnswer(currentQuestion.id)?.is_correct 
-                    ? 'bg-correct/20 border-2 border-correct' 
-                    : 'bg-incorrect/20 border-2 border-incorrect'
-                }`}>
-                  <p className="font-display font-bold text-xl">
-                    {getAnswer(currentQuestion.id)?.is_correct ? '🎉 CORRECT!' : '😅 Unlucky!'}
-                  </p>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    Score: {getPlayerScore(currentPlayer || '')} • Rank: #{getPlayerRank(currentPlayer || '')}
-                  </p>
-                </div>
-                
-                <Button
-                  onClick={handleNextClick}
-                  className="w-full h-14 text-base font-semibold btn-christmas-green rounded-xl"
-                >
-                  Continue →
-                </Button>
+              <div className={`p-4 rounded-xl text-center ${
+                getAnswer(currentQuestion.id)?.is_correct 
+                  ? 'bg-correct/20 border-2 border-correct' 
+                  : 'bg-incorrect/20 border-2 border-incorrect'
+              }`}>
+                <p className="font-display font-bold text-xl">
+                  {getAnswer(currentQuestion.id)?.is_correct ? '🎉 CORRECT!' : '😅 Unlucky!'}
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Score: {getPlayerScore(currentPlayer || '')} • Rank: #{getPlayerRank(currentPlayer || '')}
+                </p>
+                <p className="text-xs text-muted-foreground mt-2">
+                  Watch the TV for the next question
+                </p>
               </div>
             )}
           </>
