@@ -36,5 +36,6 @@ export const isHost = (name: string): boolean => {
 
 // Helper to check if avatar is an image path or emoji
 export const isImageAvatar = (avatar: string): boolean => {
-  return avatar.startsWith('/') || avatar.includes('/assets/');
+  // Vite bundled assets, data URLs, or regular paths
+  return avatar.startsWith('/') || avatar.startsWith('data:') || avatar.includes('/assets/') || avatar.includes('.png') || avatar.includes('.jpg') || avatar.includes('.jpeg');
 };
