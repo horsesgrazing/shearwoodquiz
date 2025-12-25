@@ -37,5 +37,18 @@ export const isHost = (name: string): boolean => {
 // Helper to check if avatar is an image path or emoji
 export const isImageAvatar = (avatar: string): boolean => {
   // Vite bundled assets, data URLs, or regular paths
-  return avatar.startsWith('/') || avatar.startsWith('data:') || avatar.includes('/assets/') || avatar.includes('.png') || avatar.includes('.jpg') || avatar.includes('.jpeg');
+  return (
+    avatar.startsWith('/') ||
+    avatar.startsWith('data:') ||
+    avatar.includes('/assets/') ||
+    avatar.includes('.png') ||
+    avatar.includes('.jpg') ||
+    avatar.includes('.jpeg')
+  );
+};
+
+export const getPredefinedAvatarForName = (name: string): string | null => {
+  const normalized = name.trim().toLowerCase();
+  const match = predefinedPlayers.find((p) => p.name.toLowerCase() === normalized);
+  return match?.avatar ?? null;
 };

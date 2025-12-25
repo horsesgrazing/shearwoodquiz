@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 import { usePlayerContext } from '@/contexts/PlayerContext';
-import { isImageAvatar } from '@/data/players';
+import { getPredefinedAvatarForName, isImageAvatar } from '@/data/players';
 
 interface Player {
   id: string;
@@ -31,18 +31,27 @@ export const LeaderboardTable = ({ players, compact = false }: LeaderboardTableP
     return "text-muted-foreground";
   };
 
-  const renderAvatar = (avatar: string | null) => {
-    if (!avatar) return <span className="text-2xl">🎄</span>;
-    
-    if (isImageAvatar(avatar)) {
+  const renderAvatar = (name: string, storedAvatar: string | null) => {
+    const avatar = getPredefinedAvatarForName(name) ?? storedAvatar;
+
+    if (avatar && isImageAvatar(avatar)) {
       return (
         <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/30 shadow-md">
-          <img src={avatar} alt="" className="w-full h-full object-cover" />
+          <img src={avatar} alt={name} className="w-full h-full object-cover" />
         </div>
       );
     }
-    
-    return <span className="text-2xl">{avatar}</span>;
+
+    const initials = name.trim().slice(0, 1).toUpperCase() || '?';
+    return (
+      <div
+        className="w-10 h-10 rounded-full bg-primary/15 text-primary border-2 border-primary/20 flex items-center justify-center font-display font-bold text-sm"
+        aria-label={name}
+        title={name}
+      >
+        {initials}
+      </div>
+    );
   };
 
   if (players.length === 0) {
@@ -76,7 +85,7 @@ export const LeaderboardTable = ({ players, compact = false }: LeaderboardTableP
             )}>
               {getRankIcon(rank)}
             </span>
-            {renderAvatar(player.avatar)}
+            {renderAvatar(player.name, player.avatar)}
             <span className={cn(
               "flex-1 font-medium text-sm",
               isCurrentPlayer ? "text-foreground" : "text-foreground/90"
