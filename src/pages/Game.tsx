@@ -4,10 +4,12 @@ import { usePlayerContext } from '@/contexts/PlayerContext';
 import { useGameState } from '@/hooks/useGameState';
 import { usePlayer } from '@/hooks/usePlayer';
 import { useLeaderboard } from '@/hooks/useLeaderboard';
+import { useTimerSound } from '@/hooks/useTimerSound';
 import { questions, getMainQuestions } from '@/data/questions';
 import { isHost } from '@/data/players';
 import { AnswerButton } from '@/components/AnswerButton';
 import { MusicRoundInput } from '@/components/MusicRoundInput';
+import { GameTimer } from '@/components/GameTimer';
 import { QuizHeader } from '@/components/QuizHeader';
 import { BottomNav } from '@/components/BottomNav';
 import { Button } from '@/components/ui/button';
@@ -20,7 +22,7 @@ const Game = () => {
   const { gameState, loading: gameLoading } = useGameState();
   const { hasAnsweredQuestion, getAnswer, submitAnswer, submitMusicAnswer } = usePlayer(currentPlayer);
   const { getPlayerRank, getPlayerScore } = useLeaderboard();
-  
+  const { playCorrect, playIncorrect } = useTimerSound();
   const [selectedOption, setSelectedOption] = useState<'A' | 'B' | 'C' | 'D' | null>(null);
   const [showResult, setShowResult] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -187,6 +189,7 @@ const Game = () => {
       setShowResult(true);
       
       if (isCorrect) {
+        playCorrect();
         confetti({
           particleCount: 100,
           spread: 70,
@@ -195,6 +198,7 @@ const Game = () => {
         });
         toast.success('Correct! 🎉');
       } else {
+        playIncorrect();
         toast.error('Unlucky! 😅');
       }
     } catch (error) {
@@ -215,6 +219,7 @@ const Game = () => {
       setShowResult(true);
       
       if (points > 0) {
+        playCorrect();
         confetti({
           particleCount: points === 2 ? 150 : 80,
           spread: 70,
@@ -223,6 +228,7 @@ const Game = () => {
         });
         toast.success(`${points === 2 ? 'Perfect! Both correct!' : 'Partial correct!'} +${points} points 🎉`);
       } else {
+        playIncorrect();
         toast.error('Unlucky! 😅');
       }
     } catch (error) {
@@ -254,9 +260,18 @@ const Game = () => {
               Q{gameState.current_question_index + 1}/{mainQuestions.length}
             </span>
           </div>
-          <h2 className="font-display font-bold text-xl text-foreground leading-snug">
+          <h2 className="font-display font-bold text-xl text-foreground leading-snug mb-4">
             {currentQuestion.question}
           </h2>
+          
+          {/* Timer */}
+          {!showResult && !alreadyAnswered && (
+            <GameTimer 
+              questionIndex={gameState.current_question_index}
+              duration={10}
+              disabled={showResult || alreadyAnswered}
+            />
+          )}
         </div>
 
         {/* Music Round or Multiple Choice */}
