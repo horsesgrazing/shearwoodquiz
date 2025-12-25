@@ -62,6 +62,43 @@ const Game = () => {
     }
   }, [gameState?.current_question_index, lastQuestionIndex, hasAnsweredQuestion, getAnswer, mainQuestions]);
 
+  // Victory effects for finished state - must be before any returns
+  const rank = getPlayerRank(currentPlayer || '');
+  const score = getPlayerScore(currentPlayer || '');
+  
+  useEffect(() => {
+    if (gameState?.status === 'finished' && !hasPlayedVictoryRef.current && rank <= 3) {
+      hasPlayedVictoryRef.current = true;
+      playVictory();
+      
+      const particleCount = rank === 1 ? 150 : rank === 2 ? 100 : 60;
+      confetti({
+        particleCount,
+        spread: 100,
+        origin: { y: 0.5 },
+        colors: rank === 1 
+          ? ['#FFD700', '#FFA500', '#ffffff'] 
+          : rank === 2 
+          ? ['#C0C0C0', '#A0A0A0', '#ffffff']
+          : ['#CD7F32', '#8B4513', '#ffffff']
+      });
+    }
+  }, [gameState?.status, rank, playVictory]);
+
+  // Reset victory ref when game restarts
+  useEffect(() => {
+    if (gameState?.status !== 'finished') {
+      hasPlayedVictoryRef.current = false;
+    }
+  }, [gameState?.status]);
+
+  // Auto-advance from waiting when question changes
+  useEffect(() => {
+    if (waitingForNext && gameState) {
+      setWaitingForNext(false);
+    }
+  }, [gameState?.current_question_index, waitingForNext]);
+
   if (gameLoading || !gameState) {
     return (
       <div className="min-h-screen bg-background bg-holly-pattern flex items-center justify-center">
@@ -98,9 +135,6 @@ const Game = () => {
   }
 
   if (gameState.status === 'finished') {
-    const rank = getPlayerRank(currentPlayer || '');
-    const score = getPlayerScore(currentPlayer || '');
-    
     // Get rank-based celebration message
     const getCelebrationMessage = () => {
       if (rank === 1) return { emoji: '🎉', title: 'You Won!', subtitle: 'Champion of the Shearwoods Quiz!' };
@@ -110,33 +144,6 @@ const Game = () => {
     };
 
     const celebration = getCelebrationMessage();
-
-    // Play victory sound and confetti for top 3
-    useEffect(() => {
-      if (!hasPlayedVictoryRef.current && rank <= 3) {
-        hasPlayedVictoryRef.current = true;
-        playVictory();
-        
-        const particleCount = rank === 1 ? 150 : rank === 2 ? 100 : 60;
-        confetti({
-          particleCount,
-          spread: 100,
-          origin: { y: 0.5 },
-          colors: rank === 1 
-            ? ['#FFD700', '#FFA500', '#ffffff'] 
-            : rank === 2 
-            ? ['#C0C0C0', '#A0A0A0', '#ffffff']
-            : ['#CD7F32', '#8B4513', '#ffffff']
-        });
-      }
-    }, [rank, playVictory]);
-
-    // Reset on game restart
-    useEffect(() => {
-      return () => {
-        hasPlayedVictoryRef.current = false;
-      };
-    }, []);
     
     return (
       <div className="min-h-screen bg-background bg-holly-pattern pb-28">
@@ -184,18 +191,7 @@ const Game = () => {
     );
   }
 
-  // Auto-advance from waiting when question changes
-  useEffect(() => {
-    if (waitingForNext && gameState) {
-      // When question index changes, exit waiting state
-      setWaitingForNext(false);
-    }
-  }, [gameState?.current_question_index]);
-
   if (waitingForNext) {
-    const rank = getPlayerRank(currentPlayer || '');
-    const score = getPlayerScore(currentPlayer || '');
-    
     return (
       <div className="min-h-screen bg-background bg-holly-pattern pb-28">
         <QuizHeader />
