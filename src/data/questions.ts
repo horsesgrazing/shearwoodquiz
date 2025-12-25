@@ -13,6 +13,7 @@ export interface Question {
   image?: string;
   artist?: string;
   year?: number;
+  spotifyUrl?: string;
 }
 
 export const questions: Question[] = [
@@ -199,7 +200,8 @@ export const questions: Question[] = [
     correctOption: "A",
     type: "music",
     artist: "Queen",
-    year: 1975
+    year: 1975,
+    spotifyUrl: "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Qv"
   },
   {
     id: 22,
@@ -209,7 +211,8 @@ export const questions: Question[] = [
     correctOption: "B",
     type: "music",
     artist: "John Lennon",
-    year: 1971
+    year: 1971,
+    spotifyUrl: "https://open.spotify.com/track/0OnzB7ZlwHIWKAnM8G2XZg"
   },
   {
     id: 23,
@@ -219,7 +222,8 @@ export const questions: Question[] = [
     correctOption: "B",
     type: "music",
     artist: "ABBA",
-    year: 1976
+    year: 1976,
+    spotifyUrl: "https://open.spotify.com/track/0GjEhVFGZW8afUYGChu3Rr"
   },
   {
     id: 24,
@@ -229,7 +233,8 @@ export const questions: Question[] = [
     correctOption: "B",
     type: "music",
     artist: "Neil Diamond",
-    year: 1969
+    year: 1969,
+    spotifyUrl: "https://open.spotify.com/track/62AuGbAkt8Ox2IrFFb8GKV"
   },
   {
     id: 25,
@@ -239,7 +244,8 @@ export const questions: Question[] = [
     correctOption: "B",
     type: "music",
     artist: "Michael Jackson",
-    year: 1983
+    year: 1983,
+    spotifyUrl: "https://open.spotify.com/track/7J1uxwnxfQLu4APicE5Rnj"
   },
   {
     id: 26,
@@ -249,7 +255,8 @@ export const questions: Question[] = [
     correctOption: "B",
     type: "music",
     artist: "Nirvana",
-    year: 1991
+    year: 1991,
+    spotifyUrl: "https://open.spotify.com/track/4CeeEOM32jQcH3eN9Q2dGj"
   },
   {
     id: 27,
@@ -259,7 +266,8 @@ export const questions: Question[] = [
     correctOption: "B",
     type: "music",
     artist: "Oasis",
-    year: 1995
+    year: 1995,
+    spotifyUrl: "https://open.spotify.com/track/1qPbGZqppFwLwcBC1JQ6Vr"
   },
   {
     id: 28,
@@ -269,7 +277,8 @@ export const questions: Question[] = [
     correctOption: "B",
     type: "music",
     artist: "Adele",
-    year: 2010
+    year: 2010,
+    spotifyUrl: "https://open.spotify.com/track/4OSBTYWVwsQhGLF9NHvIbR"
   },
   {
     id: 29,
@@ -279,7 +288,8 @@ export const questions: Question[] = [
     correctOption: "B",
     type: "music",
     artist: "Journey",
-    year: 1981
+    year: 1981,
+    spotifyUrl: "https://open.spotify.com/track/77NNZQSqzLNqh2A9JhLRkg"
   },
   {
     id: 30,
@@ -289,7 +299,8 @@ export const questions: Question[] = [
     correctOption: "B",
     type: "music",
     artist: "Ed Sheeran",
-    year: 2017
+    year: 2017,
+    spotifyUrl: "https://open.spotify.com/track/7qiZfU4dY1lWllzX7mPBI3"
   },
 
   // ROUND 4: History (5 questions)
