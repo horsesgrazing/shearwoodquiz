@@ -1,4 +1,5 @@
 import { useLeaderboard } from '@/hooks/useLeaderboard';
+import { isHost } from '@/data/players';
 
 interface LobbyPlayersListProps {
   compact?: boolean;
@@ -6,8 +7,11 @@ interface LobbyPlayersListProps {
 
 export const LobbyPlayersList = ({ compact = false }: LobbyPlayersListProps) => {
   const { players } = useLeaderboard();
+  
+  // Filter out the host from the lobby list
+  const visiblePlayers = players.filter(player => !isHost(player.name));
 
-  if (players.length === 0) {
+  if (visiblePlayers.length === 0) {
     return (
       <div className="text-center py-4 text-muted-foreground text-sm">
         No players have joined yet
@@ -18,7 +22,7 @@ export const LobbyPlayersList = ({ compact = false }: LobbyPlayersListProps) => 
   if (compact) {
     return (
       <div className="flex flex-wrap gap-2">
-        {players.map((player) => (
+        {visiblePlayers.map((player) => (
           <div
             key={player.id}
             className="flex items-center gap-1.5 px-3 py-1.5 bg-muted/30 rounded-full"
@@ -33,7 +37,7 @@ export const LobbyPlayersList = ({ compact = false }: LobbyPlayersListProps) => 
 
   return (
     <div className="grid grid-cols-2 gap-2">
-      {players.map((player) => (
+      {visiblePlayers.map((player) => (
         <div
           key={player.id}
           className="flex items-center gap-2 p-3 bg-muted/30 rounded-xl"
