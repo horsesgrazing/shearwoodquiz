@@ -1,9 +1,23 @@
 import { useLeaderboard } from '@/hooks/useLeaderboard';
-import { isHost } from '@/data/players';
+import { isHost, isImageAvatar } from '@/data/players';
 
 interface LobbyPlayersListProps {
   compact?: boolean;
 }
+
+const renderAvatar = (avatar: string | null, size: 'sm' | 'md' = 'md') => {
+  const sizeClasses = size === 'sm' ? 'w-8 h-8' : 'w-10 h-10';
+  const textSize = size === 'sm' ? 'text-lg' : 'text-2xl';
+  
+  if (avatar && isImageAvatar(avatar)) {
+    return (
+      <div className={`${sizeClasses} rounded-full overflow-hidden border-2 border-primary/30 shadow-md flex-shrink-0`}>
+        <img src={avatar} alt="" className="w-full h-full object-cover" />
+      </div>
+    );
+  }
+  return <span className={`${textSize} flex-shrink-0`}>{avatar || '🎅'}</span>;
+};
 
 export const LobbyPlayersList = ({ compact = false }: LobbyPlayersListProps) => {
   const { players } = useLeaderboard();
@@ -27,7 +41,7 @@ export const LobbyPlayersList = ({ compact = false }: LobbyPlayersListProps) => 
             key={player.id}
             className="flex items-center gap-1.5 px-3 py-1.5 bg-muted/30 rounded-full"
           >
-            <span className="text-lg">{player.avatar || '🎅'}</span>
+            {renderAvatar(player.avatar, 'sm')}
             <span className="text-sm font-medium text-foreground">{player.name}</span>
           </div>
         ))}
@@ -42,7 +56,7 @@ export const LobbyPlayersList = ({ compact = false }: LobbyPlayersListProps) => 
           key={player.id}
           className="flex items-center gap-2 p-3 bg-muted/30 rounded-xl"
         >
-          <span className="text-2xl">{player.avatar || '🎅'}</span>
+          {renderAvatar(player.avatar)}
           <span className="font-medium text-foreground text-sm truncate">{player.name}</span>
         </div>
       ))}

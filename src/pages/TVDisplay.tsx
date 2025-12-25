@@ -168,7 +168,13 @@ const TVDisplay = () => {
                     key={player.id}
                     className="flex flex-col items-center gap-2 p-4 bg-muted/30 rounded-xl"
                   >
-                    <span className="text-4xl">{player.avatar || '🎅'}</span>
+                    {player.avatar && isImageAvatar(player.avatar) ? (
+                      <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-primary/30 shadow-lg">
+                        <img src={player.avatar} alt={player.name} className="w-full h-full object-cover" />
+                      </div>
+                    ) : (
+                      <span className="text-4xl">{player.avatar || '🎅'}</span>
+                    )}
                     <span className="font-semibold text-foreground">{player.name}</span>
                   </div>
                 ))}
@@ -234,14 +240,26 @@ const TVDisplay = () => {
               <div className="flex justify-center gap-8 mb-4">
                 {sortedPlayers.filter(p => p.score === winner.score).map(p => (
                   <div key={p.id} className="text-center">
-                    <div className="text-7xl mb-2">{p.avatar || '🎅'}</div>
+                    {p.avatar && isImageAvatar(p.avatar) ? (
+                      <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-primary/30 shadow-xl mx-auto mb-2">
+                        <img src={p.avatar} alt={p.name} className="w-full h-full object-cover" />
+                      </div>
+                    ) : (
+                      <div className="text-7xl mb-2">{p.avatar || '🎅'}</div>
+                    )}
                     <h2 className="font-display text-4xl text-foreground">{p.name}</h2>
                   </div>
                 ))}
               </div>
             ) : (
               <>
-                <div className="text-8xl mb-4">{winner.avatar || '🎅'}</div>
+                {winner.avatar && isImageAvatar(winner.avatar) ? (
+                  <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-primary/30 shadow-xl mx-auto mb-4">
+                    <img src={winner.avatar} alt={winner.name} className="w-full h-full object-cover" />
+                  </div>
+                ) : (
+                  <div className="text-8xl mb-4">{winner.avatar || '🎅'}</div>
+                )}
                 <h2 className="font-display text-5xl text-foreground mb-2">{winner.name}</h2>
               </>
             )}
@@ -266,7 +284,13 @@ const TVDisplay = () => {
                 <span className="text-3xl w-12 text-center">
                   {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}`}
                 </span>
-                <span className="text-2xl">{player.avatar || '🎅'}</span>
+                {player.avatar && isImageAvatar(player.avatar) ? (
+                  <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-primary/30 shadow-md">
+                    <img src={player.avatar} alt={player.name} className="w-full h-full object-cover" />
+                  </div>
+                ) : (
+                  <span className="text-2xl">{player.avatar || '🎅'}</span>
+                )}
                 <span className="flex-1 font-semibold text-xl">{player.name}</span>
                 <span className="text-2xl font-bold text-primary">{player.score}</span>
               </div>
