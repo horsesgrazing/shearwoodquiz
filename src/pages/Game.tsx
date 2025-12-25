@@ -16,6 +16,7 @@ import { BottomNav } from '@/components/BottomNav';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import confetti from 'canvas-confetti';
+import { supabase } from '@/integrations/supabase/client';
 
 const Game = () => {
   const navigate = useNavigate();
@@ -41,6 +42,25 @@ const Game = () => {
       navigate('/host');
     }
   }, [currentPlayer, navigate]);
+
+  // Heartbeat: keep player's last_seen_at updated
+  useEffect(() => {
+    if (!currentPlayer) return;
+
+    const updateLastSeen = async () => {
+      await supabase
+        .from('players')
+        .update({ last_seen_at: new Date().toISOString() })
+        .eq('name', currentPlayer);
+    };
+
+    // Update immediately on mount
+    updateLastSeen();
+
+    // Then update every 60 seconds
+    const interval = setInterval(updateLastSeen, 60_000);
+    return () => clearInterval(interval);
+  }, [currentPlayer]);
 
   useEffect(() => {
     if (gameState && gameState.current_question_index !== lastQuestionIndex) {

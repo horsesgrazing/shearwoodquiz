@@ -291,31 +291,38 @@ const TVDisplay = () => {
         <div className="card-christmas rounded-2xl p-6 max-w-2xl w-full">
           <h3 className="font-display text-2xl text-center mb-4">Final Standings</h3>
           <div className="space-y-3">
-            {sortedPlayers.map((player, index) => (
-              <div
-                key={player.id}
-                className={cn(
-                  "flex items-center gap-4 p-4 rounded-xl transition-all",
-                  index === 0 && "bg-primary/20 scale-105",
-                  index === 1 && "bg-accent/20",
-                  index === 2 && "bg-correct/20",
-                  index > 2 && "bg-muted/30"
-                )}
-              >
-                <span className="text-3xl w-12 text-center">
-                  {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}`}
-                </span>
-                {player.avatar && isImageAvatar(player.avatar) ? (
-                  <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-primary/30 shadow-md">
-                    <img src={player.avatar} alt={player.name} className="w-full h-full object-cover" />
-                  </div>
-                ) : (
-                  <span className="text-2xl">{player.avatar || '🎅'}</span>
-                )}
-                <span className="flex-1 font-semibold text-xl">{player.name}</span>
-                <span className="text-2xl font-bold text-primary">{player.score}</span>
-              </div>
-            ))}
+            {sortedPlayers.map((player, index) => {
+              const avatar = getPredefinedAvatarForName(player.name) ?? player.avatar;
+              const initials = player.name.trim().slice(0, 1).toUpperCase() || '?';
+
+              return (
+                <div
+                  key={player.id}
+                  className={cn(
+                    "flex items-center gap-4 p-4 rounded-xl transition-all",
+                    index === 0 && "bg-primary/20 scale-105",
+                    index === 1 && "bg-accent/20",
+                    index === 2 && "bg-correct/20",
+                    index > 2 && "bg-muted/30"
+                  )}
+                >
+                  <span className="text-3xl w-12 text-center">
+                    {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}`}
+                  </span>
+                  {avatar && isImageAvatar(avatar) ? (
+                    <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-primary/30 shadow-md">
+                      <img src={avatar} alt={player.name} className="w-full h-full object-cover" />
+                    </div>
+                  ) : (
+                    <div className="w-12 h-12 rounded-full bg-primary/15 text-primary border-2 border-primary/20 flex items-center justify-center font-display font-bold text-base">
+                      {initials}
+                    </div>
+                  )}
+                  <span className="flex-1 font-semibold text-xl">{player.name}</span>
+                  <span className="text-2xl font-bold text-primary">{player.score}</span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
