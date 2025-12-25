@@ -7,19 +7,39 @@ const Home = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-background sparkle-bg flex flex-col">
-      <div className="flex-1 flex flex-col items-center justify-center px-6 pb-24">
+    <div className="min-h-screen bg-background bg-holly-pattern flex flex-col relative overflow-hidden">
+      {/* Snowfall overlay */}
+      <div className="absolute inset-0 snowfall pointer-events-none opacity-30" />
+      
+      {/* Decorative trees */}
+      <div className="absolute top-20 left-4 text-4xl opacity-20 animate-float" style={{ animationDelay: '0s' }}>🎄</div>
+      <div className="absolute top-32 right-6 text-3xl opacity-15 animate-float" style={{ animationDelay: '1s' }}>🎄</div>
+      <div className="absolute bottom-40 left-8 text-2xl opacity-10 animate-float" style={{ animationDelay: '2s' }}>🎄</div>
+      
+      <div className="flex-1 flex flex-col items-center justify-center px-6 pb-28 pt-12 relative z-10">
+        {/* Holly decoration */}
+        <div className="flex items-center gap-2 mb-6">
+          <span className="text-2xl">🍒</span>
+          <span className="text-3xl">🌿</span>
+          <span className="text-2xl">🍒</span>
+        </div>
+        
         {/* Title Section */}
-        <div className="text-center mb-12">
-          <div className="text-6xl mb-4 animate-float">🎄</div>
-          <h1 className="font-display font-bold text-4xl md:text-5xl text-foreground mb-2 text-shadow-glow">
+        <div className="text-center mb-10">
+          <div className="text-7xl mb-6 animate-float filter drop-shadow-lg">🎄</div>
+          <h1 className="font-display font-bold text-3xl text-foreground mb-1 tracking-wide">
             The Shearwoods
           </h1>
-          <h2 className="font-display font-bold text-3xl md:text-4xl text-primary">
+          <h2 className="font-display font-bold text-4xl text-gradient-gold tracking-tight">
             Christmas Quiz
           </h2>
-          <p className="text-muted-foreground mt-4 text-lg">
-            Get ready for some festive fun! 🎅
+          <div className="flex justify-center gap-3 mt-4">
+            <span className="text-xl animate-twinkle" style={{ animationDelay: '0s' }}>✨</span>
+            <span className="text-lg animate-twinkle" style={{ animationDelay: '0.3s' }}>⭐</span>
+            <span className="text-xl animate-twinkle" style={{ animationDelay: '0.6s' }}>✨</span>
+          </div>
+          <p className="text-muted-foreground mt-4 text-base font-medium">
+            Get ready for some festive fun!
           </p>
         </div>
 
@@ -27,17 +47,17 @@ const Home = () => {
         <div className="w-full max-w-xs space-y-4">
           <Button
             onClick={() => navigate('/select-player')}
-            className="w-full h-16 text-xl font-display font-bold bg-primary hover:bg-primary/90 shadow-lg shadow-primary/30"
+            className="w-full h-16 text-lg font-semibold btn-christmas-red rounded-2xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
             size="lg"
           >
-            <Gamepad2 className="w-6 h-6 mr-2" />
+            <Gamepad2 className="w-5 h-5 mr-2" />
             Join Quiz Night
           </Button>
           
           <Button
             onClick={() => navigate('/leaderboard')}
             variant="outline"
-            className="w-full h-14 text-lg font-display font-semibold border-2 border-accent text-accent hover:bg-accent hover:text-accent-foreground"
+            className="w-full h-14 text-base font-semibold rounded-2xl border-2 border-accent/50 text-accent hover:bg-accent/10 hover:border-accent transition-all duration-300"
             size="lg"
           >
             <Trophy className="w-5 h-5 mr-2" />
@@ -45,12 +65,12 @@ const Home = () => {
           </Button>
         </div>
 
-        {/* Decorative elements */}
-        <div className="flex gap-4 mt-12 text-4xl">
-          <span className="animate-float" style={{ animationDelay: '0s' }}>🎁</span>
-          <span className="animate-float" style={{ animationDelay: '0.5s' }}>⭐</span>
-          <span className="animate-float" style={{ animationDelay: '1s' }}>🦌</span>
-          <span className="animate-float" style={{ animationDelay: '1.5s' }}>❄️</span>
+        {/* Decorative ornaments */}
+        <div className="flex gap-6 mt-12 text-3xl">
+          <span className="animate-float filter drop-shadow-md" style={{ animationDelay: '0s' }}>🎁</span>
+          <span className="animate-float filter drop-shadow-md" style={{ animationDelay: '0.5s' }}>🔔</span>
+          <span className="animate-float filter drop-shadow-md" style={{ animationDelay: '1s' }}>🦌</span>
+          <span className="animate-float filter drop-shadow-md" style={{ animationDelay: '1.5s' }}>❄️</span>
         </div>
       </div>
 

@@ -20,11 +20,11 @@ export const LeaderboardTable = ({ players, compact = false }: LeaderboardTableP
     if (rank === 1) return "🥇";
     if (rank === 2) return "🥈";
     if (rank === 3) return "🥉";
-    return `#${rank}`;
+    return `${rank}`;
   };
 
-  const getRankColor = (rank: number) => {
-    if (rank === 1) return "text-gold";
+  const getRankStyle = (rank: number) => {
+    if (rank === 1) return "text-accent";
     if (rank === 2) return "text-silver";
     if (rank === 3) return "text-bronze";
     return "text-muted-foreground";
@@ -32,8 +32,9 @@ export const LeaderboardTable = ({ players, compact = false }: LeaderboardTableP
 
   if (players.length === 0) {
     return (
-      <div className="text-center py-8 text-muted-foreground">
-        <p>No players yet!</p>
+      <div className="text-center py-12">
+        <span className="text-4xl mb-3 block">🎄</span>
+        <p className="text-muted-foreground">No players yet!</p>
       </div>
     );
   }
@@ -48,33 +49,35 @@ export const LeaderboardTable = ({ players, compact = false }: LeaderboardTableP
           <div
             key={player.id}
             className={cn(
-              "flex items-center gap-3 p-3 rounded-xl transition-all",
-              isCurrentPlayer 
-                ? "bg-primary/20 border-2 border-primary" 
-                : "bg-card border border-border",
-              compact ? "p-2" : "p-3"
+              "flex items-center gap-3 rounded-xl transition-all",
+              "card-christmas",
+              isCurrentPlayer && "border-primary/50 glow-red",
+              compact ? "p-3" : "p-4"
             )}
           >
             <span className={cn(
-              "font-display font-bold text-lg w-10 text-center",
-              getRankColor(rank)
+              "font-display font-bold text-xl w-10 text-center",
+              getRankStyle(rank)
             )}>
               {getRankIcon(rank)}
             </span>
             <span className="text-2xl">{player.avatar || "🎄"}</span>
             <span className={cn(
-              "flex-1 font-medium",
-              isCurrentPlayer ? "text-primary-foreground" : "text-foreground"
+              "flex-1 font-medium text-sm",
+              isCurrentPlayer ? "text-foreground" : "text-foreground/90"
             )}>
               {player.name}
-              {isCurrentPlayer && <span className="ml-2 text-xs">(You)</span>}
+              {isCurrentPlayer && <span className="ml-1.5 text-[10px] text-primary uppercase">(You)</span>}
             </span>
-            <span className={cn(
-              "font-display font-bold text-xl",
-              isCurrentPlayer ? "text-primary" : "text-accent"
-            )}>
-              {player.score}
-            </span>
+            <div className="text-right">
+              <span className={cn(
+                "font-display font-bold text-xl",
+                isCurrentPlayer ? "text-primary" : "text-accent"
+              )}>
+                {player.score}
+              </span>
+              <span className="text-[10px] text-muted-foreground block">pts</span>
+            </div>
           </div>
         );
       })}

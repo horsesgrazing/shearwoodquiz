@@ -12,23 +12,26 @@ export const PlayerCard = ({ name, avatar, onClick, isHost }: PlayerCardProps) =
     <button
       onClick={onClick}
       className={cn(
-        "flex flex-col items-center justify-center p-6 rounded-2xl",
-        "bg-card border-2 border-border",
-        "transition-all duration-200 transform",
-        "hover:scale-105 hover:border-primary hover:shadow-lg hover:shadow-primary/20",
-        "active:scale-95",
-        isHost && "border-gold bg-gold/10"
+        "flex flex-col items-center justify-center p-5 rounded-2xl",
+        "card-christmas transition-all duration-300 transform",
+        "hover:scale-[1.03] active:scale-[0.97]",
+        "hover:border-primary/50",
+        isHost && "border-accent/50 glow-gold"
       )}
     >
-      <span className="text-5xl mb-3 animate-float">{avatar}</span>
+      <span className="text-4xl mb-2 animate-float" style={{ animationDelay: `${Math.random()}s` }}>
+        {avatar}
+      </span>
       <span className={cn(
-        "font-display font-bold text-lg",
-        isHost ? "text-gold" : "text-foreground"
+        "font-semibold text-base",
+        isHost ? "text-gradient-gold" : "text-foreground"
       )}>
         {name}
       </span>
       {isHost && (
-        <span className="text-xs text-gold mt-1">Host</span>
+        <span className="text-[10px] text-accent mt-1 font-medium uppercase tracking-wider">
+          Quizmaster
+        </span>
       )}
     </button>
   );

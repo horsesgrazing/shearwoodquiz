@@ -22,17 +22,17 @@ export const AnswerButton = ({
   const getStyles = () => {
     if (showResult) {
       if (isCorrect) {
-        return "bg-correct/20 border-correct text-foreground shadow-lg shadow-correct/30";
+        return "bg-correct/20 border-correct text-foreground shadow-lg shadow-correct/20";
       }
       if (selected && !isCorrect) {
         return "bg-incorrect/20 border-incorrect text-foreground animate-shake";
       }
-      return "bg-muted/50 border-muted text-muted-foreground opacity-60";
+      return "bg-muted/30 border-muted/50 text-muted-foreground opacity-50";
     }
     if (selected) {
-      return "bg-primary/20 border-primary text-foreground";
+      return "bg-primary/20 border-primary text-foreground glow-red";
     }
-    return "bg-card border-border text-foreground hover:border-primary/50 hover:bg-primary/5";
+    return "card-christmas hover:border-primary/40";
   };
 
   return (
@@ -47,7 +47,7 @@ export const AnswerButton = ({
       )}
     >
       <span className={cn(
-        "w-10 h-10 rounded-full flex items-center justify-center",
+        "w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0",
         "font-display font-bold text-lg",
         showResult && isCorrect 
           ? "bg-correct text-white" 
@@ -59,12 +59,12 @@ export const AnswerButton = ({
       )}>
         {option}
       </span>
-      <span className="font-medium text-base flex-1">{text}</span>
+      <span className="font-medium text-[15px] flex-1 leading-snug">{text}</span>
       {showResult && isCorrect && (
-        <span className="text-2xl">✓</span>
+        <span className="text-xl">✓</span>
       )}
       {showResult && selected && !isCorrect && (
-        <span className="text-2xl">✗</span>
+        <span className="text-xl">✗</span>
       )}
     </button>
   );
