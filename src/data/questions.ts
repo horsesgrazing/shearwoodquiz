@@ -105,7 +105,8 @@ export const questions: Question[] = [
     question: "Celebrity eyes only - Who is this?",
     options: { A: "Tom Hardy", B: "Cillian Murphy", C: "Jude Law" },
     correctOption: "B",
-    type: "multiple-choice"
+    type: "multiple-choice",
+    image: "/quiz/question-11.png"
   },
   {
     id: 12,
@@ -113,7 +114,8 @@ export const questions: Question[] = [
     question: "Celebrity silhouette - Who is this?",
     options: { A: "Elton John", B: "Mick Jagger", C: "David Bowie" },
     correctOption: "C",
-    type: "multiple-choice"
+    type: "multiple-choice",
+    image: "/quiz/question-12.png"
   },
   {
     id: 13,
@@ -121,7 +123,8 @@ export const questions: Question[] = [
     question: "Early career celebrity photo - Who is this?",
     options: { A: "Glenn Close", B: "Meryl Streep", C: "Jane Fonda" },
     correctOption: "B",
-    type: "multiple-choice"
+    type: "multiple-choice",
+    image: "/quiz/question-13.png"
   },
   {
     id: 14,
@@ -129,7 +132,8 @@ export const questions: Question[] = [
     question: "Logo showing arrow only - Which company?",
     options: { A: "FedEx", B: "Amazon", C: "Nike" },
     correctOption: "B",
-    type: "multiple-choice"
+    type: "multiple-choice",
+    image: "/quiz/question-14.png"
   },
   {
     id: 15,
@@ -137,7 +141,8 @@ export const questions: Question[] = [
     question: "Red background, white curved script - Which brand?",
     options: { A: "Kellogg's", B: "Coca-Cola", C: "Levi's" },
     correctOption: "B",
-    type: "multiple-choice"
+    type: "multiple-choice",
+    image: "/quiz/question-15.png"
   },
   {
     id: 16,
@@ -145,7 +150,8 @@ export const questions: Question[] = [
     question: "Landmark from ground looking up - What is this?",
     options: { A: "Eiffel Tower", B: "Statue of Liberty", C: "Christ the Redeemer" },
     correctOption: "B",
-    type: "multiple-choice"
+    type: "multiple-choice",
+    image: "/quiz/question-16.png"
   },
   {
     id: 17,
@@ -153,7 +159,8 @@ export const questions: Question[] = [
     question: "Interior ceiling detail - Which building?",
     options: { A: "Notre Dame", B: "Vatican", C: "Sagrada Família" },
     correctOption: "C",
-    type: "multiple-choice"
+    type: "multiple-choice",
+    image: "/quiz/question-17.png"
   },
   {
     id: 18,
@@ -161,7 +168,8 @@ export const questions: Question[] = [
     question: "Stone lions and fountains - Which square?",
     options: { A: "Piccadilly Circus", B: "Trafalgar Square", C: "Times Square" },
     correctOption: "B",
-    type: "multiple-choice"
+    type: "multiple-choice",
+    image: "/quiz/question-18.png"
   },
   {
     id: 19,
@@ -169,7 +177,8 @@ export const questions: Question[] = [
     question: "Historic logo version - Which company?",
     options: { A: "BP", B: "Shell", C: "Texaco" },
     correctOption: "B",
-    type: "multiple-choice"
+    type: "multiple-choice",
+    image: "/quiz/question-19.png"
   },
   {
     id: 20,
@@ -177,7 +186,8 @@ export const questions: Question[] = [
     question: "Celebrity with iconic prop (no face) - Who is this?",
     options: { A: "Stephen Fry", B: "Hugh Grant", C: "Rowan Atkinson" },
     correctOption: "A",
-    type: "multiple-choice"
+    type: "multiple-choice",
+    image: "/quiz/question-20.png"
   },
 
   // ROUND 3: Music Round (10 questions)
