@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { isHost } from '@/data/players';
 
 interface Player {
   id: string;
@@ -46,7 +47,9 @@ export const useLeaderboard = () => {
     if (error) {
       console.error('Error fetching players:', error);
     } else {
-      setPlayers(data as Player[]);
+      // Filter out the host from the leaderboard
+      const filteredPlayers = (data as Player[]).filter(p => !isHost(p.name));
+      setPlayers(filteredPlayers);
     }
     setLoading(false);
   };
