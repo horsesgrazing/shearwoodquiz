@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useGameState } from '@/hooks/useGameState';
 import { useLeaderboard } from '@/hooks/useLeaderboard';
 import { getMainQuestions, getTieBreakerQuestions, Question } from '@/data/questions';
@@ -7,15 +7,43 @@ import { cn } from '@/lib/utils';
 const mainQuestions = getMainQuestions();
 const tieBreakerQuestions = getTieBreakerQuestions();
 
+const TIMER_DURATION = 10; // seconds
+
 const TVDisplay = () => {
   const { gameState, loading } = useGameState();
   const { players } = useLeaderboard();
   const [showAnswer, setShowAnswer] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(TIMER_DURATION);
+  const [timerActive, setTimerActive] = useState(false);
 
-  // Reset showAnswer when question changes
+  // Reset state when question changes
   useEffect(() => {
     setShowAnswer(false);
+    setTimeLeft(TIMER_DURATION);
+    setTimerActive(true);
   }, [gameState?.current_question_index]);
+
+  // Timer countdown
+  useEffect(() => {
+    if (!timerActive || timeLeft <= 0 || gameState?.status !== 'live') return;
+
+    const interval = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          setTimerActive(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [timerActive, timeLeft, gameState?.status]);
+
+  const handleReveal = useCallback(() => {
+    setShowAnswer(true);
+    setTimerActive(false);
+  }, []);
 
   if (loading || !gameState) {
     return (
@@ -154,6 +182,19 @@ const TVDisplay = () => {
               </p>
             </div>
           </div>
+
+          {/* Timer */}
+          <div className={cn(
+            "flex items-center gap-3 px-6 py-3 rounded-full font-display text-3xl font-bold transition-all",
+            timeLeft <= 3 && timerActive ? "bg-incorrect/30 text-incorrect animate-pulse" :
+            timeLeft <= 5 && timerActive ? "bg-accent/30 text-accent" :
+            timerActive ? "bg-correct/30 text-correct" :
+            "bg-muted/30 text-muted-foreground"
+          )}>
+            <span className="text-2xl">⏱️</span>
+            <span>{timeLeft}s</span>
+          </div>
+
           <div className="font-display text-2xl text-gradient-gold">
             The Shearwoods Christmas Quiz
           </div>
@@ -263,7 +304,7 @@ const TVDisplay = () => {
       </div>
 
       {/* Keyboard listener for revealing answer */}
-      <KeyboardListener onReveal={() => setShowAnswer(true)} />
+      <KeyboardListener onReveal={handleReveal} />
     </div>
   );
 };

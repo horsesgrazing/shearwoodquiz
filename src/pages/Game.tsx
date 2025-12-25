@@ -130,6 +130,14 @@ const Game = () => {
     );
   }
 
+  // Auto-advance from waiting when question changes
+  useEffect(() => {
+    if (waitingForNext && gameState) {
+      // When question index changes, exit waiting state
+      setWaitingForNext(false);
+    }
+  }, [gameState?.current_question_index]);
+
   if (waitingForNext) {
     const rank = getPlayerRank(currentPlayer || '');
     const score = getPlayerScore(currentPlayer || '');
