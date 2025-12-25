@@ -89,6 +89,60 @@ export const usePlayer = (playerName: string | null) => {
     return isCorrect;
   };
 
+  const submitMusicAnswer = async (questionId: number, artistGuess: string, yearGuess: number): Promise<number> => {
+    if (!playerName) return 0;
+    
+    const question = questions.find(q => q.id === questionId);
+    if (!question || question.type !== 'music') return 0;
+
+    // Check if artist is correct (case insensitive)
+    const artistCorrect = artistGuess.toLowerCase().trim() === question.artist?.toLowerCase().trim();
+    
+    // Check if year is correct (±1 tolerance)
+    const yearCorrect = question.year !== undefined && Math.abs(yearGuess - question.year) <= 1;
+
+    const points = (artistCorrect ? 1 : 0) + (yearCorrect ? 1 : 0);
+    const isCorrect = points > 0;
+
+    // Store as combined string for retrieval
+    const combinedAnswer = `${artistGuess}|${yearGuess}`;
+
+    // Insert answer
+    const { error: answerError } = await supabase
+      .from('answers')
+      .insert({
+        player_name: playerName,
+        question_id: questionId,
+        selected_option: combinedAnswer,
+        is_correct: isCorrect
+      });
+
+    if (answerError) {
+      console.error('Error submitting answer:', answerError);
+      throw answerError;
+    }
+
+    // Update player score
+    if (points > 0) {
+      const { data: player } = await supabase
+        .from('players')
+        .select('score')
+        .eq('name', playerName)
+        .single();
+      
+      if (player) {
+        await supabase
+          .from('players')
+          .update({ score: (player.score || 0) + points })
+          .eq('name', playerName);
+      }
+    }
+
+    // Refresh answers
+    await fetchAnswers();
+    return points;
+  };
+
   const joinGame = async (name: string, avatar: string) => {
     const { error } = await supabase
       .from('players')
@@ -112,6 +166,7 @@ export const usePlayer = (playerName: string | null) => {
     hasAnsweredQuestion, 
     getAnswer, 
     submitAnswer,
+    submitMusicAnswer,
     joinGame,
     refetch: fetchAnswers 
   };

@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePlayerContext } from '@/contexts/PlayerContext';
 import { usePlayer } from '@/hooks/usePlayer';
 import { predefinedPlayers, isHost } from '@/data/players';
 import { PlayerCard } from '@/components/PlayerCard';
 import { BottomNav } from '@/components/BottomNav';
+import { HostPasswordDialog } from '@/components/HostPasswordDialog';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
@@ -12,19 +14,38 @@ const SelectPlayer = () => {
   const navigate = useNavigate();
   const { setCurrentPlayer } = usePlayerContext();
   const { joinGame } = usePlayer(null);
+  const [showHostPassword, setShowHostPassword] = useState(false);
+  const [pendingHostSelection, setPendingHostSelection] = useState<{ name: string; avatar: string } | null>(null);
 
   const handleSelectPlayer = async (name: string, avatar: string) => {
+    if (isHost(name)) {
+      setPendingHostSelection({ name, avatar });
+      setShowHostPassword(true);
+      return;
+    }
+    
+    await proceedWithLogin(name, avatar, false);
+  };
+
+  const proceedWithLogin = async (name: string, avatar: string, isHostUser: boolean) => {
     try {
       await joinGame(name, avatar);
       setCurrentPlayer(name, avatar);
       
-      if (isHost(name)) {
+      if (isHostUser) {
         navigate('/host');
       } else {
         navigate('/game');
       }
     } catch (error) {
       toast.error('Failed to join game. Please try again.');
+    }
+  };
+
+  const handleHostPasswordSuccess = () => {
+    if (pendingHostSelection) {
+      proceedWithLogin(pendingHostSelection.name, pendingHostSelection.avatar, true);
+      setPendingHostSelection(null);
     }
   };
 
@@ -67,6 +88,12 @@ const SelectPlayer = () => {
           ))}
         </div>
       </div>
+
+      <HostPasswordDialog
+        open={showHostPassword}
+        onOpenChange={setShowHostPassword}
+        onSuccess={handleHostPasswordSuccess}
+      />
 
       <BottomNav />
     </div>
