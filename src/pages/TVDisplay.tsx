@@ -1,6 +1,7 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useGameState } from '@/hooks/useGameState';
 import { useLeaderboard } from '@/hooks/useLeaderboard';
+import { useTimerSound } from '@/hooks/useTimerSound';
 import { getMainQuestions, getTieBreakerQuestions, Question } from '@/data/questions';
 import { cn } from '@/lib/utils';
 
@@ -12,28 +13,40 @@ const TIMER_DURATION = 10; // seconds
 const TVDisplay = () => {
   const { gameState, loading } = useGameState();
   const { players } = useLeaderboard();
+  const { playTick, playTimeUp } = useTimerSound();
   const [showAnswer, setShowAnswer] = useState(false);
   const [timeLeft, setTimeLeft] = useState(TIMER_DURATION);
   const [timerActive, setTimerActive] = useState(false);
+  const lastTickRef = useRef(TIMER_DURATION);
 
   // Reset state when question changes
   useEffect(() => {
     setShowAnswer(false);
     setTimeLeft(TIMER_DURATION);
     setTimerActive(true);
+    lastTickRef.current = TIMER_DURATION;
   }, [gameState?.current_question_index]);
 
-  // Timer countdown
+  // Timer countdown with sounds
   useEffect(() => {
     if (!timerActive || timeLeft <= 0 || gameState?.status !== 'live') return;
 
     const interval = setInterval(() => {
       setTimeLeft((prev) => {
-        if (prev <= 1) {
+        const newTime = prev - 1;
+        
+        // Play tick sounds for last 5 seconds
+        if (newTime <= 5 && newTime > 0 && newTime !== lastTickRef.current) {
+          lastTickRef.current = newTime;
+          playTick(newTime <= 3);
+        }
+        
+        if (newTime <= 0) {
           setTimerActive(false);
+          playTimeUp();
           return 0;
         }
-        return prev - 1;
+        return newTime;
       });
     }, 1000);
 
