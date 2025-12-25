@@ -3,6 +3,7 @@ import { useGameState } from '@/hooks/useGameState';
 import { useLeaderboard } from '@/hooks/useLeaderboard';
 import { useTimerSound } from '@/hooks/useTimerSound';
 import { getMainQuestions, getTieBreakerQuestions, Question } from '@/data/questions';
+import { isHost } from '@/data/players';
 import { cn } from '@/lib/utils';
 
 const mainQuestions = getMainQuestions();
@@ -87,27 +88,32 @@ const TVDisplay = () => {
           </div>
         </div>
 
-        <div className="card-christmas rounded-3xl p-8 max-w-4xl w-full glow-gold">
-          <h3 className="font-display text-3xl text-center mb-6 text-foreground">
-            Players in Lobby ({players.length})
-          </h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {players.map((player) => (
-              <div
-                key={player.id}
-                className="flex flex-col items-center gap-2 p-4 bg-muted/30 rounded-xl"
-              >
-                <span className="text-4xl">{player.avatar || '🎅'}</span>
-                <span className="font-semibold text-foreground">{player.name}</span>
+        {(() => {
+          const visiblePlayers = players.filter(p => !isHost(p.name));
+          return (
+            <div className="card-christmas rounded-3xl p-8 max-w-4xl w-full glow-gold">
+              <h3 className="font-display text-3xl text-center mb-6 text-foreground">
+                Players in Lobby ({visiblePlayers.length})
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {visiblePlayers.map((player) => (
+                  <div
+                    key={player.id}
+                    className="flex flex-col items-center gap-2 p-4 bg-muted/30 rounded-xl"
+                  >
+                    <span className="text-4xl">{player.avatar || '🎅'}</span>
+                    <span className="font-semibold text-foreground">{player.name}</span>
+                  </div>
+                ))}
+                {visiblePlayers.length === 0 && (
+                  <div className="col-span-full text-center text-muted-foreground py-8">
+                    Waiting for players to join...
+                  </div>
+                )}
               </div>
-            ))}
-            {players.length === 0 && (
-              <div className="col-span-full text-center text-muted-foreground py-8">
-                Waiting for players to join...
-              </div>
-            )}
-          </div>
-        </div>
+            </div>
+          );
+        })()}
       </div>
     );
   }
