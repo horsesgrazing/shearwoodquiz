@@ -317,15 +317,15 @@ const TVDisplay = () => {
 
       {/* Main content */}
       <div className="flex-1 flex flex-col items-center justify-center p-8">
-        {/* Picture Round - Image Placeholder */}
-        {isPictureRound && (
+        {/* Picture Round - Show Image */}
+        {isPictureRound && currentQuestion.image && (
           <div className="mb-8 w-full max-w-2xl">
-            <div className="aspect-video bg-muted/50 rounded-2xl border-2 border-dashed border-border flex items-center justify-center">
-              <div className="text-center">
-                <span className="text-6xl mb-4 block">🖼️</span>
-                <p className="text-muted-foreground text-lg">Image for Question {currentQuestion.id}</p>
-                <p className="text-xs text-muted-foreground/50 mt-2">Add image later</p>
-              </div>
+            <div className="aspect-video bg-muted/20 rounded-2xl overflow-hidden border-2 border-border/50 flex items-center justify-center">
+              <img 
+                src={currentQuestion.image} 
+                alt={`Question ${currentQuestion.id}`}
+                className="max-w-full max-h-full object-contain"
+              />
             </div>
           </div>
         )}
