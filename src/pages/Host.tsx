@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { LeaderboardTable } from '@/components/LeaderboardTable';
 import { LobbyPlayersList } from '@/components/LobbyPlayersList';
 import { toast } from 'sonner';
-import { Play, SkipForward, SkipBack, Square, RotateCcw, Trash2, Users, Monitor, ExternalLink } from 'lucide-react';
+import { Play, SkipForward, SkipBack, Square, RotateCcw, Trash2, Users, Monitor, ExternalLink, Music } from 'lucide-react';
 
 const Host = () => {
   const navigate = useNavigate();
@@ -143,6 +143,18 @@ const Host = () => {
                 <p className="text-xs text-muted-foreground mt-2">
                   Answer: <span className="text-correct font-bold">{currentQuestion.correctOption}</span>
                 </p>
+                
+                {/* Spotify Play Button for Music Round */}
+                {currentQuestion.type === 'music' && currentQuestion.spotifyUrl && (
+                  <Button
+                    onClick={() => window.open(currentQuestion.spotifyUrl, '_blank')}
+                    className="w-full mt-3 h-12 rounded-xl bg-[#1DB954] hover:bg-[#1ed760] text-black font-semibold"
+                  >
+                    <Music className="w-5 h-5 mr-2" />
+                    Play Song on Spotify
+                    <ExternalLink className="w-4 h-4 ml-2" />
+                  </Button>
+                )}
               </div>
               <div className="flex items-center gap-2 mt-3 p-2 bg-muted/30 rounded-lg">
                 <Users className="w-4 h-4 text-muted-foreground" />
