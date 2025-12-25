@@ -10,30 +10,40 @@ import confetti from 'canvas-confetti';
 const mainQuestions = getMainQuestions();
 const tieBreakerQuestions = getTieBreakerQuestions();
 
-const TIMER_DURATION = 10; // seconds
+const getTimerDuration = (question: Question | undefined) => {
+  return question?.type === 'music' ? 20 : 10;
+};
 
 const TVDisplay = () => {
   const { gameState, loading } = useGameState();
   const { players } = useLeaderboard();
   const { playTick, playTimeUp, playVictory } = useTimerSound();
   const [showAnswer, setShowAnswer] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(TIMER_DURATION);
+  const [timeLeft, setTimeLeft] = useState(10);
   const [timerActive, setTimerActive] = useState(false);
   const [imageLoadFailed, setImageLoadFailed] = useState(false);
-  const lastTickRef = useRef(TIMER_DURATION);
+  const lastTickRef = useRef(10);
 
   // Winner reveal state
   const [revealPhase, setRevealPhase] = useState<'suspense' | 'winner' | null>(null);
   const hasPlayedVictoryRef = useRef(false);
 
+  // Get current question to determine timer duration
+  const questionForTimer = gameState?.status === 'live' || gameState?.status === 'bonus'
+    ? (gameState.status === 'bonus' 
+        ? tieBreakerQuestions[gameState.current_question_index - mainQuestions.length]
+        : mainQuestions[gameState.current_question_index])
+    : undefined;
+  const timerDuration = getTimerDuration(questionForTimer);
+
   // Reset state when question changes
   useEffect(() => {
     setShowAnswer(false);
-    setTimeLeft(TIMER_DURATION);
+    setTimeLeft(timerDuration);
     setTimerActive(true);
     setImageLoadFailed(false);
-    lastTickRef.current = TIMER_DURATION;
-  }, [gameState?.current_question_index]);
+    lastTickRef.current = timerDuration;
+  }, [gameState?.current_question_index, timerDuration]);
 
   // Timer countdown with sounds
   useEffect(() => {
