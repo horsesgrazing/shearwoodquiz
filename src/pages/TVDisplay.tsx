@@ -325,6 +325,11 @@ const TVDisplay = () => {
                 src={currentQuestion.image} 
                 alt={`Question ${currentQuestion.id}`}
                 className="max-w-full max-h-full object-contain"
+                onError={(e) => {
+                  console.error('Image failed to load:', currentQuestion.image);
+                  (e.target as HTMLImageElement).style.display = 'none';
+                  (e.target as HTMLImageElement).parentElement!.innerHTML = '<div class="text-muted-foreground text-xl">Image failed to load</div>';
+                }}
               />
             </div>
           </div>
@@ -354,36 +359,42 @@ const TVDisplay = () => {
 
           {/* Options */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            {Object.entries(currentQuestion.options).map(([letter, text]) => {
-              if (!text) return null;
-              const isCorrect = letter === currentQuestion.correctOption;
-              
-              return (
-                <div
-                  key={letter}
-                  className={cn(
-                    "p-6 rounded-2xl border-2 transition-all duration-300",
-                    showAnswer && isCorrect
-                      ? "bg-correct/20 border-correct glow-green"
-                      : "bg-card border-border/50"
-                  )}
-                >
-                  <div className="flex items-center gap-4">
-                    <span
-                      className={cn(
-                        "w-14 h-14 rounded-full flex items-center justify-center font-bold text-2xl",
-                        showAnswer && isCorrect
-                          ? "bg-correct text-correct-foreground"
-                          : "bg-primary/20 text-primary"
-                      )}
-                    >
-                      {letter}
-                    </span>
-                    <span className="text-2xl font-medium text-foreground">{text}</span>
+            {currentQuestion.options && typeof currentQuestion.options === 'object' ? (
+              Object.entries(currentQuestion.options).map(([letter, text]) => {
+                if (!text) return null;
+                const isCorrect = letter === currentQuestion.correctOption;
+                
+                return (
+                  <div
+                    key={letter}
+                    className={cn(
+                      "p-6 rounded-2xl border-2 transition-all duration-300",
+                      showAnswer && isCorrect
+                        ? "bg-correct/20 border-correct glow-green"
+                        : "bg-card border-border/50"
+                    )}
+                  >
+                    <div className="flex items-center gap-4">
+                      <span
+                        className={cn(
+                          "w-14 h-14 rounded-full flex items-center justify-center font-bold text-2xl",
+                          showAnswer && isCorrect
+                            ? "bg-correct text-correct-foreground"
+                            : "bg-primary/20 text-primary"
+                        )}
+                      >
+                        {letter}
+                      </span>
+                      <span className="text-2xl font-medium text-foreground">{text}</span>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })
+            ) : (
+              <div className="col-span-3 text-center text-muted-foreground p-6">
+                Options not available
+              </div>
+            )}
           </div>
 
           {/* Music round hint */}

@@ -1,7 +1,8 @@
 import { supabase } from '@/integrations/supabase/client';
-import { questions } from '@/data/questions';
+import { getMainQuestions } from '@/data/questions';
 
 export const useHostControls = () => {
+  const mainQuestions = getMainQuestions();
   const startGame = async () => {
     await supabase
       .from('game_state')
@@ -14,7 +15,7 @@ export const useHostControls = () => {
   };
 
   const nextQuestion = async (currentIndex: number) => {
-    const nextIndex = Math.min(currentIndex + 1, questions.length - 1);
+    const nextIndex = Math.min(currentIndex + 1, mainQuestions.length - 1);
     await supabase
       .from('game_state')
       .update({ 
