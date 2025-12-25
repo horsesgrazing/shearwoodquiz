@@ -19,8 +19,9 @@ const TVDisplay = () => {
   const [showAnswer, setShowAnswer] = useState(false);
   const [timeLeft, setTimeLeft] = useState(TIMER_DURATION);
   const [timerActive, setTimerActive] = useState(false);
+  const [imageLoadFailed, setImageLoadFailed] = useState(false);
   const lastTickRef = useRef(TIMER_DURATION);
-  
+
   // Winner reveal state
   const [revealPhase, setRevealPhase] = useState<'suspense' | 'winner' | null>(null);
   const hasPlayedVictoryRef = useRef(false);
@@ -30,6 +31,7 @@ const TVDisplay = () => {
     setShowAnswer(false);
     setTimeLeft(TIMER_DURATION);
     setTimerActive(true);
+    setImageLoadFailed(false);
     lastTickRef.current = TIMER_DURATION;
   }, [gameState?.current_question_index]);
 
@@ -265,7 +267,7 @@ const TVDisplay = () => {
   }
 
   // Live question screen
-  const isBonus = gameState.status === 'bonus' as string;
+  const isBonus = gameState.status === 'bonus';
   const allQuestions = isBonus ? tieBreakerQuestions : mainQuestions;
   const currentQuestion: Question | undefined = allQuestions[gameState.current_question_index];
 
@@ -279,6 +281,14 @@ const TVDisplay = () => {
 
   const isPictureRound = currentQuestion.round === "Picture Round";
   const isMusicRound = currentQuestion.type === "music";
+
+  const toPublicAssetUrl = (path: string) => {
+    if (/^https?:\/\//i.test(path)) return path;
+    const base = (import.meta as any).env?.BASE_URL || '/';
+    const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+    const normalizedPath = path.startsWith('/') ? path.slice(1) : path;
+    return `${normalizedBase}${normalizedPath}`;
+  };
 
   return (
     <div className="min-h-screen bg-background bg-holly-pattern flex flex-col">
@@ -321,16 +331,20 @@ const TVDisplay = () => {
         {isPictureRound && currentQuestion.image && (
           <div className="mb-8 w-full max-w-2xl">
             <div className="aspect-video bg-muted/20 rounded-2xl overflow-hidden border-2 border-border/50 flex items-center justify-center">
-              <img 
-                src={currentQuestion.image} 
-                alt={`Question ${currentQuestion.id}`}
-                className="max-w-full max-h-full object-contain"
-                onError={(e) => {
-                  console.error('Image failed to load:', currentQuestion.image);
-                  (e.target as HTMLImageElement).style.display = 'none';
-                  (e.target as HTMLImageElement).parentElement!.innerHTML = '<div class="text-muted-foreground text-xl">Image failed to load</div>';
-                }}
-              />
+              {!imageLoadFailed ? (
+                <img
+                  src={toPublicAssetUrl(currentQuestion.image)}
+                  alt={`Picture question ${currentQuestion.id}`}
+                  className="max-w-full max-h-full object-contain"
+                  loading="lazy"
+                  onError={() => {
+                    console.error('Image failed to load:', currentQuestion.image);
+                    setImageLoadFailed(true);
+                  }}
+                />
+              ) : (
+                <div className="text-muted-foreground text-xl">Image failed to load</div>
+              )}
             </div>
           </div>
         )}
