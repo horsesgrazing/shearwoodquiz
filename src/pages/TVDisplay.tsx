@@ -3,7 +3,7 @@ import { useGameState } from '@/hooks/useGameState';
 import { useLeaderboard } from '@/hooks/useLeaderboard';
 import { useTimerSound } from '@/hooks/useTimerSound';
 import { getMainQuestions, getTieBreakerQuestions, Question } from '@/data/questions';
-import { isHost, isImageAvatar } from '@/data/players';
+import { isHost, isImageAvatar, getPredefinedAvatarForName } from '@/data/players';
 import { cn } from '@/lib/utils';
 import confetti from 'canvas-confetti';
 
@@ -163,21 +163,28 @@ const TVDisplay = () => {
                 Players in Lobby ({visiblePlayers.length})
               </h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {visiblePlayers.map((player) => (
-                  <div
-                    key={player.id}
-                    className="flex flex-col items-center gap-2 p-4 bg-muted/30 rounded-xl"
-                  >
-                    {player.avatar && isImageAvatar(player.avatar) ? (
-                      <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-primary/30 shadow-lg">
-                        <img src={player.avatar} alt={player.name} className="w-full h-full object-cover" />
-                      </div>
-                    ) : (
-                      <span className="text-4xl">{player.avatar || '🎅'}</span>
-                    )}
-                    <span className="font-semibold text-foreground">{player.name}</span>
-                  </div>
-                ))}
+                {visiblePlayers.map((player) => {
+                  const avatar = getPredefinedAvatarForName(player.name) ?? player.avatar;
+                  const initials = player.name.trim().slice(0, 1).toUpperCase() || '?';
+
+                  return (
+                    <div
+                      key={player.id}
+                      className="flex flex-col items-center gap-2 p-4 bg-muted/30 rounded-xl"
+                    >
+                      {avatar && isImageAvatar(avatar) ? (
+                        <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-primary/30 shadow-lg">
+                          <img src={avatar} alt={player.name} className="w-full h-full object-cover" />
+                        </div>
+                      ) : (
+                        <div className="w-16 h-16 rounded-full bg-primary/15 text-primary border-2 border-primary/20 flex items-center justify-center font-display font-bold text-lg">
+                          {initials}
+                        </div>
+                      )}
+                      <span className="font-semibold text-foreground">{player.name}</span>
+                    </div>
+                  );
+                })}
                 {visiblePlayers.length === 0 && (
                   <div className="col-span-full text-center text-muted-foreground py-8">
                     Waiting for players to join...
@@ -238,28 +245,42 @@ const TVDisplay = () => {
             </p>
             {hasTie ? (
               <div className="flex justify-center gap-8 mb-4">
-                {sortedPlayers.filter(p => p.score === winner.score).map(p => (
-                  <div key={p.id} className="text-center">
-                    {p.avatar && isImageAvatar(p.avatar) ? (
-                      <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-primary/30 shadow-xl mx-auto mb-2">
-                        <img src={p.avatar} alt={p.name} className="w-full h-full object-cover" />
-                      </div>
-                    ) : (
-                      <div className="text-7xl mb-2">{p.avatar || '🎅'}</div>
-                    )}
-                    <h2 className="font-display text-4xl text-foreground">{p.name}</h2>
-                  </div>
-                ))}
+                {sortedPlayers.filter(p => p.score === winner.score).map(p => {
+                  const avatar = getPredefinedAvatarForName(p.name) ?? p.avatar;
+                  const initials = p.name.trim().slice(0, 1).toUpperCase() || '?';
+
+                  return (
+                    <div key={p.id} className="text-center">
+                      {avatar && isImageAvatar(avatar) ? (
+                        <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-primary/30 shadow-xl mx-auto mb-2">
+                          <img src={avatar} alt={p.name} className="w-full h-full object-cover" />
+                        </div>
+                      ) : (
+                        <div className="w-24 h-24 rounded-full bg-primary/15 text-primary border-4 border-primary/20 flex items-center justify-center font-display font-bold text-2xl mx-auto mb-2">
+                          {initials}
+                        </div>
+                      )}
+                      <h2 className="font-display text-4xl text-foreground">{p.name}</h2>
+                    </div>
+                  );
+                })}
               </div>
             ) : (
               <>
-                {winner.avatar && isImageAvatar(winner.avatar) ? (
-                  <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-primary/30 shadow-xl mx-auto mb-4">
-                    <img src={winner.avatar} alt={winner.name} className="w-full h-full object-cover" />
-                  </div>
-                ) : (
-                  <div className="text-8xl mb-4">{winner.avatar || '🎅'}</div>
-                )}
+                {(() => {
+                  const winnerAvatar = getPredefinedAvatarForName(winner.name) ?? winner.avatar;
+                  const winnerInitials = winner.name.trim().slice(0, 1).toUpperCase() || '?';
+
+                  return winnerAvatar && isImageAvatar(winnerAvatar) ? (
+                    <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-primary/30 shadow-xl mx-auto mb-4">
+                      <img src={winnerAvatar} alt={winner.name} className="w-full h-full object-cover" />
+                    </div>
+                  ) : (
+                    <div className="w-32 h-32 rounded-full bg-primary/15 text-primary border-4 border-primary/20 flex items-center justify-center font-display font-bold text-4xl mx-auto mb-4">
+                      {winnerInitials}
+                    </div>
+                  );
+                })()}
                 <h2 className="font-display text-5xl text-foreground mb-2">{winner.name}</h2>
               </>
             )}
@@ -459,22 +480,27 @@ const TVDisplay = () => {
       {/* Footer with mini leaderboard */}
       <div className="bg-card/90 backdrop-blur-xl border-t border-border/50 p-4">
         <div className="flex items-center justify-center gap-8 max-w-5xl mx-auto">
-          {players.slice(0, 5).map((player, index) => (
-            <div key={player.id} className="flex items-center gap-2">
-              <span className="text-lg">
-                {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : ''}
-              </span>
-              {player.avatar && isImageAvatar(player.avatar) ? (
-                <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/30 shadow-md">
-                  <img src={player.avatar} alt="" className="w-full h-full object-cover" />
-                </div>
-              ) : (
-                <span className="text-xl">{player.avatar || '🎅'}</span>
-              )}
-              <span className="font-semibold">{player.name}</span>
-              <span className="text-primary font-bold">{player.score}</span>
-            </div>
-          ))}
+          {players.slice(0, 5).map((player) => {
+            const avatar = getPredefinedAvatarForName(player.name) ?? player.avatar;
+            const initials = player.name.trim().slice(0, 1).toUpperCase() || '?';
+
+            return (
+              <div key={player.id} className="flex items-center gap-3">
+                {avatar && isImageAvatar(avatar) ? (
+                  <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/30 shadow-md">
+                    <img src={avatar} alt={player.name} className="w-full h-full object-cover" />
+                  </div>
+                ) : (
+                  <div className="w-10 h-10 rounded-full bg-primary/15 text-primary border-2 border-primary/20 flex items-center justify-center font-display font-bold text-sm">
+                    {initials}
+                  </div>
+                )}
+                <span className="text-primary font-display font-bold text-2xl tabular-nums">
+                  {player.score}
+                </span>
+              </div>
+            );
+          })}
         </div>
       </div>
 

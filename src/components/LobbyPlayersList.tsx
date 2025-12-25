@@ -1,29 +1,47 @@
 import { useLeaderboard } from '@/hooks/useLeaderboard';
-import { isHost, isImageAvatar } from '@/data/players';
+import { getPredefinedAvatarForName, isHost, isImageAvatar } from '@/data/players';
 
 interface LobbyPlayersListProps {
   compact?: boolean;
 }
 
-const renderAvatar = (avatar: string | null, size: 'sm' | 'md' = 'md') => {
+const renderAvatar = (
+  name: string,
+  storedAvatar: string | null,
+  size: 'sm' | 'md' = 'md'
+) => {
   const sizeClasses = size === 'sm' ? 'w-8 h-8' : 'w-10 h-10';
-  const textSize = size === 'sm' ? 'text-lg' : 'text-2xl';
-  
+  const textSize = size === 'sm' ? 'text-xs' : 'text-sm';
+  const avatar = getPredefinedAvatarForName(name) ?? storedAvatar;
+
   if (avatar && isImageAvatar(avatar)) {
     return (
-      <div className={`${sizeClasses} rounded-full overflow-hidden border-2 border-primary/30 shadow-md flex-shrink-0`}>
-        <img src={avatar} alt="" className="w-full h-full object-cover" />
+      <div
+        className={`${sizeClasses} rounded-full overflow-hidden border-2 border-primary/30 shadow-md flex-shrink-0`}
+      >
+        <img src={avatar} alt={name} className="w-full h-full object-cover" />
       </div>
     );
   }
-  return <span className={`${textSize} flex-shrink-0`}>{avatar || '🎅'}</span>;
+
+  // No emoji fallback; show initials instead
+  const initials = name.trim().slice(0, 1).toUpperCase() || '?';
+  return (
+    <div
+      className={`${sizeClasses} rounded-full bg-primary/15 text-primary border-2 border-primary/20 flex items-center justify-center font-display font-bold ${textSize} flex-shrink-0`}
+      aria-label={name}
+      title={name}
+    >
+      {initials}
+    </div>
+  );
 };
 
 export const LobbyPlayersList = ({ compact = false }: LobbyPlayersListProps) => {
   const { players } = useLeaderboard();
-  
+
   // Filter out the host from the lobby list
-  const visiblePlayers = players.filter(player => !isHost(player.name));
+  const visiblePlayers = players.filter((player) => !isHost(player.name));
 
   if (visiblePlayers.length === 0) {
     return (
@@ -39,9 +57,9 @@ export const LobbyPlayersList = ({ compact = false }: LobbyPlayersListProps) => 
         {visiblePlayers.map((player) => (
           <div
             key={player.id}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-muted/30 rounded-full"
+            className="flex items-center gap-2 px-3 py-1.5 bg-muted/30 rounded-full"
           >
-            {renderAvatar(player.avatar, 'sm')}
+            {renderAvatar(player.name, player.avatar, 'sm')}
             <span className="text-sm font-medium text-foreground">{player.name}</span>
           </div>
         ))}
@@ -56,7 +74,7 @@ export const LobbyPlayersList = ({ compact = false }: LobbyPlayersListProps) => 
           key={player.id}
           className="flex items-center gap-2 p-3 bg-muted/30 rounded-xl"
         >
-          {renderAvatar(player.avatar)}
+          {renderAvatar(player.name, player.avatar, 'md')}
           <span className="font-medium text-foreground text-sm truncate">{player.name}</span>
         </div>
       ))}
