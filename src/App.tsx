@@ -8,6 +8,7 @@ import SelectPlayer from "./pages/SelectPlayer";
 import Game from "./pages/Game";
 import Leaderboard from "./pages/Leaderboard";
 import Host from "./pages/Host";
+import TVDisplay from "./pages/TVDisplay";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const App = () => (
             <Route path="/game" element={<Game />} />
             <Route path="/leaderboard" element={<Leaderboard />} />
             <Route path="/host" element={<Host />} />
+            <Route path="/tv" element={<TVDisplay />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

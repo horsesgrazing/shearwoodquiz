@@ -1,0 +1,287 @@
+import { useState, useEffect } from 'react';
+import { useGameState } from '@/hooks/useGameState';
+import { useLeaderboard } from '@/hooks/useLeaderboard';
+import { getMainQuestions, getTieBreakerQuestions, Question } from '@/data/questions';
+import { cn } from '@/lib/utils';
+
+const mainQuestions = getMainQuestions();
+const tieBreakerQuestions = getTieBreakerQuestions();
+
+const TVDisplay = () => {
+  const { gameState, loading } = useGameState();
+  const { players } = useLeaderboard();
+  const [showAnswer, setShowAnswer] = useState(false);
+
+  // Reset showAnswer when question changes
+  useEffect(() => {
+    setShowAnswer(false);
+  }, [gameState?.current_question_index]);
+
+  if (loading || !gameState) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <div className="text-8xl animate-float mb-6">🎄</div>
+          <h1 className="font-display text-4xl text-gradient-gold">Loading...</h1>
+        </div>
+      </div>
+    );
+  }
+
+  // Lobby screen
+  if (gameState.status === 'lobby') {
+    return (
+      <div className="min-h-screen bg-background bg-holly-pattern flex flex-col items-center justify-center p-8">
+        <div className="text-center mb-12">
+          <h1 className="font-display text-6xl md:text-8xl text-gradient-gold mb-4">
+            The Shearwoods
+          </h1>
+          <h2 className="font-display text-4xl md:text-6xl text-foreground mb-8">
+            Christmas Quiz
+          </h2>
+          <div className="flex justify-center gap-4 text-6xl animate-float">
+            <span>🎄</span>
+            <span>🎅</span>
+            <span>🎁</span>
+          </div>
+        </div>
+
+        <div className="card-christmas rounded-3xl p-8 max-w-4xl w-full glow-gold">
+          <h3 className="font-display text-3xl text-center mb-6 text-foreground">
+            Players in Lobby ({players.length})
+          </h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {players.map((player) => (
+              <div
+                key={player.id}
+                className="flex flex-col items-center gap-2 p-4 bg-muted/30 rounded-xl"
+              >
+                <span className="text-4xl">{player.avatar || '🎅'}</span>
+                <span className="font-semibold text-foreground">{player.name}</span>
+              </div>
+            ))}
+            {players.length === 0 && (
+              <div className="col-span-full text-center text-muted-foreground py-8">
+                Waiting for players to join...
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Finished screen
+  if (gameState.status === 'finished') {
+    const sortedPlayers = [...players].sort((a, b) => b.score - a.score);
+    const winner = sortedPlayers[0];
+
+    return (
+      <div className="min-h-screen bg-background bg-holly-pattern flex flex-col items-center justify-center p-8">
+        <div className="text-center mb-12">
+          <div className="text-8xl mb-6">🏆</div>
+          <h1 className="font-display text-6xl md:text-8xl text-gradient-gold mb-4">
+            Quiz Complete!
+          </h1>
+        </div>
+
+        {winner && (
+          <div className="card-christmas rounded-3xl p-8 mb-8 glow-gold text-center">
+            <p className="text-2xl text-muted-foreground mb-2">Winner</p>
+            <div className="text-8xl mb-4">{winner.avatar || '🎅'}</div>
+            <h2 className="font-display text-5xl text-foreground mb-2">{winner.name}</h2>
+            <p className="text-4xl text-primary font-bold">{winner.score} points</p>
+          </div>
+        )}
+
+        <div className="card-christmas rounded-2xl p-6 max-w-2xl w-full">
+          <h3 className="font-display text-2xl text-center mb-4">Final Standings</h3>
+          <div className="space-y-3">
+            {sortedPlayers.map((player, index) => (
+              <div
+                key={player.id}
+                className={cn(
+                  "flex items-center gap-4 p-4 rounded-xl",
+                  index === 0 && "bg-primary/20",
+                  index === 1 && "bg-accent/20",
+                  index === 2 && "bg-correct/20",
+                  index > 2 && "bg-muted/30"
+                )}
+              >
+                <span className="text-3xl w-12 text-center">
+                  {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}`}
+                </span>
+                <span className="text-2xl">{player.avatar || '🎅'}</span>
+                <span className="flex-1 font-semibold text-xl">{player.name}</span>
+                <span className="text-2xl font-bold text-primary">{player.score}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Live question screen
+  const isBonus = gameState.status === 'bonus' as string;
+  const allQuestions = isBonus ? tieBreakerQuestions : mainQuestions;
+  const currentQuestion: Question | undefined = allQuestions[gameState.current_question_index];
+
+  if (!currentQuestion) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <p className="text-2xl text-muted-foreground">No question found</p>
+      </div>
+    );
+  }
+
+  const isPictureRound = currentQuestion.round === "Picture Round";
+  const isMusicRound = currentQuestion.type === "music";
+
+  return (
+    <div className="min-h-screen bg-background bg-holly-pattern flex flex-col">
+      {/* Header */}
+      <div className="bg-card/90 backdrop-blur-xl border-b border-border/50 p-6">
+        <div className="flex items-center justify-between max-w-7xl mx-auto">
+          <div className="flex items-center gap-4">
+            <span className="text-4xl">🎄</span>
+            <div>
+              <p className="text-primary font-semibold uppercase tracking-wider text-lg">
+                {currentQuestion.round}
+              </p>
+              <p className="text-muted-foreground text-sm">
+                Question {gameState.current_question_index + 1} of {allQuestions.length}
+              </p>
+            </div>
+          </div>
+          <div className="font-display text-2xl text-gradient-gold">
+            The Shearwoods Christmas Quiz
+          </div>
+        </div>
+      </div>
+
+      {/* Main content */}
+      <div className="flex-1 flex flex-col items-center justify-center p-8">
+        {/* Picture Round - Image Placeholder */}
+        {isPictureRound && (
+          <div className="mb-8 w-full max-w-2xl">
+            <div className="aspect-video bg-muted/50 rounded-2xl border-2 border-dashed border-border flex items-center justify-center">
+              <div className="text-center">
+                <span className="text-6xl mb-4 block">🖼️</span>
+                <p className="text-muted-foreground text-lg">Image for Question {currentQuestion.id}</p>
+                <p className="text-xs text-muted-foreground/50 mt-2">Add image later</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Music Round - Spotify Placeholder */}
+        {isMusicRound && (
+          <div className="mb-8 w-full max-w-xl">
+            <div className="bg-[#1DB954]/10 border border-[#1DB954]/30 rounded-2xl p-6 flex items-center gap-4">
+              <span className="text-5xl">🎵</span>
+              <div className="flex-1">
+                <p className="text-[#1DB954] font-semibold text-lg">Spotify Embed</p>
+                <p className="text-muted-foreground text-sm">Play the song for this question</p>
+              </div>
+              <div className="bg-[#1DB954] text-black font-bold px-4 py-2 rounded-full text-sm">
+                PLAY
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Question */}
+        <div className="text-center max-w-5xl">
+          <h2 className="font-display text-4xl md:text-6xl text-foreground leading-tight mb-12">
+            {currentQuestion.question}
+          </h2>
+
+          {/* Options */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            {Object.entries(currentQuestion.options).map(([letter, text]) => {
+              if (!text) return null;
+              const isCorrect = letter === currentQuestion.correctOption;
+              
+              return (
+                <div
+                  key={letter}
+                  className={cn(
+                    "p-6 rounded-2xl border-2 transition-all duration-300",
+                    showAnswer && isCorrect
+                      ? "bg-correct/20 border-correct glow-green"
+                      : "bg-card border-border/50"
+                  )}
+                >
+                  <div className="flex items-center gap-4">
+                    <span
+                      className={cn(
+                        "w-14 h-14 rounded-full flex items-center justify-center font-bold text-2xl",
+                        showAnswer && isCorrect
+                          ? "bg-correct text-correct-foreground"
+                          : "bg-primary/20 text-primary"
+                      )}
+                    >
+                      {letter}
+                    </span>
+                    <span className="text-2xl font-medium text-foreground">{text}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Music round hint */}
+          {isMusicRound && (
+            <div className="mt-8 text-muted-foreground">
+              <p className="text-lg">Artist: <span className="font-bold text-foreground">{showAnswer ? currentQuestion.artist : '???'}</span></p>
+              <p className="text-lg">Year: <span className="font-bold text-foreground">{showAnswer ? currentQuestion.year : '????'}</span></p>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Footer with mini leaderboard */}
+      <div className="bg-card/90 backdrop-blur-xl border-t border-border/50 p-4">
+        <div className="flex items-center justify-center gap-8 max-w-5xl mx-auto">
+          {players.slice(0, 5).map((player, index) => (
+            <div key={player.id} className="flex items-center gap-2">
+              <span className="text-lg">
+                {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : ''}
+              </span>
+              <span className="text-xl">{player.avatar || '🎅'}</span>
+              <span className="font-semibold">{player.name}</span>
+              <span className="text-primary font-bold">{player.score}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Keyboard hint for host */}
+      <div className="fixed bottom-4 right-4 text-xs text-muted-foreground/50">
+        Press <kbd className="px-2 py-1 bg-muted rounded">Space</kbd> to reveal answer
+      </div>
+
+      {/* Keyboard listener for revealing answer */}
+      <KeyboardListener onReveal={() => setShowAnswer(true)} />
+    </div>
+  );
+};
+
+// Keyboard listener component
+const KeyboardListener = ({ onReveal }: { onReveal: () => void }) => {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.code === 'Space' || e.key === ' ') {
+        e.preventDefault();
+        onReveal();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onReveal]);
+
+  return null;
+};
+
+export default TVDisplay;

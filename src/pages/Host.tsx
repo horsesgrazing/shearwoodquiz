@@ -12,8 +12,9 @@ import { QuizHeader } from '@/components/QuizHeader';
 import { BottomNav } from '@/components/BottomNav';
 import { Button } from '@/components/ui/button';
 import { LeaderboardTable } from '@/components/LeaderboardTable';
+import { LobbyPlayersList } from '@/components/LobbyPlayersList';
 import { toast } from 'sonner';
-import { Play, SkipForward, SkipBack, Square, RotateCcw, Trash2, Users } from 'lucide-react';
+import { Play, SkipForward, SkipBack, Square, RotateCcw, Trash2, Users, Monitor, ExternalLink } from 'lucide-react';
 
 const Host = () => {
   const navigate = useNavigate();
@@ -105,6 +106,17 @@ const Host = () => {
           <h1 className="font-display font-bold text-xl text-gradient-gold">Quizmaster Controls</h1>
         </div>
 
+        {/* TV Display Button */}
+        <Button
+          onClick={() => window.open('/tv', '_blank')}
+          variant="outline"
+          className="w-full h-12 rounded-xl border-primary/50 text-primary hover:bg-primary/10"
+        >
+          <Monitor className="w-4 h-4 mr-2" />
+          Open TV Display
+          <ExternalLink className="w-3 h-3 ml-2" />
+        </Button>
+
         {/* Game Status */}
         <div className="card-christmas rounded-xl p-4">
           <div className="flex items-center justify-between mb-3">
@@ -146,9 +158,18 @@ const Host = () => {
         {/* Control Buttons */}
         <div className="space-y-3">
           {gameState.status === 'lobby' && (
-            <Button onClick={handleStartGame} className="w-full h-14 text-base font-semibold btn-christmas-green rounded-xl">
-              <Play className="w-5 h-5 mr-2" /> Start Quiz
-            </Button>
+            <>
+              <div className="card-christmas rounded-xl p-4 mb-3">
+                <div className="flex items-center gap-2 mb-3">
+                  <Users className="w-4 h-4 text-primary" />
+                  <span className="font-semibold text-sm">Players in Lobby ({players.length})</span>
+                </div>
+                <LobbyPlayersList compact />
+              </div>
+              <Button onClick={handleStartGame} className="w-full h-14 text-base font-semibold btn-christmas-green rounded-xl">
+                <Play className="w-5 h-5 mr-2" /> Start Quiz
+              </Button>
+            </>
           )}
 
           {gameState.status === 'live' && (
