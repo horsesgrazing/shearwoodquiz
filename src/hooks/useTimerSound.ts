@@ -106,9 +106,46 @@ export const useTimerSound = () => {
       oscillator.start(ctx.currentTime);
       oscillator.stop(ctx.currentTime + 0.3);
     } catch (e) {
+    console.log('Audio not supported');
+    }
+  }, [getAudioContext]);
+
+  const playVictory = useCallback(() => {
+    try {
+      const ctx = getAudioContext();
+      
+      // Play a triumphant fanfare
+      const notes = [
+        { freq: 523, time: 0 },      // C5
+        { freq: 659, time: 0.15 },   // E5
+        { freq: 784, time: 0.3 },    // G5
+        { freq: 1047, time: 0.45 },  // C6
+        { freq: 784, time: 0.6 },    // G5
+        { freq: 1047, time: 0.75 },  // C6 (hold)
+      ];
+
+      notes.forEach(({ freq, time }) => {
+        const oscillator = ctx.createOscillator();
+        const gainNode = ctx.createGain();
+
+        oscillator.connect(gainNode);
+        gainNode.connect(ctx.destination);
+
+        oscillator.frequency.value = freq;
+        oscillator.type = 'triangle';
+
+        const startTime = ctx.currentTime + time;
+        const duration = time === 0.75 ? 0.4 : 0.15;
+        gainNode.gain.setValueAtTime(0.35, startTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + duration);
+
+        oscillator.start(startTime);
+        oscillator.stop(startTime + duration);
+      });
+    } catch (e) {
       console.log('Audio not supported');
     }
   }, [getAudioContext]);
 
-  return { playTick, playTimeUp, playCorrect, playIncorrect };
+  return { playTick, playTimeUp, playCorrect, playIncorrect, playVictory };
 };

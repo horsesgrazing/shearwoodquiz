@@ -5,6 +5,7 @@ import { useTimerSound } from '@/hooks/useTimerSound';
 import { getMainQuestions, getTieBreakerQuestions, Question } from '@/data/questions';
 import { isHost } from '@/data/players';
 import { cn } from '@/lib/utils';
+import confetti from 'canvas-confetti';
 
 const mainQuestions = getMainQuestions();
 const tieBreakerQuestions = getTieBreakerQuestions();
@@ -14,11 +15,15 @@ const TIMER_DURATION = 10; // seconds
 const TVDisplay = () => {
   const { gameState, loading } = useGameState();
   const { players } = useLeaderboard();
-  const { playTick, playTimeUp } = useTimerSound();
+  const { playTick, playTimeUp, playVictory } = useTimerSound();
   const [showAnswer, setShowAnswer] = useState(false);
   const [timeLeft, setTimeLeft] = useState(TIMER_DURATION);
   const [timerActive, setTimerActive] = useState(false);
   const lastTickRef = useRef(TIMER_DURATION);
+  
+  // Winner reveal state
+  const [revealPhase, setRevealPhase] = useState<'suspense' | 'winner' | null>(null);
+  const hasPlayedVictoryRef = useRef(false);
 
   // Reset state when question changes
   useEffect(() => {
@@ -118,25 +123,115 @@ const TVDisplay = () => {
     );
   }
 
+  // Filter out host from player rankings
+  const eligiblePlayers = players.filter(p => !isHost(p.name));
+  
+  // Detect ties among top players
+  const detectTie = () => {
+    if (eligiblePlayers.length < 2) return false;
+    const sortedPlayers = [...eligiblePlayers].sort((a, b) => b.score - a.score);
+    return sortedPlayers.length >= 2 && sortedPlayers[0].score === sortedPlayers[1].score;
+  };
+
+  // Winner reveal animation effect
+  useEffect(() => {
+    if (gameState?.status === 'finished' && !hasPlayedVictoryRef.current) {
+      hasPlayedVictoryRef.current = true;
+      setRevealPhase('suspense');
+      
+      // After suspense, reveal the winner
+      const revealTimer = setTimeout(() => {
+        setRevealPhase('winner');
+        playVictory();
+        
+        // Fire confetti
+        const duration = 3000;
+        const end = Date.now() + duration;
+        
+        const frame = () => {
+          confetti({
+            particleCount: 7,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0, y: 0.7 },
+            colors: ['#FFD700', '#FFA500', '#22c55e', '#ef4444', '#ffffff']
+          });
+          confetti({
+            particleCount: 7,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1, y: 0.7 },
+            colors: ['#FFD700', '#FFA500', '#22c55e', '#ef4444', '#ffffff']
+          });
+          
+          if (Date.now() < end) {
+            requestAnimationFrame(frame);
+          }
+        };
+        frame();
+      }, 2500);
+      
+      return () => clearTimeout(revealTimer);
+    }
+  }, [gameState?.status, playVictory]);
+
+  // Reset reveal phase when game restarts
+  useEffect(() => {
+    if (gameState?.status !== 'finished') {
+      setRevealPhase(null);
+      hasPlayedVictoryRef.current = false;
+    }
+  }, [gameState?.status]);
+
   // Finished screen
   if (gameState.status === 'finished') {
-    const sortedPlayers = [...players].sort((a, b) => b.score - a.score);
+    const sortedPlayers = [...eligiblePlayers].sort((a, b) => b.score - a.score);
     const winner = sortedPlayers[0];
+    const hasTie = detectTie();
+
+    // Suspense phase
+    if (revealPhase === 'suspense') {
+      return (
+        <div className="min-h-screen bg-background bg-holly-pattern flex flex-col items-center justify-center p-8">
+          <div className="text-center">
+            <div className="text-8xl animate-pulse mb-8">🥁</div>
+            <h1 className="font-display text-5xl md:text-7xl text-gradient-gold animate-pulse">
+              And the winner is...
+            </h1>
+          </div>
+        </div>
+      );
+    }
 
     return (
       <div className="min-h-screen bg-background bg-holly-pattern flex flex-col items-center justify-center p-8">
         <div className="text-center mb-12">
-          <div className="text-8xl mb-6">🏆</div>
+          <div className="text-8xl mb-6 animate-bounce">🏆</div>
           <h1 className="font-display text-6xl md:text-8xl text-gradient-gold mb-4">
             Quiz Complete!
           </h1>
         </div>
 
         {winner && (
-          <div className="card-christmas rounded-3xl p-8 mb-8 glow-gold text-center">
-            <p className="text-2xl text-muted-foreground mb-2">Winner</p>
-            <div className="text-8xl mb-4">{winner.avatar || '🎅'}</div>
-            <h2 className="font-display text-5xl text-foreground mb-2">{winner.name}</h2>
+          <div className="card-christmas rounded-3xl p-8 mb-8 glow-gold text-center animate-scale-in">
+            <p className="text-2xl text-muted-foreground mb-2">
+              {hasTie ? '🎉 Joint Winners! 🎉' : '🎉 Winner 🎉'}
+            </p>
+            {hasTie ? (
+              <div className="flex justify-center gap-8 mb-4">
+                {sortedPlayers.filter(p => p.score === winner.score).map(p => (
+                  <div key={p.id} className="text-center">
+                    <div className="text-7xl mb-2">{p.avatar || '🎅'}</div>
+                    <h2 className="font-display text-4xl text-foreground">{p.name}</h2>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <>
+                <div className="text-8xl mb-4">{winner.avatar || '🎅'}</div>
+                <h2 className="font-display text-5xl text-foreground mb-2">{winner.name}</h2>
+              </>
+            )}
             <p className="text-4xl text-primary font-bold">{winner.score} points</p>
           </div>
         )}
@@ -148,8 +243,8 @@ const TVDisplay = () => {
               <div
                 key={player.id}
                 className={cn(
-                  "flex items-center gap-4 p-4 rounded-xl",
-                  index === 0 && "bg-primary/20",
+                  "flex items-center gap-4 p-4 rounded-xl transition-all",
+                  index === 0 && "bg-primary/20 scale-105",
                   index === 1 && "bg-accent/20",
                   index === 2 && "bg-correct/20",
                   index > 2 && "bg-muted/30"
