@@ -3,7 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 
 interface GameState {
   id: number;
-  status: 'lobby' | 'live' | 'finished';
+  status: 'lobby' | 'live' | 'finished' | 'bonus';
   current_question_index: number;
   updated_at: string;
 }
