@@ -4,6 +4,10 @@ import dannyAvatar from '@/assets/avatars/danny.png';
 import sadieAvatar from '@/assets/avatars/sadie.png';
 import amyAvatar from '@/assets/avatars/amy.png';
 import bradAvatar from '@/assets/avatars/brad.png';
+import mariAvatar from '@/assets/avatars/mari.png';
+import rayAvatar from '@/assets/avatars/ray.png';
+import emmaAvatar from '@/assets/avatars/emma.png';
+import hostAvatar from '@/assets/avatars/host.png';
 
 export interface PlayerProfile {
   name: string;
@@ -18,10 +22,10 @@ export const predefinedPlayers: PlayerProfile[] = [
   { name: "Sadie", avatar: sadieAvatar },
   { name: "Amy", avatar: amyAvatar },
   { name: "Brad", avatar: bradAvatar },
-  { name: "Mari", avatar: "🔔" },
-  { name: "Ray", avatar: "🎿" },
-  { name: "Emma", avatar: "✨" },
-  { name: "Host", avatar: "👑" }, // Quizmaster account - do not remove!
+  { name: "Mari", avatar: mariAvatar },
+  { name: "Ray", avatar: rayAvatar },
+  { name: "Emma", avatar: emmaAvatar },
+  { name: "Host", avatar: hostAvatar }, // Quizmaster account - do not remove!
 ];
 
 export const HOST_NAME = "Host";
