@@ -29,22 +29,33 @@ const SelectPlayer = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background sparkle-bg pb-24">
-      <div className="sticky top-0 z-50 bg-card/90 backdrop-blur-lg border-b border-border">
-        <div className="flex items-center gap-3 px-4 py-3 max-w-md mx-auto">
-          <Button variant="ghost" size="icon" onClick={() => navigate('/')}>
+    <div className="min-h-screen bg-background bg-holly-pattern pb-28 relative overflow-hidden">
+      {/* Snowfall */}
+      <div className="absolute inset-0 snowfall pointer-events-none opacity-20" />
+      
+      {/* Header */}
+      <div className="sticky top-0 z-50 bg-card/95 backdrop-blur-xl border-b border-border/50">
+        <div className="flex items-center gap-3 px-4 py-4 max-w-md mx-auto">
+          <Button variant="ghost" size="icon" onClick={() => navigate('/')} className="rounded-xl">
             <ArrowLeft className="w-5 h-5" />
           </Button>
-          <h1 className="font-display font-bold text-xl text-foreground">Who's Playing?</h1>
+          <div>
+            <h1 className="font-display font-bold text-xl text-foreground">Who's Playing?</h1>
+            <p className="text-xs text-muted-foreground">Select your name to join</p>
+          </div>
+          <span className="ml-auto text-2xl">🎅</span>
         </div>
       </div>
 
-      <div className="px-4 py-6 max-w-md mx-auto">
-        <p className="text-center text-muted-foreground mb-6">
-          Select your name to join the quiz
-        </p>
+      <div className="px-4 py-6 max-w-md mx-auto relative z-10">
+        {/* Holly decoration */}
+        <div className="flex justify-center gap-2 mb-6">
+          <span className="text-lg">🌿</span>
+          <span className="text-sm">🍒</span>
+          <span className="text-lg">🌿</span>
+        </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-3">
           {predefinedPlayers.map((player) => (
             <PlayerCard
               key={player.name}

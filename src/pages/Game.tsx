@@ -26,7 +26,6 @@ const Game = () => {
   const [waitingForNext, setWaitingForNext] = useState(false);
   const [lastQuestionIndex, setLastQuestionIndex] = useState(-1);
 
-  // Redirect if not logged in
   useEffect(() => {
     if (!currentPlayer) {
       navigate('/select-player');
@@ -36,7 +35,6 @@ const Game = () => {
     }
   }, [currentPlayer, navigate]);
 
-  // Reset state when question changes
   useEffect(() => {
     if (gameState && gameState.current_question_index !== lastQuestionIndex) {
       setLastQuestionIndex(gameState.current_question_index);
@@ -44,7 +42,6 @@ const Game = () => {
       setShowResult(false);
       setWaitingForNext(false);
       
-      // Check if already answered this question
       const currentQuestion = questions[gameState.current_question_index];
       if (currentQuestion && hasAnsweredQuestion(currentQuestion.id)) {
         const existingAnswer = getAnswer(currentQuestion.id);
@@ -58,31 +55,30 @@ const Game = () => {
 
   if (gameLoading || !gameState) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-background bg-holly-pattern flex items-center justify-center">
         <div className="text-center">
-          <div className="text-4xl animate-float mb-4">🎄</div>
+          <div className="text-5xl animate-float mb-4">🎄</div>
           <p className="text-muted-foreground">Loading...</p>
         </div>
       </div>
     );
   }
 
-  // Lobby state
   if (gameState.status === 'lobby') {
     return (
-      <div className="min-h-screen bg-background sparkle-bg pb-24">
+      <div className="min-h-screen bg-background bg-holly-pattern pb-28">
         <QuizHeader />
         <div className="flex flex-col items-center justify-center px-6 py-12">
           <div className="text-6xl animate-float mb-6">🎅</div>
           <h2 className="font-display font-bold text-2xl text-foreground mb-2 text-center">
             Waiting for Host
           </h2>
-          <p className="text-muted-foreground text-center mb-8">
+          <p className="text-muted-foreground text-center mb-8 text-sm">
             The quiz will begin shortly. Watch the TV!
           </p>
-          <div className="bg-card rounded-2xl p-6 border border-border w-full max-w-xs">
-            <p className="text-center text-muted-foreground mb-2">Your score</p>
-            <p className="text-center font-display font-bold text-4xl text-accent">
+          <div className="card-christmas rounded-2xl p-6 w-full max-w-xs text-center">
+            <p className="text-sm text-muted-foreground mb-2">Your score</p>
+            <p className="font-display font-bold text-5xl text-gradient-gold">
               {getPlayerScore(currentPlayer || '')}
             </p>
           </div>
@@ -92,35 +88,34 @@ const Game = () => {
     );
   }
 
-  // Game finished
   if (gameState.status === 'finished') {
     const rank = getPlayerRank(currentPlayer || '');
     const score = getPlayerScore(currentPlayer || '');
     
     return (
-      <div className="min-h-screen bg-background sparkle-bg pb-24">
+      <div className="min-h-screen bg-background bg-holly-pattern pb-28">
         <QuizHeader />
         <div className="flex flex-col items-center justify-center px-6 py-12">
           <div className="text-6xl animate-float mb-6">🏆</div>
           <h2 className="font-display font-bold text-2xl text-foreground mb-2 text-center">
             Quiz Complete!
           </h2>
-          <p className="text-muted-foreground text-center mb-8">
+          <p className="text-muted-foreground text-center mb-8 text-sm">
             Thanks for playing!
           </p>
-          <div className="bg-card rounded-2xl p-6 border border-border w-full max-w-xs text-center">
-            <p className="text-muted-foreground mb-2">Your final position</p>
-            <p className="font-display font-bold text-5xl text-gold mb-4">
+          <div className="card-christmas rounded-2xl p-6 w-full max-w-xs text-center glow-gold">
+            <p className="text-sm text-muted-foreground mb-2">Your final position</p>
+            <p className="font-display font-bold text-5xl text-gradient-gold mb-4">
               #{rank}
             </p>
-            <p className="text-muted-foreground mb-1">Score</p>
+            <p className="text-sm text-muted-foreground mb-1">Score</p>
             <p className="font-display font-bold text-3xl text-accent">
               {score} points
             </p>
           </div>
           <Button 
             onClick={() => navigate('/leaderboard')} 
-            className="mt-6"
+            className="mt-6 btn-christmas-green rounded-xl"
           >
             View Full Leaderboard
           </Button>
@@ -130,28 +125,27 @@ const Game = () => {
     );
   }
 
-  // Waiting for next question
   if (waitingForNext) {
     const rank = getPlayerRank(currentPlayer || '');
     const score = getPlayerScore(currentPlayer || '');
     
     return (
-      <div className="min-h-screen bg-background sparkle-bg pb-24">
+      <div className="min-h-screen bg-background bg-holly-pattern pb-28">
         <QuizHeader />
         <div className="flex flex-col items-center justify-center px-6 py-12">
           <div className="text-5xl animate-float mb-6">📺</div>
           <h2 className="font-display font-bold text-xl text-foreground mb-2 text-center">
             Waiting for next question...
           </h2>
-          <p className="text-muted-foreground text-center mb-8">
+          <p className="text-muted-foreground text-center mb-8 text-sm">
             Watch the TV for the next question!
           </p>
-          <div className="bg-card rounded-2xl p-6 border border-border w-full max-w-xs text-center">
-            <p className="text-muted-foreground mb-2">Your position</p>
-            <p className="font-display font-bold text-4xl text-gold mb-4">
+          <div className="card-christmas rounded-2xl p-6 w-full max-w-xs text-center">
+            <p className="text-sm text-muted-foreground mb-2">Your position</p>
+            <p className="font-display font-bold text-4xl text-gradient-gold mb-4">
               #{rank}
             </p>
-            <p className="text-muted-foreground mb-1">Score</p>
+            <p className="text-sm text-muted-foreground mb-1">Score</p>
             <p className="font-display font-bold text-2xl text-accent">
               {score} points
             </p>
@@ -162,7 +156,6 @@ const Game = () => {
     );
   }
 
-  // Active question
   const currentQuestion = questions[gameState.current_question_index];
   if (!currentQuestion) {
     return (
@@ -184,7 +177,8 @@ const Game = () => {
         confetti({
           particleCount: 100,
           spread: 70,
-          origin: { y: 0.6 }
+          origin: { y: 0.6 },
+          colors: ['#22c55e', '#f59e0b', '#ef4444', '#ffffff']
         });
         toast.success('Correct! 🎉');
       } else {
@@ -204,27 +198,27 @@ const Game = () => {
   const alreadyAnswered = hasAnsweredQuestion(currentQuestion.id);
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background bg-holly-pattern pb-28">
       <QuizHeader />
       
-      <div className="px-4 py-6 max-w-md mx-auto">
+      <div className="px-4 py-5 max-w-md mx-auto">
         {/* Question Header */}
-        <div className="mb-6">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium text-primary">
+        <div className="mb-5">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-xs font-semibold text-primary uppercase tracking-wider bg-primary/10 px-3 py-1 rounded-full">
               {currentQuestion.round}
             </span>
-            <span className="text-sm text-muted-foreground">
-              Q{gameState.current_question_index + 1} of {questions.length}
+            <span className="text-xs text-muted-foreground font-medium">
+              Q{gameState.current_question_index + 1}/{questions.length}
             </span>
           </div>
-          <h2 className="font-display font-bold text-xl text-foreground">
+          <h2 className="font-display font-bold text-xl text-foreground leading-snug">
             {currentQuestion.question}
           </h2>
         </div>
 
         {/* Answer Options */}
-        <div className="space-y-3 mb-6">
+        <div className="space-y-3 mb-5">
           {(['A', 'B', 'C', 'D'] as const).map((option) => (
             <AnswerButton
               key={option}
@@ -244,13 +238,12 @@ const Game = () => {
           <Button
             onClick={handleSubmit}
             disabled={!selectedOption || isSubmitting}
-            className="w-full h-14 text-lg font-display font-bold"
+            className="w-full h-14 text-base font-semibold btn-christmas-red rounded-xl"
           >
-            {isSubmitting ? 'Submitting...' : 'Lock In Answer'}
+            {isSubmitting ? 'Submitting...' : '🔒 Lock In Answer'}
           </Button>
         ) : (
           <div className="space-y-4">
-            {/* Result Banner */}
             <div className={`p-4 rounded-xl text-center ${
               getAnswer(currentQuestion.id)?.is_correct 
                 ? 'bg-correct/20 border-2 border-correct' 
@@ -259,14 +252,14 @@ const Game = () => {
               <p className="font-display font-bold text-xl">
                 {getAnswer(currentQuestion.id)?.is_correct ? '🎉 CORRECT!' : '😅 Unlucky!'}
               </p>
-              <p className="text-sm text-muted-foreground mt-1">
-                Your score: {getPlayerScore(currentPlayer || '')} | Rank: #{getPlayerRank(currentPlayer || '')}
+              <p className="text-xs text-muted-foreground mt-1">
+                Score: {getPlayerScore(currentPlayer || '')} • Rank: #{getPlayerRank(currentPlayer || '')}
               </p>
             </div>
             
             <Button
               onClick={handleNextClick}
-              className="w-full h-14 text-lg font-display font-bold bg-secondary hover:bg-secondary/90"
+              className="w-full h-14 text-base font-semibold btn-christmas-green rounded-xl"
             >
               Continue →
             </Button>
