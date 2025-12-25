@@ -2,6 +2,7 @@ import { usePlayerContext } from '@/contexts/PlayerContext';
 import { useNavigate } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { isImageAvatar } from '@/data/players';
 
 export const QuizHeader = () => {
   const { currentPlayer, playerAvatar, clearPlayer } = usePlayerContext();
@@ -10,6 +11,20 @@ export const QuizHeader = () => {
   const handleLogout = () => {
     clearPlayer();
     navigate('/');
+  };
+
+  const renderAvatar = () => {
+    if (!playerAvatar) return <span className="text-lg">🎄</span>;
+    
+    if (isImageAvatar(playerAvatar)) {
+      return (
+        <div className="w-7 h-7 rounded-full overflow-hidden border border-primary/30">
+          <img src={playerAvatar} alt="" className="w-full h-full object-cover" />
+        </div>
+      );
+    }
+    
+    return <span className="text-lg">{playerAvatar}</span>;
   };
 
   return (
@@ -24,7 +39,7 @@ export const QuizHeader = () => {
         </div>
         {currentPlayer && (
           <div className="flex items-center gap-2 bg-muted/50 rounded-full pl-3 pr-1 py-1">
-            <span className="text-lg">{playerAvatar}</span>
+            {renderAvatar()}
             <span className="text-sm font-medium text-foreground">{currentPlayer}</span>
             <Button variant="ghost" size="icon" onClick={handleLogout} className="h-8 w-8 rounded-full hover:bg-primary/20">
               <LogOut className="w-4 h-4" />

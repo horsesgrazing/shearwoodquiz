@@ -3,7 +3,7 @@ import { useGameState } from '@/hooks/useGameState';
 import { useLeaderboard } from '@/hooks/useLeaderboard';
 import { useTimerSound } from '@/hooks/useTimerSound';
 import { getMainQuestions, getTieBreakerQuestions, Question } from '@/data/questions';
-import { isHost } from '@/data/players';
+import { isHost, isImageAvatar } from '@/data/players';
 import { cn } from '@/lib/utils';
 import confetti from 'canvas-confetti';
 
@@ -440,7 +440,13 @@ const TVDisplay = () => {
               <span className="text-lg">
                 {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : ''}
               </span>
-              <span className="text-xl">{player.avatar || '🎅'}</span>
+              {player.avatar && isImageAvatar(player.avatar) ? (
+                <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/30 shadow-md">
+                  <img src={player.avatar} alt="" className="w-full h-full object-cover" />
+                </div>
+              ) : (
+                <span className="text-xl">{player.avatar || '🎅'}</span>
+              )}
               <span className="font-semibold">{player.name}</span>
               <span className="text-primary font-bold">{player.score}</span>
             </div>
