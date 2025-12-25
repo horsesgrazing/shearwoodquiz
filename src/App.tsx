@@ -3,6 +3,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { PlayerProvider } from "@/contexts/PlayerContext";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import Home from "./pages/Home";
 import SelectPlayer from "./pages/SelectPlayer";
 import Game from "./pages/Game";
@@ -25,7 +26,7 @@ const App = () => (
             <Route path="/game" element={<Game />} />
             <Route path="/leaderboard" element={<Leaderboard />} />
             <Route path="/host" element={<Host />} />
-            <Route path="/tv" element={<TVDisplay />} />
+            <Route path="/tv" element={<ErrorBoundary><TVDisplay /></ErrorBoundary>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
