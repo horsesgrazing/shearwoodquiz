@@ -342,7 +342,7 @@ const TVDisplay = () => {
     );
   }
 
-  const isPictureRound = currentQuestion.round === "Picture Round";
+  const isPictureRound = currentQuestion.round === "Picture Round" || currentQuestion.round === "Celebrities" || currentQuestion.round === "Logos & Brands";
   const isMusicRound = currentQuestion.type === "music";
 
   const toPublicAssetUrl = (path: string) => {
