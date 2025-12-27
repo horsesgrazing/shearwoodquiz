@@ -144,20 +144,6 @@ const Host = () => {
                   Answer: <span className="text-correct font-bold">{currentQuestion.correctOption}</span>
                 </p>
                 
-                {/* Spotify Embedded Player for Music Round */}
-                {currentQuestion.type === 'music' && currentQuestion.spotifyUrl && (
-                  <div className="mt-3">
-                    <iframe
-                      src={currentQuestion.spotifyUrl.replace('open.spotify.com/track', 'open.spotify.com/embed/track').split('?')[0]}
-                      width="100%"
-                      height="80"
-                      frameBorder="0"
-                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                      loading="lazy"
-                      className="rounded-xl"
-                    />
-                  </div>
-                )}
               </div>
               <div className="flex items-center gap-2 mt-3 p-2 bg-muted/30 rounded-lg">
                 <Users className="w-4 h-4 text-muted-foreground" />

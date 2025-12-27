@@ -12,7 +12,7 @@ interface GameTimerProps {
 
 export const GameTimer = ({ 
   questionIndex, 
-  duration = 10, 
+  duration = 15, 
   onTimeUp,
   disabled = false,
   compact = false
