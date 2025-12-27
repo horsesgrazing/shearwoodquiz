@@ -211,23 +211,25 @@ const Game = () => {
     );
   }
 
+  const isDoublePoints = (gameState.current_question_index + 1) % 10 === 0;
+
   const handleSubmit = async () => {
     if (!selectedOption || isSubmitting) return;
     
     setIsSubmitting(true);
     try {
-      const isCorrect = await submitAnswer(currentQuestion.id, selectedOption);
+      const isCorrect = await submitAnswer(currentQuestion.id, selectedOption, gameState.current_question_index);
       setShowResult(true);
       
       if (isCorrect) {
         playCorrect();
         confetti({
-          particleCount: 100,
+          particleCount: isDoublePoints ? 200 : 100,
           spread: 70,
           origin: { y: 0.6 },
           colors: ['#22c55e', '#f59e0b', '#ef4444', '#ffffff']
         });
-        toast.success('Correct! 🎉');
+        toast.success(isDoublePoints ? 'Correct! DOUBLE POINTS! 🎉🎉' : 'Correct! 🎉');
       } else {
         playIncorrect();
         toast.error('Unlucky! 😅');
@@ -246,18 +248,22 @@ const Game = () => {
     setMusicSubmission({ artist: artistGuess, year: yearGuess });
     
     try {
-      const points = await submitMusicAnswer(currentQuestion.id, artistGuess, yearGuess);
+      const points = await submitMusicAnswer(currentQuestion.id, artistGuess, yearGuess, gameState.current_question_index);
       setShowResult(true);
       
       if (points > 0) {
         playCorrect();
         confetti({
-          particleCount: points === 2 ? 150 : 80,
+          particleCount: points >= 3 ? 200 : points === 2 ? 150 : 80,
           spread: 70,
           origin: { y: 0.6 },
           colors: ['#22c55e', '#f59e0b', '#ef4444', '#ffffff']
         });
-        toast.success(`${points === 2 ? 'Perfect! Both correct!' : 'Partial correct!'} +${points} points 🎉`);
+        const basePoints = isDoublePoints ? points / 2 : points;
+        const message = isDoublePoints 
+          ? `${basePoints === 2 ? 'Perfect!' : 'Partial!'} DOUBLE POINTS! +${points} 🎉🎉`
+          : `${points === 2 ? 'Perfect! Both correct!' : 'Partial correct!'} +${points} points 🎉`;
+        toast.success(message);
       } else {
         playIncorrect();
         toast.error('Unlucky! 😅');
@@ -284,6 +290,11 @@ const Game = () => {
             <span className="text-xs font-semibold text-primary uppercase tracking-wider bg-primary/10 px-3 py-1 rounded-full">
               {currentQuestion.round}
             </span>
+            {isDoublePoints && (
+              <span className="text-xs font-bold text-black uppercase tracking-wider bg-gradient-to-r from-yellow-500 via-amber-400 to-yellow-500 px-3 py-1 rounded-full animate-pulse">
+                ⭐ 2x POINTS ⭐
+              </span>
+            )}
             <span className="text-xs text-muted-foreground font-medium">
               Q{gameState.current_question_index + 1}/{mainQuestions.length}
             </span>

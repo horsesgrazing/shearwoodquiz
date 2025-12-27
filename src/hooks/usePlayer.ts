@@ -45,7 +45,7 @@ export const usePlayer = (playerName: string | null) => {
     return answers.find(a => a.question_id === questionId);
   };
 
-  const submitAnswer = async (questionId: number, selectedOption: string): Promise<boolean> => {
+  const submitAnswer = async (questionId: number, selectedOption: string, questionIndex?: number): Promise<boolean> => {
     if (!playerName) return false;
     
     const question = questions.find(q => q.id === questionId);
@@ -69,7 +69,11 @@ export const usePlayer = (playerName: string | null) => {
     }
 
     // Update player score if correct
+    // Double points for every 10th question (index 9, 19, 29, etc.)
     if (isCorrect) {
+      const isDoublePoints = questionIndex !== undefined && (questionIndex + 1) % 10 === 0;
+      const pointsToAdd = isDoublePoints ? 2 : 1;
+      
       const { data: player } = await supabase
         .from('players')
         .select('score')
@@ -79,7 +83,7 @@ export const usePlayer = (playerName: string | null) => {
       if (player) {
         await supabase
           .from('players')
-          .update({ score: (player.score || 0) + 1 })
+          .update({ score: (player.score || 0) + pointsToAdd })
           .eq('name', playerName);
       }
     }
@@ -89,7 +93,7 @@ export const usePlayer = (playerName: string | null) => {
     return isCorrect;
   };
 
-  const submitMusicAnswer = async (questionId: number, artistGuess: string, yearGuess: number): Promise<number> => {
+  const submitMusicAnswer = async (questionId: number, artistGuess: string, yearGuess: number, questionIndex?: number): Promise<number> => {
     if (!playerName) return 0;
     
     const question = questions.find(q => q.id === questionId);
@@ -101,8 +105,14 @@ export const usePlayer = (playerName: string | null) => {
     // Check if year is correct (±1 tolerance)
     const yearCorrect = question.year !== undefined && Math.abs(yearGuess - question.year) <= 1;
 
-    const points = (artistCorrect ? 1 : 0) + (yearCorrect ? 1 : 0);
+    let points = (artistCorrect ? 1 : 0) + (yearCorrect ? 1 : 0);
     const isCorrect = points > 0;
+
+    // Double points for every 10th question
+    const isDoublePoints = questionIndex !== undefined && (questionIndex + 1) % 10 === 0;
+    if (isDoublePoints && points > 0) {
+      points = points * 2;
+    }
 
     // Store as combined string for retrieval
     const combinedAnswer = `${artistGuess}|${yearGuess}`;
