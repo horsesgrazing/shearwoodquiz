@@ -7,7 +7,7 @@ import { getMainQuestions, getTieBreakerQuestions, Question } from '@/data/quest
 import { isHost, isImageAvatar, getPredefinedAvatarForName } from '@/data/players';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Play, SkipForward, Eye } from 'lucide-react';
+import { SkipForward, Eye, PlayCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 const mainQuestions = getMainQuestions();
@@ -27,9 +27,8 @@ const TVDisplay = () => {
   const [timerActive, setTimerActive] = useState(false);
   const [timerStarted, setTimerStarted] = useState(false);
   const [imageLoadFailed, setImageLoadFailed] = useState(false);
-  const [spotifyPlaying, setSpotifyPlaying] = useState(false);
+  const [showRules, setShowRules] = useState(true);
   const lastTickRef = useRef(15);
-  const spotifyRef = useRef<HTMLIFrameElement>(null);
 
   // Winner reveal state
   const [revealPhase, setRevealPhase] = useState<'suspense' | 'winner' | null>(null);
@@ -49,9 +48,12 @@ const TVDisplay = () => {
     setTimeLeft(timerDuration);
     setTimerActive(false);
     setTimerStarted(false);
-    setSpotifyPlaying(false);
     setImageLoadFailed(false);
     lastTickRef.current = timerDuration;
+    // Only show rules before the very first question
+    if (gameState?.current_question_index === 0) {
+      setShowRules(true);
+    }
   }, [gameState?.current_question_index, timerDuration]);
 
   // Timer countdown with sounds
@@ -83,13 +85,12 @@ const TVDisplay = () => {
   const handleReveal = useCallback(() => {
     setShowAnswer(true);
     setTimerActive(false);
-    setSpotifyPlaying(false);
   }, []);
 
   const handleStartTimer = useCallback(() => {
+    setShowRules(false);
     setTimerStarted(true);
     setTimerActive(true);
-    setSpotifyPlaying(true);
   }, []);
 
   const handleNextQuestion = useCallback(async () => {
@@ -438,36 +439,56 @@ const TVDisplay = () => {
           </div>
         )}
 
-        {/* Spotify Player and Controls */}
-        <div className="mb-8 w-full max-w-2xl">
-          {!timerStarted ? (
-            /* Start Button - shows Spotify player and starts timer when clicked */
+        {/* Rules Board - shows before first question starts */}
+        {showRules && gameState.current_question_index === 0 && (
+          <div className="mb-8 w-full max-w-3xl animate-scale-in">
+            <div className="card-christmas rounded-3xl p-8 glow-gold">
+              <h2 className="font-display text-4xl md:text-5xl text-gradient-gold text-center mb-8">
+                📋 Quiz Rules 📋
+              </h2>
+              <div className="space-y-6 text-xl md:text-2xl text-foreground">
+                <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
+                  <span className="text-3xl">⏱️</span>
+                  <p>You have <span className="font-bold text-primary">15 seconds</span> - if you don't answer in time, tough!</p>
+                </div>
+                <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
+                  <span className="text-3xl">📝</span>
+                  <p><span className="font-bold text-primary">60 questions</span>, break after 10 if required</p>
+                </div>
+                <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
+                  <span className="text-3xl">🤐</span>
+                  <p><span className="font-bold text-incorrect">No moaning!</span></p>
+                </div>
+                <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
+                  <span className="text-3xl">🎉</span>
+                  <p><span className="font-bold text-correct">Have fun!</span></p>
+                </div>
+              </div>
+              <div className="mt-8 text-center">
+                <Button
+                  onClick={handleStartTimer}
+                  className="h-16 px-12 text-2xl font-bold bg-primary hover:bg-primary/80 text-primary-foreground rounded-2xl flex items-center gap-4 mx-auto"
+                >
+                  <PlayCircle className="w-8 h-8" />
+                  Start Quiz!
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Start Timer Button - for questions after the first */}
+        {!showRules && !timerStarted && (
+          <div className="mb-8">
             <Button
               onClick={handleStartTimer}
-              className="w-full h-20 text-2xl font-bold bg-[#1DB954] hover:bg-[#1ed760] text-black rounded-2xl flex items-center justify-center gap-4"
+              className="h-16 px-12 text-2xl font-bold bg-primary hover:bg-primary/80 text-primary-foreground rounded-2xl flex items-center gap-4"
             >
-              <Play className="w-10 h-10 fill-current" />
-              Start Timer & Music
+              <PlayCircle className="w-8 h-8" />
+              Start Timer
             </Button>
-          ) : (
-            /* Spotify Embed - visible while playing */
-            <div className={cn(
-              "transition-opacity duration-300",
-              spotifyPlaying ? "opacity-100" : "opacity-50"
-            )}>
-              <iframe
-                ref={spotifyRef}
-                src="https://open.spotify.com/embed/track/21kNTonEm4xLhUoCTkAS5l?utm_source=generator"
-                width="100%"
-                height="152"
-                frameBorder="0"
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                loading="lazy"
-                className="rounded-xl"
-              />
-            </div>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Host Control Buttons */}
         <div className="mb-8 flex gap-4 justify-center">
