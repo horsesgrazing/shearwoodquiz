@@ -8,6 +8,7 @@ import mariAvatar from '@/assets/avatars/mari.png';
 import rayAvatar from '@/assets/avatars/ray.png';
 import emmaAvatar from '@/assets/avatars/emma.png';
 import hostAvatar from '@/assets/avatars/host.png';
+import rayjrAvatar from '@/assets/avatars/rayjr.png';
 
 export interface PlayerProfile {
   name: string;
@@ -26,7 +27,7 @@ export const predefinedPlayers: PlayerProfile[] = [
   { name: "Ray", avatar: rayAvatar },
   { name: "Emma", avatar: emmaAvatar },
   { name: "Emily", avatar: emmaAvatar }, // Using Emma's avatar as placeholder
-  { name: "Ray Jr", avatar: rayAvatar }, // Using Ray's avatar as placeholder
+  { name: "Ray Jr", avatar: rayjrAvatar },
   { name: "Host", avatar: hostAvatar }, // Quizmaster account - do not remove!
 ];
 
