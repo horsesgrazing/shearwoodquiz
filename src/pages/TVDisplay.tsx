@@ -397,16 +397,6 @@ const TVDisplay = () => {
 
   return (
     <div className="min-h-screen bg-background bg-holly-pattern flex flex-col">
-      {/* Double Points Flash Badge */}
-      {isDoublePoints && (
-        <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 pointer-events-none">
-          <div className="animate-pulse">
-            <div className="bg-gradient-to-r from-yellow-500 via-amber-400 to-yellow-500 text-black font-display text-4xl md:text-6xl font-bold px-12 py-6 rounded-2xl shadow-2xl border-4 border-yellow-300 animate-bounce">
-              ⭐ DOUBLE POINTS! ⭐
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Header */}
       <div className="bg-card/90 backdrop-blur-xl border-b border-border/50 p-6">
