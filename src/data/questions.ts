@@ -227,7 +227,7 @@ export const questions: Question[] = [
     image: "/quiz/logo-placeholder.png"
   },
 
-  // ROUND 4: Picture Round – Celebrities (5 questions) - Placeholder images
+  // ROUND 4: Picture Round – Celebrities (5 questions)
   {
     id: 26,
     round: "Celebrities",
@@ -235,7 +235,7 @@ export const questions: Question[] = [
     options: { A: "Christian Bale", B: "Joaquin Phoenix", C: "Jared Leto" },
     correctOption: "A",
     type: "multiple-choice",
-    image: "/quiz/celebrity-placeholder.png"
+    image: "/quiz/celebrity-26.jpg"
   },
   {
     id: 27,
@@ -244,7 +244,7 @@ export const questions: Question[] = [
     options: { A: "Judi Dench", B: "Meryl Streep", C: "Maggie Smith" },
     correctOption: "B",
     type: "multiple-choice",
-    image: "/quiz/celebrity-placeholder.png"
+    image: "/quiz/celebrity-27.jpg"
   },
   {
     id: 28,
@@ -253,7 +253,7 @@ export const questions: Question[] = [
     options: { A: "Alice Cooper", B: "Gene Simmons", C: "Marilyn Manson" },
     correctOption: "B",
     type: "multiple-choice",
-    image: "/quiz/celebrity-placeholder.png"
+    image: "/quiz/celebrity-28.jpg"
   },
   {
     id: 29,
@@ -262,7 +262,7 @@ export const questions: Question[] = [
     options: { A: "Russell Crowe", B: "Joaquin Phoenix", C: "Gerard Butler" },
     correctOption: "A",
     type: "multiple-choice",
-    image: "/quiz/celebrity-placeholder.png"
+    image: "/quiz/celebrity-29.jpg"
   },
   {
     id: 30,
@@ -271,7 +271,7 @@ export const questions: Question[] = [
     options: { A: "Hugh Laurie", B: "Stephen Fry", C: "Alan Davies" },
     correctOption: "B",
     type: "multiple-choice",
-    image: "/quiz/celebrity-placeholder.png"
+    image: "/quiz/celebrity-30.jpg"
   },
 
   // ROUND 5: History (5 questions)
