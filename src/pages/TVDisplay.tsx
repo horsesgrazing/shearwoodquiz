@@ -28,7 +28,9 @@ const TVDisplay = () => {
   const [timerStarted, setTimerStarted] = useState(false);
   const [imageLoadFailed, setImageLoadFailed] = useState(false);
   const [showRules, setShowRules] = useState(true);
+  const [showBreak, setShowBreak] = useState(false);
   const lastTickRef = useRef(15);
+  const lastBreakShownRef = useRef(-1);
 
   // Winner reveal state
   const [revealPhase, setRevealPhase] = useState<'suspense' | 'winner' | null>(null);
@@ -53,6 +55,13 @@ const TVDisplay = () => {
     // Only show rules before the very first question
     if (gameState?.current_question_index === 0) {
       setShowRules(true);
+    }
+    // Show break screen after every 10th question (after 10, 20, 30, 40, 50)
+    // This triggers when moving TO questions 11, 21, 31, etc. (index 10, 20, 30)
+    const questionNum = gameState?.current_question_index ?? 0;
+    if (questionNum > 0 && questionNum % 10 === 0 && lastBreakShownRef.current !== questionNum) {
+      setShowBreak(true);
+      lastBreakShownRef.current = questionNum;
     }
   }, [gameState?.current_question_index, timerDuration]);
 
@@ -89,8 +98,13 @@ const TVDisplay = () => {
 
   const handleStartTimer = useCallback(() => {
     setShowRules(false);
+    setShowBreak(false);
     setTimerStarted(true);
     setTimerActive(true);
+  }, []);
+
+  const handleDismissBreak = useCallback(() => {
+    setShowBreak(false);
   }, []);
 
   const handleNextQuestion = useCallback(async () => {
@@ -496,8 +510,34 @@ const TVDisplay = () => {
           </div>
         )}
 
+        {/* Break Screen - shows after every 10 questions */}
+        {showBreak && (
+          <div className="mb-8 w-full max-w-3xl animate-scale-in">
+            <div className="card-christmas rounded-3xl p-8 glow-gold">
+              <div className="text-center">
+                <div className="text-8xl mb-6 animate-bounce">☕</div>
+                <h2 className="font-display text-5xl md:text-6xl text-gradient-gold mb-4">
+                  Break anyone?
+                </h2>
+                <p className="text-2xl text-muted-foreground mb-8">
+                  {gameState.current_question_index} questions down, {mainQuestions.length - gameState.current_question_index} to go!
+                </p>
+                <div className="flex justify-center gap-4">
+                  <Button
+                    onClick={handleDismissBreak}
+                    className="h-16 px-12 text-2xl font-bold bg-primary hover:bg-primary/80 text-primary-foreground rounded-2xl flex items-center gap-4"
+                  >
+                    <PlayCircle className="w-8 h-8" />
+                    Continue Quiz
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Start Timer Button - for questions after the first */}
-        {!showRules && !timerStarted && (
+        {!showRules && !showBreak && !timerStarted && (
           <div className="mb-8">
             <Button
               onClick={handleStartTimer}
