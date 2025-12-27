@@ -383,6 +383,78 @@ const TVDisplay = () => {
     );
   }
 
+  // Rules Board - standalone full screen before first question
+  if (showRules && gameState.current_question_index === 0) {
+    return (
+      <div className="min-h-screen bg-background bg-holly-pattern flex flex-col items-center justify-center p-8">
+        <div className="w-full max-w-3xl animate-scale-in">
+          <div className="card-christmas rounded-3xl p-8 glow-gold">
+            <h2 className="font-display text-4xl md:text-5xl text-gradient-gold text-center mb-8">
+              📋 Quiz Rules 📋
+            </h2>
+            <div className="space-y-6 text-xl md:text-2xl text-foreground">
+              <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
+                <span className="text-3xl">⏱️</span>
+                <p>You have <span className="font-bold text-primary">15 seconds</span> - if you don't answer in time, tough!</p>
+              </div>
+              <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
+                <span className="text-3xl">📝</span>
+                <p><span className="font-bold text-primary">60 questions</span>, break after 10 if required</p>
+              </div>
+              <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
+                <span className="text-3xl">🤐</span>
+                <p><span className="font-bold text-incorrect">No moaning!</span></p>
+              </div>
+              <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
+                <span className="text-3xl">🎉</span>
+                <p><span className="font-bold text-correct">Have fun!</span></p>
+              </div>
+            </div>
+            <div className="mt-8 text-center">
+              <Button
+                onClick={handleStartTimer}
+                className="h-16 px-12 text-2xl font-bold bg-primary hover:bg-primary/80 text-primary-foreground rounded-2xl flex items-center gap-4 mx-auto"
+              >
+                <PlayCircle className="w-8 h-8" />
+                Start Quiz!
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Break Screen - standalone full screen after every 10 questions
+  if (showBreak) {
+    return (
+      <div className="min-h-screen bg-background bg-holly-pattern flex flex-col items-center justify-center p-8">
+        <div className="w-full max-w-3xl animate-scale-in">
+          <div className="card-christmas rounded-3xl p-8 glow-gold">
+            <div className="text-center">
+              <div className="text-8xl mb-6 animate-bounce">☕</div>
+              <h2 className="font-display text-5xl md:text-6xl text-gradient-gold mb-4">
+                Break anyone?
+              </h2>
+              <p className="text-2xl text-muted-foreground mb-8">
+                {gameState.current_question_index} questions down, {mainQuestions.length - gameState.current_question_index} to go!
+              </p>
+              <div className="flex justify-center gap-4">
+                <Button
+                  onClick={handleDismissBreak}
+                  className="h-16 px-12 text-2xl font-bold bg-primary hover:bg-primary/80 text-primary-foreground rounded-2xl flex items-center gap-4"
+                >
+                  <PlayCircle className="w-8 h-8" />
+                  Continue Quiz
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const isPictureRound = currentQuestion.round === "Picture Round" || currentQuestion.round === "Celebrities" || currentQuestion.round === "Logos & Brands";
   const isMusicRound = currentQuestion.type === "music";
   const isDoublePoints = (gameState.current_question_index + 1) % 10 === 0; // Every 10th question
@@ -462,72 +534,8 @@ const TVDisplay = () => {
           </div>
         )}
 
-        {/* Rules Board - shows before first question starts */}
-        {showRules && gameState.current_question_index === 0 && (
-          <div className="mb-8 w-full max-w-3xl animate-scale-in">
-            <div className="card-christmas rounded-3xl p-8 glow-gold">
-              <h2 className="font-display text-4xl md:text-5xl text-gradient-gold text-center mb-8">
-                📋 Quiz Rules 📋
-              </h2>
-              <div className="space-y-6 text-xl md:text-2xl text-foreground">
-                <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
-                  <span className="text-3xl">⏱️</span>
-                  <p>You have <span className="font-bold text-primary">15 seconds</span> - if you don't answer in time, tough!</p>
-                </div>
-                <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
-                  <span className="text-3xl">📝</span>
-                  <p><span className="font-bold text-primary">60 questions</span>, break after 10 if required</p>
-                </div>
-                <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
-                  <span className="text-3xl">🤐</span>
-                  <p><span className="font-bold text-incorrect">No moaning!</span></p>
-                </div>
-                <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
-                  <span className="text-3xl">🎉</span>
-                  <p><span className="font-bold text-correct">Have fun!</span></p>
-                </div>
-              </div>
-              <div className="mt-8 text-center">
-                <Button
-                  onClick={handleStartTimer}
-                  className="h-16 px-12 text-2xl font-bold bg-primary hover:bg-primary/80 text-primary-foreground rounded-2xl flex items-center gap-4 mx-auto"
-                >
-                  <PlayCircle className="w-8 h-8" />
-                  Start Quiz!
-                </Button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Break Screen - shows after every 10 questions */}
-        {showBreak && (
-          <div className="mb-8 w-full max-w-3xl animate-scale-in">
-            <div className="card-christmas rounded-3xl p-8 glow-gold">
-              <div className="text-center">
-                <div className="text-8xl mb-6 animate-bounce">☕</div>
-                <h2 className="font-display text-5xl md:text-6xl text-gradient-gold mb-4">
-                  Break anyone?
-                </h2>
-                <p className="text-2xl text-muted-foreground mb-8">
-                  {gameState.current_question_index} questions down, {mainQuestions.length - gameState.current_question_index} to go!
-                </p>
-                <div className="flex justify-center gap-4">
-                  <Button
-                    onClick={handleDismissBreak}
-                    className="h-16 px-12 text-2xl font-bold bg-primary hover:bg-primary/80 text-primary-foreground rounded-2xl flex items-center gap-4"
-                  >
-                    <PlayCircle className="w-8 h-8" />
-                    Continue Quiz
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Start Timer Button - for questions after the first */}
-        {!showRules && !showBreak && !timerStarted && (
+        {/* Start Timer Button */}
+        {!timerStarted && (
           <div className="mb-8">
             <Button
               onClick={handleStartTimer}
