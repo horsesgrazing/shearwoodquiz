@@ -412,19 +412,17 @@ const TVDisplay = () => {
           </div>
         )}
 
-        {/* Music Round - Spotify Placeholder */}
-        {isMusicRound && (
-          <div className="mb-8 w-full max-w-xl">
-            <div className="bg-[#1DB954]/10 border border-[#1DB954]/30 rounded-2xl p-6 flex items-center gap-4">
-              <span className="text-5xl">🎵</span>
-              <div className="flex-1">
-                <p className="text-[#1DB954] font-semibold text-lg">Spotify Embed</p>
-                <p className="text-muted-foreground text-sm">Play the song for this question</p>
-              </div>
-              <div className="bg-[#1DB954] text-black font-bold px-4 py-2 rounded-full text-sm">
-                PLAY
-              </div>
-            </div>
+        {/* Spotify Background Music - plays while timer is active */}
+        {timerActive && (
+          <div className="fixed bottom-4 right-4 opacity-0 pointer-events-none">
+            <iframe
+              src="https://open.spotify.com/embed/track/21kNTonEm4xLhUoCTkAS5l?utm_source=generator&autoplay=1"
+              width="300"
+              height="80"
+              frameBorder="0"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+            />
           </div>
         )}
 
