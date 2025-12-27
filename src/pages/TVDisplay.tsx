@@ -371,6 +371,7 @@ const TVDisplay = () => {
 
   const isPictureRound = currentQuestion.round === "Picture Round" || currentQuestion.round === "Celebrities" || currentQuestion.round === "Logos & Brands";
   const isMusicRound = currentQuestion.type === "music";
+  const isDoublePoints = (gameState.current_question_index + 1) % 10 === 0; // Every 10th question
 
   const toPublicAssetUrl = (path: string) => {
     if (/^https?:\/\//i.test(path)) return path;
@@ -382,6 +383,17 @@ const TVDisplay = () => {
 
   return (
     <div className="min-h-screen bg-background bg-holly-pattern flex flex-col">
+      {/* Double Points Flash Badge */}
+      {isDoublePoints && (
+        <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 pointer-events-none">
+          <div className="animate-pulse">
+            <div className="bg-gradient-to-r from-yellow-500 via-amber-400 to-yellow-500 text-black font-display text-4xl md:text-6xl font-bold px-12 py-6 rounded-2xl shadow-2xl border-4 border-yellow-300 animate-bounce">
+              ⭐ DOUBLE POINTS! ⭐
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Header */}
       <div className="bg-card/90 backdrop-blur-xl border-b border-border/50 p-6">
         <div className="flex items-center justify-between max-w-7xl mx-auto">
@@ -396,6 +408,13 @@ const TVDisplay = () => {
               </p>
             </div>
           </div>
+
+          {/* Double Points Badge in Header */}
+          {isDoublePoints && (
+            <div className="bg-gradient-to-r from-yellow-500 via-amber-400 to-yellow-500 text-black font-display text-xl font-bold px-6 py-2 rounded-full animate-pulse shadow-lg border-2 border-yellow-300">
+              ⭐ 2x POINTS ⭐
+            </div>
+          )}
 
           {/* Timer */}
           <div className={cn(
