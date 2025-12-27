@@ -2,27 +2,34 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { useGameState } from '@/hooks/useGameState';
 import { useLeaderboard } from '@/hooks/useLeaderboard';
 import { useTimerSound } from '@/hooks/useTimerSound';
+import { useHostControls } from '@/hooks/useHostControls';
 import { getMainQuestions, getTieBreakerQuestions, Question } from '@/data/questions';
 import { isHost, isImageAvatar, getPredefinedAvatarForName } from '@/data/players';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { Play, SkipForward, Eye } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 const mainQuestions = getMainQuestions();
 const tieBreakerQuestions = getTieBreakerQuestions();
 
 const getTimerDuration = (question: Question | undefined) => {
-  return question?.type === 'music' ? 20 : 10;
+  return 15; // Fixed 15 second timer for all questions
 };
 
 const TVDisplay = () => {
   const { gameState, loading } = useGameState();
+  const { nextQuestion, endGame } = useHostControls();
   const { players } = useLeaderboard();
   const { playTick, playTimeUp, playVictory } = useTimerSound();
   const [showAnswer, setShowAnswer] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(10);
+  const [timeLeft, setTimeLeft] = useState(15);
   const [timerActive, setTimerActive] = useState(false);
+  const [timerStarted, setTimerStarted] = useState(false);
   const [imageLoadFailed, setImageLoadFailed] = useState(false);
-  const lastTickRef = useRef(10);
+  const [spotifyPlaying, setSpotifyPlaying] = useState(false);
+  const lastTickRef = useRef(15);
+  const spotifyRef = useRef<HTMLIFrameElement>(null);
 
   // Winner reveal state
   const [revealPhase, setRevealPhase] = useState<'suspense' | 'winner' | null>(null);
@@ -36,11 +43,13 @@ const TVDisplay = () => {
     : undefined;
   const timerDuration = getTimerDuration(questionForTimer);
 
-  // Reset state when question changes
+  // Reset state when question changes - but DON'T auto-start timer
   useEffect(() => {
     setShowAnswer(false);
     setTimeLeft(timerDuration);
-    setTimerActive(true);
+    setTimerActive(false);
+    setTimerStarted(false);
+    setSpotifyPlaying(false);
     setImageLoadFailed(false);
     lastTickRef.current = timerDuration;
   }, [gameState?.current_question_index, timerDuration]);
@@ -74,7 +83,24 @@ const TVDisplay = () => {
   const handleReveal = useCallback(() => {
     setShowAnswer(true);
     setTimerActive(false);
+    setSpotifyPlaying(false);
   }, []);
+
+  const handleStartTimer = useCallback(() => {
+    setTimerStarted(true);
+    setTimerActive(true);
+    setSpotifyPlaying(true);
+  }, []);
+
+  const handleNextQuestion = useCallback(async () => {
+    if (!gameState) return;
+    const allQuestions = gameState.status === 'bonus' ? tieBreakerQuestions : mainQuestions;
+    if (gameState.current_question_index >= allQuestions.length - 1) {
+      await endGame();
+    } else {
+      await nextQuestion(gameState.current_question_index);
+    }
+  }, [gameState, nextQuestion, endGame]);
 
   // Winner reveal animation effect (hooks must be declared before any early returns)
   useEffect(() => {
@@ -412,19 +438,58 @@ const TVDisplay = () => {
           </div>
         )}
 
-        {/* Spotify Background Music - plays while timer is active */}
-        {timerActive && (
-          <div className="fixed bottom-4 right-4 opacity-0 pointer-events-none">
-            <iframe
-              src="https://open.spotify.com/embed/track/21kNTonEm4xLhUoCTkAS5l?utm_source=generator&autoplay=1"
-              width="300"
-              height="80"
-              frameBorder="0"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-            />
-          </div>
-        )}
+        {/* Spotify Player and Controls */}
+        <div className="mb-8 w-full max-w-2xl">
+          {!timerStarted ? (
+            /* Start Button - shows Spotify player and starts timer when clicked */
+            <Button
+              onClick={handleStartTimer}
+              className="w-full h-20 text-2xl font-bold bg-[#1DB954] hover:bg-[#1ed760] text-black rounded-2xl flex items-center justify-center gap-4"
+            >
+              <Play className="w-10 h-10 fill-current" />
+              Start Timer & Music
+            </Button>
+          ) : (
+            /* Spotify Embed - visible while playing */
+            <div className={cn(
+              "transition-opacity duration-300",
+              spotifyPlaying ? "opacity-100" : "opacity-50"
+            )}>
+              <iframe
+                ref={spotifyRef}
+                src="https://open.spotify.com/embed/track/21kNTonEm4xLhUoCTkAS5l?utm_source=generator"
+                width="100%"
+                height="152"
+                frameBorder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+                className="rounded-xl"
+              />
+            </div>
+          )}
+        </div>
+
+        {/* Host Control Buttons */}
+        <div className="mb-8 flex gap-4 justify-center">
+          {!showAnswer && timerStarted && (
+            <Button
+              onClick={handleReveal}
+              className="h-14 px-8 text-lg font-bold bg-accent hover:bg-accent/80 text-accent-foreground rounded-xl flex items-center gap-3"
+            >
+              <Eye className="w-6 h-6" />
+              Reveal Answer
+            </Button>
+          )}
+          {showAnswer && (
+            <Button
+              onClick={handleNextQuestion}
+              className="h-14 px-8 text-lg font-bold bg-primary hover:bg-primary/80 text-primary-foreground rounded-xl flex items-center gap-3"
+            >
+              <SkipForward className="w-6 h-6" />
+              Next Question
+            </Button>
+          )}
+        </div>
 
         {/* Question */}
         <div className="text-center max-w-5xl">
@@ -511,27 +576,47 @@ const TVDisplay = () => {
 
       {/* Keyboard hint for host */}
       <div className="fixed bottom-4 right-4 text-xs text-muted-foreground/50">
-        Press <kbd className="px-2 py-1 bg-muted rounded">Space</kbd> to reveal answer
+        <kbd className="px-2 py-1 bg-muted rounded">Space</kbd> reveal | Use buttons above to control quiz
       </div>
 
       {/* Keyboard listener for revealing answer */}
-      <KeyboardListener onReveal={handleReveal} />
+      <KeyboardListener onReveal={handleReveal} onNext={handleNextQuestion} onStart={handleStartTimer} timerStarted={timerStarted} showAnswer={showAnswer} />
     </div>
   );
 };
 
 // Keyboard listener component
-const KeyboardListener = ({ onReveal }: { onReveal: () => void }) => {
+const KeyboardListener = ({ 
+  onReveal, 
+  onNext, 
+  onStart, 
+  timerStarted, 
+  showAnswer 
+}: { 
+  onReveal: () => void; 
+  onNext: () => void; 
+  onStart: () => void; 
+  timerStarted: boolean; 
+  showAnswer: boolean; 
+}) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.code === 'Space' || e.key === ' ') {
         e.preventDefault();
-        onReveal();
+        if (!timerStarted) {
+          onStart();
+        } else if (!showAnswer) {
+          onReveal();
+        }
+      }
+      if ((e.code === 'ArrowRight' || e.key === 'ArrowRight') && showAnswer) {
+        e.preventDefault();
+        onNext();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onReveal]);
+  }, [onReveal, onNext, onStart, timerStarted, showAnswer]);
 
   return null;
 };
