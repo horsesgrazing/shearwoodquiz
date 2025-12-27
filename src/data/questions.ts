@@ -13,7 +13,6 @@ export interface Question {
   image?: string;
   artist?: string;
   year?: number;
-  spotifyUrl?: string;
 }
 
 export const questions: Question[] = [
@@ -21,467 +20,525 @@ export const questions: Question[] = [
   {
     id: 1,
     round: "General Knowledge",
-    question: "What is the only metal that is liquid at room temperature?",
-    options: { A: "Gallium", B: "Mercury", C: "Sodium" },
+    question: "Which everyday object was originally invented to help people read in bed?",
+    options: { A: "Bookmark", B: "Paperback book", C: "Book light" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 2,
     round: "General Knowledge",
-    question: "Which country has won the most Eurovision Song Contests?",
-    options: { A: "Sweden", B: "Ireland", C: "UK" },
+    question: "What is the only continent without an active volcano?",
+    options: { A: "Australia", B: "Europe", C: "Africa" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 3,
     round: "General Knowledge",
-    question: "Which invention came first?",
-    options: { A: "Bicycle", B: "Steam train", C: "Light bulb" },
+    question: "Which chemical element is named after a planet?",
+    options: { A: "Uranium", B: "Helium", C: "Mercury" },
     correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 4,
     round: "General Knowledge",
-    question: "Which planet has the most moons?",
-    options: { A: "Jupiter", B: "Saturn", C: "Uranus" },
-    correctOption: "B",
+    question: "What does the term \"mortgage\" literally translate to?",
+    options: { A: "Death pledge", B: "Long debt", C: "House bond" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 5,
     round: "General Knowledge",
-    question: "What does the 'E' in postcode E1 stand for?",
-    options: { A: "East", B: "England", C: "Europe" },
-    correctOption: "A",
+    question: "Which country has the highest average life expectancy?",
+    options: { A: "Japan", B: "Switzerland", C: "Monaco" },
+    correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 6,
     round: "General Knowledge",
-    question: "Which Shakespeare play is the longest?",
-    options: { A: "Macbeth", B: "Hamlet", C: "King Lear" },
-    correctOption: "B",
+    question: "What is the smallest bone in the human body?",
+    options: { A: "Stapes", B: "Ulna", C: "Patella" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 7,
     round: "General Knowledge",
-    question: "What is the capital of New Zealand?",
-    options: { A: "Auckland", B: "Wellington", C: "Christchurch" },
-    correctOption: "B",
+    question: "Which invention came first?",
+    options: { A: "The fax machine", B: "The telephone", C: "The light bulb" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 8,
     round: "General Knowledge",
-    question: "Which language has the most native speakers worldwide?",
-    options: { A: "English", B: "Spanish", C: "Mandarin Chinese" },
-    correctOption: "C",
+    question: "What does the \"S\" stand for in GPS?",
+    options: { A: "Satellite", B: "System", C: "Signal" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 9,
     round: "General Knowledge",
-    question: "What does DIY stand for?",
-    options: { A: "Do It Yourself", B: "Design It Yourself", C: "Develop It Yourself" },
-    correctOption: "A",
+    question: "Which Shakespeare play contains the most deaths?",
+    options: { A: "Hamlet", B: "Macbeth", C: "Titus Andronicus" },
+    correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 10,
     round: "General Knowledge",
-    question: "Which country has the longest coastline in the world?",
-    options: { A: "Russia", B: "Australia", C: "Canada" },
+    question: "Which metal has the highest electrical conductivity?",
+    options: { A: "Copper", B: "Gold", C: "Silver" },
     correctOption: "C",
     type: "multiple-choice"
   },
 
-  // ROUND 2: Picture Round (10 questions)
+  // ROUND 2: Music Knowledge (10 questions)
   {
     id: 11,
-    round: "Picture Round",
-    question: "Celebrity eyes only - Who is this?",
-    options: { A: "Tom Hardy", B: "Cillian Murphy", C: "Jude Law" },
-    correctOption: "B",
-    type: "multiple-choice",
-    image: "/quiz/question-11.png"
+    round: "Music Knowledge",
+    question: "Who spent the most weeks at UK number one during the 1990s?",
+    options: { A: "Spice Girls", B: "Oasis", C: "Take That" },
+    correctOption: "A",
+    type: "multiple-choice"
   },
   {
     id: 12,
-    round: "Picture Round",
-    question: "Celebrity silhouette - Who is this?",
-    options: { A: "Elton John", B: "Mick Jagger", C: "David Bowie" },
-    correctOption: "C",
-    type: "multiple-choice",
-    image: "/quiz/question-12.png"
+    round: "Music Knowledge",
+    question: "Which song was UK Christmas number one in 1984?",
+    options: { A: "Do They Know It's Christmas?", B: "Last Christmas", C: "Merry Xmas Everybody" },
+    correctOption: "A",
+    type: "multiple-choice"
   },
   {
     id: 13,
-    round: "Picture Round",
-    question: "Early career celebrity photo - Who is this?",
-    options: { A: "Glenn Close", B: "Meryl Streep", C: "Jane Fonda" },
-    correctOption: "B",
-    type: "multiple-choice",
-    image: "/quiz/question-13.png"
+    round: "Music Knowledge",
+    question: "Who had a UK number one with Tainted Love in 1981?",
+    options: { A: "Soft Cell", B: "Depeche Mode", C: "Yazoo" },
+    correctOption: "A",
+    type: "multiple-choice"
   },
   {
     id: 14,
-    round: "Picture Round",
-    question: "Logo showing arrow only - Which company?",
-    options: { A: "FedEx", B: "Amazon", C: "Nike" },
-    correctOption: "B",
-    type: "multiple-choice",
-    image: "/quiz/question-14.png"
+    round: "Music Knowledge",
+    question: "Which artist replaced themselves at number one in the UK charts in 1997?",
+    options: { A: "Elton John", B: "Oasis", C: "Spice Girls" },
+    correctOption: "A",
+    type: "multiple-choice"
   },
   {
     id: 15,
-    round: "Picture Round",
-    question: "Red background, white curved script - Which brand?",
-    options: { A: "Kellogg's", B: "Coca-Cola", C: "Levi's" },
-    correctOption: "B",
-    type: "multiple-choice",
-    image: "/quiz/question-15.png"
+    round: "Music Knowledge",
+    question: "Who held the UK number one spot the longest in the 2000s?",
+    options: { A: "Rihanna", B: "Eminem", C: "Madonna" },
+    correctOption: "A",
+    type: "multiple-choice"
   },
   {
     id: 16,
-    round: "Picture Round",
-    question: "Landmark from ground looking up - What is this?",
-    options: { A: "Eiffel Tower", B: "Statue of Liberty", C: "Christ the Redeemer" },
-    correctOption: "B",
-    type: "multiple-choice",
-    image: "/quiz/question-16.png"
+    round: "Music Knowledge",
+    question: "Which band released Brothers in Arms, the first CD to sell over one million copies?",
+    options: { A: "Dire Straits", B: "U2", C: "Pink Floyd" },
+    correctOption: "A",
+    type: "multiple-choice"
   },
   {
     id: 17,
-    round: "Picture Round",
-    question: "Interior ceiling detail - Which building?",
-    options: { A: "Notre Dame", B: "Vatican", C: "Sagrada Família" },
-    correctOption: "C",
-    type: "multiple-choice",
-    image: "/quiz/question-17.png"
+    round: "Music Knowledge",
+    question: "Who had a hit with Fast Car in 1988?",
+    options: { A: "Tracy Chapman", B: "Joan Armatrading", C: "Suzanne Vega" },
+    correctOption: "A",
+    type: "multiple-choice"
   },
   {
     id: 18,
-    round: "Picture Round",
-    question: "Stone lions and fountains - Which square?",
-    options: { A: "Piccadilly Circus", B: "Trafalgar Square", C: "Times Square" },
-    correctOption: "B",
-    type: "multiple-choice",
-    image: "/quiz/question-18.png"
+    round: "Music Knowledge",
+    question: "Which song famously spent 16 weeks at UK number one in 1955?",
+    options: { A: "Rock Around the Clock", B: "Unchained Melody", C: "Jailhouse Rock" },
+    correctOption: "A",
+    type: "multiple-choice"
   },
   {
     id: 19,
-    round: "Picture Round",
-    question: "Historic logo version - Which company?",
-    options: { A: "BP", B: "Shell", C: "Texaco" },
-    correctOption: "B",
-    type: "multiple-choice",
-    image: "/quiz/question-19.png"
+    round: "Music Knowledge",
+    question: "Which artist has the most UK number one singles without ever reaching number one in the US?",
+    options: { A: "Cliff Richard", B: "Kylie Minogue", C: "Westlife" },
+    correctOption: "A",
+    type: "multiple-choice"
   },
   {
     id: 20,
-    round: "Picture Round",
-    question: "Celebrity with iconic prop (no face) - Who is this?",
-    options: { A: "Stephen Fry", B: "Hugh Grant", C: "Rowan Atkinson" },
-    correctOption: "A",
-    type: "multiple-choice",
-    image: "/quiz/question-20.png"
+    round: "Music Knowledge",
+    question: "Who broke the Beatles' record for consecutive UK number one singles in the 1990s?",
+    options: { A: "Take That", B: "Spice Girls", C: "Boyzone" },
+    correctOption: "B",
+    type: "multiple-choice"
   },
 
-  // ROUND 3: Music Round (10 questions)
+  // ROUND 3: Logos & Brands (5 questions) - Placeholder images
   {
     id: 21,
-    round: "Music Round",
-    question: "Name the Artist and Year: Bohemian Rhapsody",
-    options: { A: "Queen", B: "The Beatles", C: "Led Zeppelin" },
+    round: "Logos & Brands",
+    question: "Which brand's logo was inspired by the wing of a Greek goddess?",
+    options: { A: "Nike", B: "Hermes", C: "Adidas" },
     correctOption: "A",
-    type: "music",
-    artist: "Queen",
-    year: 1975,
-    spotifyUrl: "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Qv"
+    type: "multiple-choice",
+    image: "/quiz/logo-placeholder.png"
   },
   {
     id: 22,
-    round: "Music Round",
-    question: "Name the Artist and Year: Imagine",
-    options: { A: "Paul McCartney", B: "John Lennon", C: "George Harrison" },
+    round: "Logos & Brands",
+    question: "Which company originally used a rainbow-striped logo?",
+    options: { A: "IBM", B: "Apple", C: "Google" },
     correctOption: "B",
-    type: "music",
-    artist: "John Lennon",
-    year: 1971,
-    spotifyUrl: "https://open.spotify.com/track/0OnzB7ZlwHIWKAnM8G2XZg"
+    type: "multiple-choice",
+    image: "/quiz/logo-placeholder.png"
   },
   {
     id: 23,
-    round: "Music Round",
-    question: "Name the Artist and Year: Dancing Queen",
-    options: { A: "Bee Gees", B: "ABBA", C: "Donna Summer" },
-    correctOption: "B",
-    type: "music",
-    artist: "ABBA",
-    year: 1976,
-    spotifyUrl: "https://open.spotify.com/track/0GjEhVFGZW8afUYGChu3Rr"
+    round: "Logos & Brands",
+    question: "Which brand name translates to \"three stripes\"?",
+    options: { A: "Adidas", B: "Puma", C: "Reebok" },
+    correctOption: "A",
+    type: "multiple-choice",
+    image: "/quiz/logo-placeholder.png"
   },
   {
     id: 24,
-    round: "Music Round",
-    question: "Name the Artist and Year: Sweet Caroline",
-    options: { A: "Elvis Presley", B: "Neil Diamond", C: "Tom Jones" },
-    correctOption: "B",
-    type: "music",
-    artist: "Neil Diamond",
-    year: 1969,
-    spotifyUrl: "https://open.spotify.com/track/62AuGbAkt8Ox2IrFFb8GKV"
+    round: "Logos & Brands",
+    question: "Which logo was redesigned in 2010 to remove all text globally?",
+    options: { A: "Starbucks", B: "Pepsi", C: "Mastercard" },
+    correctOption: "A",
+    type: "multiple-choice",
+    image: "/quiz/logo-placeholder.png"
   },
   {
     id: 25,
-    round: "Music Round",
-    question: "Name the Artist and Year: Billie Jean",
-    options: { A: "Prince", B: "Michael Jackson", C: "Stevie Wonder" },
-    correctOption: "B",
-    type: "music",
-    artist: "Michael Jackson",
-    year: 1983,
-    spotifyUrl: "https://open.spotify.com/track/7J1uxwnxfQLu4APicE5Rnj"
+    round: "Logos & Brands",
+    question: "Which brand's logo is based on a fingerprint?",
+    options: { A: "LG", B: "Samsung", C: "Sony" },
+    correctOption: "A",
+    type: "multiple-choice",
+    image: "/quiz/logo-placeholder.png"
   },
+
+  // ROUND 4: Picture Round – Celebrities (5 questions) - Placeholder images
   {
     id: 26,
-    round: "Music Round",
-    question: "Name the Artist and Year: Smells Like Teen Spirit",
-    options: { A: "Pearl Jam", B: "Nirvana", C: "Soundgarden" },
-    correctOption: "B",
-    type: "music",
-    artist: "Nirvana",
-    year: 1991,
-    spotifyUrl: "https://open.spotify.com/track/4CeeEOM32jQcH3eN9Q2dGj"
+    round: "Celebrities",
+    question: "Actor known for method acting and weight transformations",
+    options: { A: "Christian Bale", B: "Joaquin Phoenix", C: "Jared Leto" },
+    correctOption: "A",
+    type: "multiple-choice",
+    image: "/quiz/celebrity-placeholder.png"
   },
   {
     id: 27,
-    round: "Music Round",
-    question: "Name the Artist and Year: Wonderwall",
-    options: { A: "Blur", B: "Oasis", C: "Pulp" },
+    round: "Celebrities",
+    question: "British actress who has won three Oscars",
+    options: { A: "Judi Dench", B: "Meryl Streep", C: "Maggie Smith" },
     correctOption: "B",
-    type: "music",
-    artist: "Oasis",
-    year: 1995,
-    spotifyUrl: "https://open.spotify.com/track/1qPbGZqppFwLwcBC1JQ6Vr"
+    type: "multiple-choice",
+    image: "/quiz/celebrity-placeholder.png"
   },
   {
     id: 28,
-    round: "Music Round",
-    question: "Name the Artist and Year: Rolling in the Deep",
-    options: { A: "Amy Winehouse", B: "Adele", C: "Duffy" },
+    round: "Celebrities",
+    question: "Musician famous for face paint and theatrical performances",
+    options: { A: "Alice Cooper", B: "Gene Simmons", C: "Marilyn Manson" },
     correctOption: "B",
-    type: "music",
-    artist: "Adele",
-    year: 2010,
-    spotifyUrl: "https://open.spotify.com/track/4OSBTYWVwsQhGLF9NHvIbR"
+    type: "multiple-choice",
+    image: "/quiz/celebrity-placeholder.png"
   },
   {
     id: 29,
-    round: "Music Round",
-    question: "Name the Artist and Year: Don't Stop Believin'",
-    options: { A: "Foreigner", B: "Journey", C: "Boston" },
-    correctOption: "B",
-    type: "music",
-    artist: "Journey",
-    year: 1981,
-    spotifyUrl: "https://open.spotify.com/track/77NNZQSqzLNqh2A9JhLRkg"
+    round: "Celebrities",
+    question: "Actor who starred in both Gladiator and A Beautiful Mind",
+    options: { A: "Russell Crowe", B: "Joaquin Phoenix", C: "Gerard Butler" },
+    correctOption: "A",
+    type: "multiple-choice",
+    image: "/quiz/celebrity-placeholder.png"
   },
   {
     id: 30,
-    round: "Music Round",
-    question: "Name the Artist and Year: Shape of You",
-    options: { A: "Justin Bieber", B: "Ed Sheeran", C: "Shawn Mendes" },
+    round: "Celebrities",
+    question: "British TV presenter and polymath",
+    options: { A: "Hugh Laurie", B: "Stephen Fry", C: "Alan Davies" },
     correctOption: "B",
-    type: "music",
-    artist: "Ed Sheeran",
-    year: 2017,
-    spotifyUrl: "https://open.spotify.com/track/7qiZfU4dY1lWllzX7mPBI3"
+    type: "multiple-choice",
+    image: "/quiz/celebrity-placeholder.png"
   },
 
-  // ROUND 4: History (5 questions)
+  // ROUND 5: History (5 questions)
   {
     id: 31,
     round: "History",
-    question: "In which year did World War I end?",
-    options: { A: "1914", B: "1918", C: "1921" },
-    correctOption: "B",
+    question: "The Magna Carta was signed in which year?",
+    options: { A: "1215", B: "1315", C: "1415" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 32,
     round: "History",
-    question: "Who was the first woman to win a Nobel Prize?",
-    options: { A: "Marie Curie", B: "Florence Nightingale", C: "Rosalind Franklin" },
+    question: "Which empire collapsed first?",
+    options: { A: "Roman", B: "Ottoman", C: "Austro-Hungarian" },
     correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 33,
     round: "History",
-    question: "Which empire was ruled by Genghis Khan?",
-    options: { A: "Ottoman", B: "Mongol", C: "Roman" },
+    question: "Who was UK Prime Minister during the Suez Crisis?",
+    options: { A: "Harold Macmillan", B: "Anthony Eden", C: "Winston Churchill" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 34,
     round: "History",
-    question: "When did the UK decimalise its currency?",
-    options: { A: "1965", B: "1971", C: "1980" },
+    question: "What year did women gain the vote on equal terms with men in the UK?",
+    options: { A: "1918", B: "1928", C: "1938" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 35,
     round: "History",
-    question: "Which wall fell in 1989?",
-    options: { A: "Iron Curtain", B: "Great Wall", C: "Berlin Wall" },
-    correctOption: "C",
+    question: "Which war ended with the Treaty of Versailles?",
+    options: { A: "World War I", B: "World War II", C: "Franco-Prussian War" },
+    correctOption: "A",
     type: "multiple-choice"
   },
 
-  // ROUND 5: Geography (5 questions)
+  // ROUND 6: Geography (5 questions)
   {
     id: 36,
     round: "Geography",
-    question: "Which is the largest hot desert in the world?",
-    options: { A: "Gobi", B: "Sahara", C: "Arabian" },
-    correctOption: "B",
+    question: "Which country has the most bordering nations?",
+    options: { A: "China", B: "Russia", C: "Brazil" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 37,
     round: "Geography",
-    question: "What is the capital of Spain?",
-    options: { A: "Barcelona", B: "Madrid", C: "Seville" },
-    correctOption: "B",
+    question: "What is the capital of Sri Lanka?",
+    options: { A: "Colombo", B: "Kandy", C: "Sri Jayawardenepura Kotte" },
+    correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 38,
     round: "Geography",
-    question: "Mount Fuji is in which country?",
-    options: { A: "China", B: "South Korea", C: "Japan" },
-    correctOption: "C",
+    question: "Which sea is the saltiest?",
+    options: { A: "Dead Sea", B: "Red Sea", C: "Caspian Sea" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 39,
     round: "Geography",
-    question: "Which European country has the most islands?",
-    options: { A: "Greece", B: "Norway", C: "Sweden" },
-    correctOption: "C",
+    question: "Which mountain range separates Europe and Asia?",
+    options: { A: "Alps", B: "Urals", C: "Caucasus" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 40,
     round: "Geography",
-    question: "Which ocean is the largest?",
-    options: { A: "Atlantic", B: "Indian", C: "Pacific" },
-    correctOption: "C",
+    question: "Which country has the most UNESCO World Heritage Sites?",
+    options: { A: "China", B: "Italy", C: "Spain" },
+    correctOption: "B",
     type: "multiple-choice"
   },
 
-  // ROUND 6: Liverpool History & Sport (10 questions)
+  // ROUND 7: Sport (5 questions)
   {
     id: 41,
-    round: "Liverpool",
-    question: "In which year was Liverpool FC founded?",
-    options: { A: "1888", B: "1892", C: "1901" },
+    round: "Sport",
+    question: "Which country has won the Rugby World Cup the most times?",
+    options: { A: "England", B: "New Zealand", C: "South Africa" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 42,
-    round: "Liverpool",
-    question: "What is Liverpool FC's home stadium?",
-    options: { A: "Goodison Park", B: "Wembley", C: "Anfield" },
-    correctOption: "C",
+    round: "Sport",
+    question: "How many holes are played in a standard round of golf?",
+    options: { A: "9", B: "18", C: "27" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 43,
-    round: "Liverpool",
-    question: "Who is Liverpool's all-time top goalscorer?",
-    options: { A: "Steven Gerrard", B: "Ian Rush", C: "Robbie Fowler" },
+    round: "Sport",
+    question: "Which boxer retired undefeated with 49 wins?",
+    options: { A: "Mike Tyson", B: "Floyd Mayweather", C: "Manny Pacquiao" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 44,
-    round: "Liverpool",
-    question: "How many European Cups has Liverpool won?",
-    options: { A: "Five", B: "Six", C: "Seven" },
-    correctOption: "B",
+    round: "Sport",
+    question: "The Ballon d'Or is awarded in which sport?",
+    options: { A: "Football", B: "Tennis", C: "Cricket" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 45,
-    round: "Liverpool",
-    question: "Which manager won the Champions League in 2005?",
-    options: { A: "Jürgen Klopp", B: "Rafael Benítez", C: "Gérard Houllier" },
-    correctOption: "B",
+    round: "Sport",
+    question: "In athletics, what distance is a marathon?",
+    options: { A: "26.2 miles", B: "24 miles", C: "25 miles" },
+    correctOption: "A",
     type: "multiple-choice"
   },
+
+  // ROUND 8: Riddles (5 questions)
   {
     id: 46,
-    round: "Liverpool",
-    question: "Which river runs through Liverpool?",
-    options: { A: "Thames", B: "Mersey", C: "Severn" },
-    correctOption: "B",
+    round: "Riddles",
+    question: "What has a heart that doesn't beat?",
+    options: { A: "Artichoke", B: "Clock", C: "Mountain" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 47,
-    round: "Liverpool",
-    question: "Which song is sung before every home game?",
-    options: { A: "Hey Jude", B: "You'll Never Walk Alone", C: "Imagine" },
+    round: "Riddles",
+    question: "What can travel around the world while staying in one place?",
+    options: { A: "Cloud", B: "Stamp", C: "Shadow" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 48,
-    round: "Liverpool",
-    question: "In what year did Liverpool win their first Premier League title?",
-    options: { A: "2018", B: "2019", C: "2020" },
-    correctOption: "C",
+    round: "Riddles",
+    question: "What has a thumb and four fingers but isn't alive?",
+    options: { A: "Glove", B: "Coat", C: "Shoe" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 49,
-    round: "Liverpool",
-    question: "What is the name of the famous stand behind the goal?",
-    options: { A: "The Kop", B: "The Main Stand", C: "The Anfield End" },
+    round: "Riddles",
+    question: "What goes up but never comes down?",
+    options: { A: "Age", B: "Smoke", C: "Temperature" },
     correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 50,
-    round: "Liverpool",
-    question: "Which venue launched The Beatles' career?",
-    options: { A: "Royal Albert Hall", B: "The Cavern Club", C: "Abbey Road" },
+    round: "Riddles",
+    question: "What has many teeth but cannot bite?",
+    options: { A: "Zipper", B: "Comb", C: "Saw" },
+    correctOption: "B",
+    type: "multiple-choice"
+  },
+
+  // ROUND 9: Liverpool FC History (5 questions)
+  {
+    id: 51,
+    round: "Liverpool FC History",
+    question: "Liverpool's first European Cup win was in which year?",
+    options: { A: "1975", B: "1977", C: "1979" },
+    correctOption: "B",
+    type: "multiple-choice"
+  },
+  {
+    id: 52,
+    round: "Liverpool FC History",
+    question: "Which manager signed Kenny Dalglish as a player?",
+    options: { A: "Bob Paisley", B: "Bill Shankly", C: "Joe Fagan" },
+    correctOption: "B",
+    type: "multiple-choice"
+  },
+  {
+    id: 53,
+    round: "Liverpool FC History",
+    question: "Liverpool's record home unbeaten run was broken in which season?",
+    options: { A: "2019–20", B: "2020–21", C: "2018–19" },
+    correctOption: "B",
+    type: "multiple-choice"
+  },
+  {
+    id: 54,
+    round: "Liverpool FC History",
+    question: "Which club did Liverpool beat in the 2005 Champions League final?",
+    options: { A: "Juventus", B: "AC Milan", C: "Bayern Munich" },
+    correctOption: "B",
+    type: "multiple-choice"
+  },
+  {
+    id: 55,
+    round: "Liverpool FC History",
+    question: "Who captained Liverpool in the 1984 European Cup Final?",
+    options: { A: "Graeme Souness", B: "Phil Thompson", C: "Alan Hansen" },
+    correctOption: "C",
+    type: "multiple-choice"
+  },
+
+  // ROUND 10: Liverpool City History (5 questions)
+  {
+    id: 56,
+    round: "Liverpool City History",
+    question: "Liverpool became a city in which year?",
+    options: { A: "1207", B: "1700", C: "1880" },
+    correctOption: "A",
+    type: "multiple-choice"
+  },
+  {
+    id: 57,
+    round: "Liverpool City History",
+    question: "Which dock is the largest single enclosed dock system in the world?",
+    options: { A: "Albert Dock", B: "Stanley Dock", C: "Bramley-Moore Dock" },
+    correctOption: "B",
+    type: "multiple-choice"
+  },
+  {
+    id: 58,
+    round: "Liverpool City History",
+    question: "Which famous shipping line was headquartered in Liverpool?",
+    options: { A: "Cunard", B: "White Star", C: "P&O" },
+    correctOption: "A",
+    type: "multiple-choice"
+  },
+  {
+    id: 59,
+    round: "Liverpool City History",
+    question: "Which Liverpool building was the tallest in Europe when completed in 1911?",
+    options: { A: "Liver Building", B: "Anglican Cathedral", C: "St George's Hall" },
+    correctOption: "A",
+    type: "multiple-choice"
+  },
+  {
+    id: 60,
+    round: "Liverpool City History",
+    question: "Liverpool was granted European Capital of Culture in which year?",
+    options: { A: "2006", B: "2008", C: "2010" },
     correctOption: "B",
     type: "multiple-choice"
   },
 
   // BONUS ROUND: Tie-Breaker
   {
-    id: 51,
+    id: 61,
     round: "Tie-Breaker",
-    question: "How many total goals has Liverpool FC scored in all official competitions (all time)?",
+    question: "How many total goals has Liverpool FC scored all time?",
     options: { A: "9,500", B: "10,500", C: "11,500" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
-    id: 52,
+    id: 62,
     round: "Tie-Breaker",
-    question: "How many keys are there on a standard piano?",
+    question: "How many keys on a standard piano?",
     options: { A: "82", B: "85", C: "88" },
     correctOption: "C",
     type: "multiple-choice"

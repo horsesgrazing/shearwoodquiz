@@ -25,6 +25,8 @@ export const predefinedPlayers: PlayerProfile[] = [
   { name: "Mari", avatar: mariAvatar },
   { name: "Ray", avatar: rayAvatar },
   { name: "Emma", avatar: emmaAvatar },
+  { name: "Emily", avatar: emmaAvatar }, // Using Emma's avatar as placeholder
+  { name: "Ray Jr", avatar: rayAvatar }, // Using Ray's avatar as placeholder
   { name: "Host", avatar: hostAvatar }, // Quizmaster account - do not remove!
 ];
 
