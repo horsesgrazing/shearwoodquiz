@@ -60,41 +60,41 @@ export const questions: Question[] = [
   {
     id: 6,
     round: "General Knowledge",
-    question: "What is the smallest bone in the human body?",
-    options: { A: "Stapes", B: "Ulna", C: "Patella" },
+    question: "Which came first?",
+    options: { A: "The fax machine", B: "The telephone", C: "The light bulb" },
     correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 7,
     round: "General Knowledge",
-    question: "Which invention came first?",
-    options: { A: "The fax machine", B: "The telephone", C: "The light bulb" },
-    correctOption: "A",
+    question: "Which came first?",
+    options: { A: "The electric washing machine", B: "The vacuum cleaner", C: "The refrigerator" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 8,
     round: "General Knowledge",
-    question: "What does the \"S\" stand for in GPS?",
-    options: { A: "Satellite", B: "System", C: "Signal" },
-    correctOption: "B",
+    question: "Which came first?",
+    options: { A: "Colour television in the UK", B: "The moon landing", C: "The first email" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 9,
     round: "General Knowledge",
-    question: "Which Shakespeare play contains the most deaths?",
-    options: { A: "Hamlet", B: "Macbeth", C: "Titus Andronicus" },
-    correctOption: "C",
+    question: "Which came first?",
+    options: { A: "The iPhone", B: "Facebook", C: "YouTube" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 10,
     round: "General Knowledge",
-    question: "Which metal has the highest electrical conductivity?",
-    options: { A: "Copper", B: "Gold", C: "Silver" },
-    correctOption: "C",
+    question: "Which came first?",
+    options: { A: "The Eiffel Tower", B: "Big Ben", C: "The Statue of Liberty" },
+    correctOption: "B",
     type: "multiple-choice"
   },
 
