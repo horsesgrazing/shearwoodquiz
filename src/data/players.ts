@@ -1,3 +1,8 @@
+import davidAvatar from '@/assets/avatars/david.jpeg';
+import elizabethAvatar from '@/assets/avatars/elizabeth.jpeg';
+import alexAvatar from '@/assets/avatars/alex.jpeg';
+import kathAvatar from '@/assets/avatars/kath.jpeg';
+
 export interface PlayerProfile {
   name: string;
   avatar: string;
@@ -5,10 +10,10 @@ export interface PlayerProfile {
 
 // Edit this list to add/remove players for your quiz night
 export const predefinedPlayers: PlayerProfile[] = [
-  { name: "David", avatar: "🐰" },
-  { name: "Kath", avatar: "🌷" },
-  { name: "Elizabeth", avatar: "🐣" },
-  { name: "Alex", avatar: "🌸" },
+  { name: "David", avatar: davidAvatar },
+  { name: "Kath", avatar: kathAvatar },
+  { name: "Elizabeth", avatar: elizabethAvatar },
+  { name: "Alex", avatar: alexAvatar },
   { name: "Emma", avatar: "🦋" },
   { name: "Geoff", avatar: "🐇" }, // Quizmaster account - do not remove!
 ];
