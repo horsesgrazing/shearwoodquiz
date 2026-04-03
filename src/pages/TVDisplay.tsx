@@ -628,9 +628,10 @@ const TVDisplay = () => {
       {/* Footer with mini leaderboard */}
       <div className="bg-card/90 backdrop-blur-xl border-t border-border/50 p-4">
         <div className="flex items-center justify-center gap-8 max-w-5xl mx-auto">
-          {players.slice(0, 5).map((player) => {
+          {eligiblePlayers
+            .sort((a, b) => b.score - a.score)
+            .map((player) => {
             const avatar = getPredefinedAvatarForName(player.name) ?? player.avatar;
-            const initials = player.name.trim().slice(0, 1).toUpperCase() || '?';
 
             return (
               <div key={player.id} className="flex items-center gap-3">
@@ -639,10 +640,9 @@ const TVDisplay = () => {
                     <img src={avatar} alt={player.name} className="w-full h-full object-cover" />
                   </div>
                 ) : (
-                  <div className="w-10 h-10 rounded-full bg-primary/15 text-primary border-2 border-primary/20 flex items-center justify-center font-display font-bold text-sm">
-                    {initials}
-                  </div>
+                  <span className="text-2xl">{avatar || '🥚'}</span>
                 )}
+                <span className="text-foreground font-semibold text-lg">{player.name}</span>
                 <span className="text-primary font-display font-bold text-2xl tabular-nums">
                   {player.score}
                 </span>
