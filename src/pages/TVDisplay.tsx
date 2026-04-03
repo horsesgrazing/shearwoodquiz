@@ -171,7 +171,7 @@ const TVDisplay = () => {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <div className="text-8xl animate-float mb-6">🎄</div>
+          <div className="text-8xl animate-float mb-6">🐰</div>
           <h1 className="font-display text-4xl text-gradient-gold">Loading...</h1>
         </div>
       </div>
