@@ -2,6 +2,8 @@ import davidAvatar from '@/assets/avatars/david.jpeg';
 import elizabethAvatar from '@/assets/avatars/elizabeth.jpeg';
 import alexAvatar from '@/assets/avatars/alex.jpeg';
 import kathAvatar from '@/assets/avatars/kath.jpeg';
+import emmaAvatar from '@/assets/avatars/emma.png';
+import geoffAvatar from '@/assets/avatars/host.png';
 
 export interface PlayerProfile {
   name: string;
@@ -14,8 +16,8 @@ export const predefinedPlayers: PlayerProfile[] = [
   { name: "Kath", avatar: kathAvatar },
   { name: "Elizabeth", avatar: elizabethAvatar },
   { name: "Alex", avatar: alexAvatar },
-  { name: "Emma", avatar: "🦋" },
-  { name: "Geoff", avatar: "🐇" }, // Quizmaster account - do not remove!
+  { name: "Emma", avatar: emmaAvatar },
+  { name: "Geoff", avatar: geoffAvatar }, // Quizmaster account - do not remove!
 ];
 
 export const HOST_NAME = "Geoff";
