@@ -505,7 +505,7 @@ const TVDisplay = () => {
           </div>
 
           <div className="font-display text-2xl text-gradient-gold">
-            The Shearwoods Christmas Quiz
+            Big Easter Quiz
           </div>
         </div>
       </div>
