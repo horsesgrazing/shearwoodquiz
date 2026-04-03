@@ -184,15 +184,15 @@ const TVDisplay = () => {
       <div className="min-h-screen bg-background bg-holly-pattern flex flex-col items-center justify-center p-8">
         <div className="text-center mb-12">
           <h1 className="font-display text-6xl md:text-8xl text-gradient-gold mb-4">
-            The Shearwoods
+            Big Easter Quiz
           </h1>
           <h2 className="font-display text-4xl md:text-6xl text-foreground mb-8">
-            Christmas Quiz
+            Wales vs England
           </h2>
           <div className="flex justify-center gap-4 text-6xl animate-float">
-            <span>🎄</span>
-            <span>🎅</span>
-            <span>🎁</span>
+            <span>🐰</span>
+            <span>🥚</span>
+            <span>🌷</span>
           </div>
         </div>
 
