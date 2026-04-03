@@ -474,7 +474,7 @@ const TVDisplay = () => {
       <div className="bg-card/90 backdrop-blur-xl border-b border-border/50 p-6">
         <div className="flex items-center justify-between max-w-7xl mx-auto">
           <div className="flex items-center gap-4">
-            <span className="text-4xl">🎄</span>
+            <span className="text-4xl">🐰</span>
             <div>
               <p className="text-primary font-semibold uppercase tracking-wider text-lg">
                 {currentQuestion.round}
