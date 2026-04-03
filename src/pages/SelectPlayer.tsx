@@ -51,7 +51,7 @@ const SelectPlayer = () => {
 
   return (
     <div className="min-h-screen bg-background bg-holly-pattern pb-28 relative overflow-hidden">
-      {/* Snowfall */}
+      {/* Confetti particles */}
       <div className="absolute inset-0 snowfall pointer-events-none opacity-20" />
       
       {/* Header */}
@@ -64,16 +64,16 @@ const SelectPlayer = () => {
             <h1 className="font-display font-bold text-xl text-foreground">Who's Playing?</h1>
             <p className="text-xs text-muted-foreground">Select your name to join</p>
           </div>
-          <span className="ml-auto text-2xl">🎅</span>
+          <span className="ml-auto text-2xl">🐰</span>
         </div>
       </div>
 
       <div className="px-4 py-6 max-w-md mx-auto relative z-10">
-        {/* Holly decoration */}
+        {/* Easter decoration */}
         <div className="flex justify-center gap-2 mb-6">
-          <span className="text-lg">🌿</span>
-          <span className="text-sm">🍒</span>
-          <span className="text-lg">🌿</span>
+          <span className="text-lg">🌷</span>
+          <span className="text-sm">🥚</span>
+          <span className="text-lg">🌷</span>
         </div>
 
         <div className="grid grid-cols-2 gap-3">

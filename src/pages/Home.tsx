@@ -8,7 +8,7 @@ const Home = () => {
 
   return (
     <div className="h-screen bg-background flex flex-col relative overflow-hidden">
-      {/* Snowfall overlay */}
+      {/* Confetti overlay */}
       <div className="absolute inset-0 snowfall pointer-events-none opacity-30" />
       
       {/* Hero image and button */}
@@ -17,7 +17,7 @@ const Home = () => {
         <div className="w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border-4 border-primary/30 animate-scale-in">
           <img 
             src={heroBanner} 
-            alt="The Shearwood Christmas Quiz" 
+            alt="The Big Easter Quiz" 
             className="w-full h-auto"
           />
         </div>
