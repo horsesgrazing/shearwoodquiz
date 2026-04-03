@@ -171,7 +171,7 @@ const TVDisplay = () => {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <div className="text-8xl animate-float mb-6">🎄</div>
+          <div className="text-8xl animate-float mb-6">🐰</div>
           <h1 className="font-display text-4xl text-gradient-gold">Loading...</h1>
         </div>
       </div>
@@ -184,15 +184,15 @@ const TVDisplay = () => {
       <div className="min-h-screen bg-background bg-holly-pattern flex flex-col items-center justify-center p-8">
         <div className="text-center mb-12">
           <h1 className="font-display text-6xl md:text-8xl text-gradient-gold mb-4">
-            The Shearwoods
+            Big Easter Quiz
           </h1>
           <h2 className="font-display text-4xl md:text-6xl text-foreground mb-8">
-            Christmas Quiz
+            Wales vs England
           </h2>
           <div className="flex justify-center gap-4 text-6xl animate-float">
-            <span>🎄</span>
-            <span>🎅</span>
-            <span>🎁</span>
+            <span>🐰</span>
+            <span>🥚</span>
+            <span>🌷</span>
           </div>
         </div>
 
@@ -474,7 +474,7 @@ const TVDisplay = () => {
       <div className="bg-card/90 backdrop-blur-xl border-b border-border/50 p-6">
         <div className="flex items-center justify-between max-w-7xl mx-auto">
           <div className="flex items-center gap-4">
-            <span className="text-4xl">🎄</span>
+            <span className="text-4xl">🐰</span>
             <div>
               <p className="text-primary font-semibold uppercase tracking-wider text-lg">
                 {currentQuestion.round}
@@ -505,7 +505,7 @@ const TVDisplay = () => {
           </div>
 
           <div className="font-display text-2xl text-gradient-gold">
-            The Shearwoods Christmas Quiz
+            Big Easter Quiz
           </div>
         </div>
       </div>
@@ -628,9 +628,10 @@ const TVDisplay = () => {
       {/* Footer with mini leaderboard */}
       <div className="bg-card/90 backdrop-blur-xl border-t border-border/50 p-4">
         <div className="flex items-center justify-center gap-8 max-w-5xl mx-auto">
-          {players.slice(0, 5).map((player) => {
+          {eligiblePlayers
+            .sort((a, b) => b.score - a.score)
+            .map((player) => {
             const avatar = getPredefinedAvatarForName(player.name) ?? player.avatar;
-            const initials = player.name.trim().slice(0, 1).toUpperCase() || '?';
 
             return (
               <div key={player.id} className="flex items-center gap-3">
@@ -639,10 +640,9 @@ const TVDisplay = () => {
                     <img src={avatar} alt={player.name} className="w-full h-full object-cover" />
                   </div>
                 ) : (
-                  <div className="w-10 h-10 rounded-full bg-primary/15 text-primary border-2 border-primary/20 flex items-center justify-center font-display font-bold text-sm">
-                    {initials}
-                  </div>
+                  <span className="text-2xl">{avatar || '🥚'}</span>
                 )}
+                <span className="text-foreground font-semibold text-lg">{player.name}</span>
                 <span className="text-primary font-display font-bold text-2xl tabular-nums">
                   {player.score}
                 </span>
