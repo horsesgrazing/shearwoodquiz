@@ -16,512 +16,494 @@ export interface Question {
 }
 
 export const questions: Question[] = [
-  // ROUND 1: General Knowledge (10 questions)
+  // ROUND 1: Wales vs England (10 questions)
   {
     id: 1,
-    round: "General Knowledge",
-    question: "Which everyday object was originally invented to help people read in bed?",
-    options: { A: "Bookmark", B: "Paperback book", C: "Book light" },
-    correctOption: "B",
+    round: "Wales vs England",
+    question: "Which country has the older national flag?",
+    options: { A: "Wales", B: "England", C: "They're the same age" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 2,
-    round: "General Knowledge",
-    question: "What is the only continent without an active volcano?",
-    options: { A: "Australia", B: "Europe", C: "Africa" },
-    correctOption: "B",
+    round: "Wales vs England",
+    question: "Which Welsh castle is the largest in Wales?",
+    options: { A: "Caernarfon", B: "Cardiff", C: "Conwy" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 3,
-    round: "General Knowledge",
-    question: "Which chemical element is named after a planet?",
-    options: { A: "Uranium", B: "Helium", C: "Mercury" },
-    correctOption: "A",
+    round: "Wales vs England",
+    question: "What is the longest river in England?",
+    options: { A: "Thames", B: "Severn", C: "Trent" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 4,
-    round: "General Knowledge",
-    question: "What does the term \"mortgage\" literally translate to?",
-    options: { A: "Death pledge", B: "Long debt", C: "House bond" },
-    correctOption: "A",
+    round: "Wales vs England",
+    question: "What does 'Cymru' mean?",
+    options: { A: "Land of dragons", B: "Fellow countrymen", C: "Red land" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 5,
-    round: "General Knowledge",
-    question: "Which country has the highest average life expectancy?",
-    options: { A: "Japan", B: "Switzerland", C: "Monaco" },
+    round: "Wales vs England",
+    question: "Which English city was the first to have a public railway?",
+    options: { A: "Manchester", B: "Liverpool", C: "Stockton" },
     correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 6,
-    round: "General Knowledge",
-    question: "Which came first?",
-    options: { A: "The fax machine", B: "The telephone", C: "The light bulb" },
-    correctOption: "A",
-    type: "multiple-choice"
-  },
-  {
-    id: 7,
-    round: "General Knowledge",
-    question: "Which came first?",
-    options: { A: "The electric washing machine", B: "The vacuum cleaner", C: "The refrigerator" },
+    round: "Wales vs England",
+    question: "What is the highest mountain in Wales?",
+    options: { A: "Pen y Fan", B: "Snowdon (Yr Wyddfa)", C: "Cadair Idris" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
+    id: 7,
+    round: "Wales vs England",
+    question: "Which Welsh town has the longest place name in Europe?",
+    options: { A: "Llanfairpwllgwyngyll", B: "Machynlleth", C: "Pontrhydfendigaid" },
+    correctOption: "A",
+    type: "multiple-choice"
+  },
+  {
     id: 8,
-    round: "General Knowledge",
-    question: "Which came first?",
-    options: { A: "Colour television in the UK", B: "The moon landing", C: "The first email" },
+    round: "Wales vs England",
+    question: "In which year was the first Wales vs England rugby match played?",
+    options: { A: "1881", B: "1895", C: "1905" },
     correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 9,
-    round: "General Knowledge",
-    question: "Which came first?",
-    options: { A: "The iPhone", B: "Facebook", C: "YouTube" },
+    round: "Wales vs England",
+    question: "Which English monarch was the first Prince of Wales?",
+    options: { A: "Edward I", B: "Edward II", C: "Henry VII" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 10,
-    round: "General Knowledge",
-    question: "Which came first?",
-    options: { A: "The Eiffel Tower", B: "Big Ben", C: "The Statue of Liberty" },
-    correctOption: "B",
+    round: "Wales vs England",
+    question: "What is the national flower of Wales?",
+    options: { A: "Daffodil", B: "Leek", C: "Both are national emblems" },
+    correctOption: "C",
     type: "multiple-choice"
   },
 
-  // ROUND 2: Music Knowledge (10 questions)
+  // ROUND 2: General Knowledge (10 questions)
   {
     id: 11,
-    round: "Music Knowledge",
-    question: "Who spent the most weeks at UK number one during the 1990s?",
-    options: { A: "Spice Girls", B: "Oasis", C: "Take That" },
-    correctOption: "A",
+    round: "General Knowledge",
+    question: "What is the hardest natural substance on Earth?",
+    options: { A: "Titanium", B: "Diamond", C: "Quartz" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 12,
-    round: "Music Knowledge",
-    question: "Which song was UK Christmas number one in 1984?",
-    options: { A: "Do They Know It's Christmas?", B: "Last Christmas", C: "Merry Xmas Everybody" },
-    correctOption: "A",
+    round: "General Knowledge",
+    question: "How many bones does an adult human have?",
+    options: { A: "186", B: "206", C: "226" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 13,
-    round: "Music Knowledge",
-    question: "Who had a UK number one with Tainted Love in 1981?",
-    options: { A: "Soft Cell", B: "Depeche Mode", C: "Yazoo" },
-    correctOption: "A",
+    round: "General Knowledge",
+    question: "What is the smallest country in the world by area?",
+    options: { A: "Monaco", B: "Vatican City", C: "San Marino" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 14,
-    round: "Music Knowledge",
-    question: "Which artist replaced themselves at number one in the UK charts in 1997?",
-    options: { A: "Elton John", B: "Oasis", C: "Spice Girls" },
-    correctOption: "A",
+    round: "General Knowledge",
+    question: "Which planet has the most moons?",
+    options: { A: "Jupiter", B: "Saturn", C: "Uranus" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 15,
-    round: "Music Knowledge",
-    question: "Who held the UK number one spot the longest in the 2000s?",
-    options: { A: "Rihanna", B: "Eminem", C: "Madonna" },
-    correctOption: "A",
+    round: "General Knowledge",
+    question: "What year was the first iPhone released?",
+    options: { A: "2005", B: "2007", C: "2009" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 16,
-    round: "Music Knowledge",
-    question: "Which band released Brothers in Arms, the first CD to sell over one million copies?",
-    options: { A: "Dire Straits", B: "U2", C: "Pink Floyd" },
-    correctOption: "A",
+    round: "General Knowledge",
+    question: "Which animal can sleep for up to 3 years?",
+    options: { A: "Sloth", B: "Tortoise", C: "Snail" },
+    correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 17,
-    round: "Music Knowledge",
-    question: "Who had a hit with Fast Car in 1988?",
-    options: { A: "Tracy Chapman", B: "Joan Armatrading", C: "Suzanne Vega" },
-    correctOption: "A",
+    round: "General Knowledge",
+    question: "What is the only food that never spoils?",
+    options: { A: "Rice", B: "Honey", C: "Salt" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 18,
-    round: "Music Knowledge",
-    question: "Which song famously spent 16 weeks at UK number one in 1955?",
-    options: { A: "Rock Around the Clock", B: "Unchained Melody", C: "Jailhouse Rock" },
-    correctOption: "A",
+    round: "General Knowledge",
+    question: "Which country invented tea?",
+    options: { A: "India", B: "Japan", C: "China" },
+    correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 19,
-    round: "Music Knowledge",
-    question: "Which artist has the most UK number one singles without ever reaching number one in the US?",
-    options: { A: "Cliff Richard", B: "Kylie Minogue", C: "Westlife" },
-    correctOption: "A",
+    round: "General Knowledge",
+    question: "How many time zones does Russia have?",
+    options: { A: "9", B: "11", C: "13" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 20,
-    round: "Music Knowledge",
-    question: "Who broke the Beatles' record for consecutive UK number one singles in the 1990s?",
-    options: { A: "Take That", B: "Spice Girls", C: "Boyzone" },
+    round: "General Knowledge",
+    question: "What is the rarest blood type?",
+    options: { A: "O negative", B: "AB negative", C: "B negative" },
     correctOption: "B",
     type: "multiple-choice"
   },
 
-  // ROUND 3: Logos & Brands (5 questions) - Placeholder images
+  // ROUND 3: Music (10 questions)
   {
     id: 21,
-    round: "Logos & Brands",
-    question: "Which brand's logo was inspired by the wing of a Greek goddess?",
-    options: { A: "Nike", B: "Hermes", C: "Adidas" },
-    correctOption: "A",
-    type: "multiple-choice",
-    image: "/quiz/logo-placeholder.png"
+    round: "Music",
+    question: "Which Welsh singer had a hit with 'It's Not Unusual'?",
+    options: { A: "Shirley Bassey", B: "Tom Jones", C: "Bonnie Tyler" },
+    correctOption: "B",
+    type: "multiple-choice"
   },
   {
     id: 22,
-    round: "Logos & Brands",
-    question: "Which company originally used a rainbow-striped logo?",
-    options: { A: "IBM", B: "Apple", C: "Google" },
+    round: "Music",
+    question: "Which band released the album 'Gold Against the Soul'?",
+    options: { A: "Stereophonics", B: "Manic Street Preachers", C: "Catatonia" },
     correctOption: "B",
-    type: "multiple-choice",
-    image: "/quiz/logo-placeholder.png"
+    type: "multiple-choice"
   },
   {
     id: 23,
-    round: "Logos & Brands",
-    question: "Which brand name translates to \"three stripes\"?",
-    options: { A: "Adidas", B: "Puma", C: "Reebok" },
+    round: "Music",
+    question: "Who sang 'Goldfinger' for the James Bond film?",
+    options: { A: "Shirley Bassey", B: "Adele", C: "Cilla Black" },
     correctOption: "A",
-    type: "multiple-choice",
-    image: "/quiz/logo-placeholder.png"
+    type: "multiple-choice"
   },
   {
     id: 24,
-    round: "Logos & Brands",
-    question: "Which logo was redesigned in 2010 to remove all text globally?",
-    options: { A: "Starbucks", B: "Pepsi", C: "Mastercard" },
-    correctOption: "A",
-    type: "multiple-choice",
-    image: "/quiz/logo-placeholder.png"
+    round: "Music",
+    question: "Which English band had a hit with 'Wonderwall'?",
+    options: { A: "Blur", B: "Oasis", C: "Pulp" },
+    correctOption: "B",
+    type: "multiple-choice"
   },
   {
     id: 25,
-    round: "Logos & Brands",
-    question: "Which brand's logo is based on a fingerprint?",
-    options: { A: "LG", B: "Samsung", C: "Sony" },
-    correctOption: "A",
-    type: "multiple-choice",
-    image: "/quiz/logo-placeholder.png"
+    round: "Music",
+    question: "Duffy, who had a hit with 'Mercy', is from which Welsh town?",
+    options: { A: "Swansea", B: "Neath", C: "Bangor" },
+    correctOption: "C",
+    type: "multiple-choice"
   },
-
-  // ROUND 4: Picture Round – Celebrities (5 questions)
   {
     id: 26,
-    round: "Celebrities",
-    question: "Actor known for method acting and weight transformations",
-    options: { A: "Christian Bale", B: "Joaquin Phoenix", C: "Jared Leto" },
-    correctOption: "A",
-    type: "multiple-choice",
-    image: "/quiz/celebrity-26.jpg"
+    round: "Music",
+    question: "Which English city are the Arctic Monkeys from?",
+    options: { A: "Manchester", B: "Sheffield", C: "Leeds" },
+    correctOption: "B",
+    type: "multiple-choice"
   },
   {
     id: 27,
-    round: "Celebrities",
-    question: "British actress who has won three Oscars",
-    options: { A: "Judi Dench", B: "Meryl Streep", C: "Maggie Smith" },
-    correctOption: "B",
-    type: "multiple-choice",
-    image: "/quiz/celebrity-27.jpg"
+    round: "Music",
+    question: "What was the Stereophonics' first UK number one single?",
+    options: { A: "Dakota", B: "Have a Nice Day", C: "Maybe Tomorrow" },
+    correctOption: "A",
+    type: "multiple-choice"
   },
   {
     id: 28,
-    round: "Celebrities",
-    question: "Musician famous for face paint and theatrical performances",
-    options: { A: "Alice Cooper", B: "Gene Simmons", C: "Marilyn Manson" },
-    correctOption: "B",
-    type: "multiple-choice",
-    image: "/quiz/celebrity-28.jpg"
+    round: "Music",
+    question: "Which Welsh singer performed at the 2012 Olympics closing ceremony?",
+    options: { A: "Katherine Jenkins", B: "Charlotte Church", C: "Bryn Terfel" },
+    correctOption: "A",
+    type: "multiple-choice"
   },
   {
     id: 29,
-    round: "Celebrities",
-    question: "Actor who starred in both Gladiator and A Beautiful Mind",
-    options: { A: "Russell Crowe", B: "Joaquin Phoenix", C: "Gerard Butler" },
-    correctOption: "A",
-    type: "multiple-choice",
-    image: "/quiz/celebrity-29.jpg"
+    round: "Music",
+    question: "The song 'Total Eclipse of the Heart' was sung by which Welsh artist?",
+    options: { A: "Shirley Bassey", B: "Bonnie Tyler", C: "Mary Hopkin" },
+    correctOption: "B",
+    type: "multiple-choice"
   },
   {
     id: 30,
-    round: "Celebrities",
-    question: "British TV presenter and polymath",
-    options: { A: "Hugh Laurie", B: "Stephen Fry", C: "Alan Davies" },
-    correctOption: "B",
-    type: "multiple-choice",
-    image: "/quiz/celebrity-30.jpg"
+    round: "Music",
+    question: "Which English band's debut album was 'Definitely Maybe'?",
+    options: { A: "Blur", B: "Radiohead", C: "Oasis" },
+    correctOption: "C",
+    type: "multiple-choice"
   },
 
-  // ROUND 5: History (5 questions)
+  // ROUND 4: Food & Drink (10 questions)
   {
     id: 31,
-    round: "History",
-    question: "The Magna Carta was signed in which year?",
-    options: { A: "1215", B: "1315", C: "1415" },
+    round: "Food & Drink",
+    question: "What is the traditional Welsh dish made from seaweed?",
+    options: { A: "Laverbread", B: "Cawl", C: "Welsh rarebit" },
     correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 32,
-    round: "History",
-    question: "Which empire collapsed first?",
-    options: { A: "Roman", B: "Ottoman", C: "Austro-Hungarian" },
-    correctOption: "A",
+    round: "Food & Drink",
+    question: "What type of pastry is a Cornish pasty traditionally made with?",
+    options: { A: "Puff pastry", B: "Shortcrust pastry", C: "Filo pastry" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 33,
-    round: "History",
-    question: "Who was UK Prime Minister during the Suez Crisis?",
-    options: { A: "Harold Macmillan", B: "Anthony Eden", C: "Winston Churchill" },
-    correctOption: "B",
+    round: "Food & Drink",
+    question: "Which cheese is traditionally from the Caerphilly area of Wales?",
+    options: { A: "Cheddar", B: "Stilton", C: "Caerphilly" },
+    correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 34,
-    round: "History",
-    question: "What year did women gain the vote on equal terms with men in the UK?",
-    options: { A: "1918", B: "1928", C: "1938" },
-    correctOption: "B",
+    round: "Food & Drink",
+    question: "What is the main ingredient in a traditional English trifle?",
+    options: { A: "Sponge cake", B: "Meringue", C: "Biscuits" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 35,
-    round: "History",
-    question: "Which war ended with the Treaty of Versailles?",
-    options: { A: "World War I", B: "World War II", C: "Franco-Prussian War" },
-    correctOption: "A",
+    round: "Food & Drink",
+    question: "Welsh cakes are traditionally cooked on what?",
+    options: { A: "An oven tray", B: "A bakestone/griddle", C: "A frying pan" },
+    correctOption: "B",
     type: "multiple-choice"
   },
-
-  // ROUND 6: Geography (5 questions)
   {
     id: 36,
-    round: "Geography",
-    question: "Which country has the most bordering nations?",
-    options: { A: "China", B: "Russia", C: "Brazil" },
+    round: "Food & Drink",
+    question: "What is the most popular Easter egg brand in the UK?",
+    options: { A: "Cadbury", B: "Lindt", C: "Thorntons" },
     correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 37,
-    round: "Geography",
-    question: "What is the capital of Sri Lanka?",
-    options: { A: "Colombo", B: "Kandy", C: "Sri Jayawardenepura Kotte" },
-    correctOption: "C",
+    round: "Food & Drink",
+    question: "What type of bread is traditionally eaten on Good Friday?",
+    options: { A: "Sourdough", B: "Hot cross buns", C: "Bara brith" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 38,
-    round: "Geography",
-    question: "Which sea is the saltiest?",
-    options: { A: "Dead Sea", B: "Red Sea", C: "Caspian Sea" },
+    round: "Food & Drink",
+    question: "What is 'cawl'?",
+    options: { A: "A Welsh stew", B: "A Welsh cake", C: "A Welsh beer" },
     correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 39,
-    round: "Geography",
-    question: "Which mountain range separates Europe and Asia?",
-    options: { A: "Alps", B: "Urals", C: "Caucasus" },
-    correctOption: "B",
+    round: "Food & Drink",
+    question: "Which English county is famous for its cream tea?",
+    options: { A: "Cornwall", B: "Devon", C: "Both claim it" },
+    correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 40,
-    round: "Geography",
-    question: "Which country has the most UNESCO World Heritage Sites?",
-    options: { A: "China", B: "Italy", C: "Spain" },
+    round: "Food & Drink",
+    question: "Simnel cake is traditionally associated with which holiday?",
+    options: { A: "Christmas", B: "Easter", C: "Harvest Festival" },
     correctOption: "B",
     type: "multiple-choice"
   },
 
-  // ROUND 7: Sport (5 questions)
+  // ROUND 5: Sport (10 questions)
   {
     id: 41,
     round: "Sport",
-    question: "Which country has won the Rugby World Cup the most times?",
-    options: { A: "England", B: "New Zealand", C: "South Africa" },
+    question: "How many Grand Slams has the Wales rugby team won?",
+    options: { A: "10", B: "12", C: "14" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 42,
     round: "Sport",
-    question: "How many holes are played in a standard round of golf?",
-    options: { A: "9", B: "18", C: "27" },
+    question: "Who is England's all-time top goal scorer?",
+    options: { A: "Wayne Rooney", B: "Harry Kane", C: "Gary Lineker" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 43,
     round: "Sport",
-    question: "Which boxer retired undefeated with 49 wins?",
-    options: { A: "Mike Tyson", B: "Floyd Mayweather", C: "Manny Pacquiao" },
+    question: "Which Welsh footballer played for Real Madrid?",
+    options: { A: "Ryan Giggs", B: "Gareth Bale", C: "Aaron Ramsey" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 44,
     round: "Sport",
-    question: "The Ballon d'Or is awarded in which sport?",
-    options: { A: "Football", B: "Tennis", C: "Cricket" },
-    correctOption: "A",
+    question: "What is the capacity of Wembley Stadium?",
+    options: { A: "80,000", B: "90,000", C: "100,000" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 45,
     round: "Sport",
-    question: "In athletics, what distance is a marathon?",
-    options: { A: "26.2 miles", B: "24 miles", C: "25 miles" },
+    question: "Which Welsh rugby player holds the record for most international points?",
+    options: { A: "Neil Jenkins", B: "Stephen Jones", C: "Leigh Halfpenny" },
     correctOption: "A",
     type: "multiple-choice"
   },
-
-  // ROUND 8: Riddles (5 questions)
   {
     id: 46,
-    round: "Riddles",
-    question: "What has a heart that doesn't beat?",
-    options: { A: "Artichoke", B: "Clock", C: "Mountain" },
-    correctOption: "A",
+    round: "Sport",
+    question: "England won the football World Cup in which year?",
+    options: { A: "1962", B: "1966", C: "1970" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 47,
-    round: "Riddles",
-    question: "What can travel around the world while staying in one place?",
-    options: { A: "Cloud", B: "Stamp", C: "Shadow" },
+    round: "Sport",
+    question: "What sport is played at the Principality Stadium besides rugby?",
+    options: { A: "Cricket", B: "Football", C: "Boxing" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 48,
-    round: "Riddles",
-    question: "What has a thumb and four fingers but isn't alive?",
-    options: { A: "Glove", B: "Coat", C: "Shoe" },
-    correctOption: "A",
+    round: "Sport",
+    question: "Which Welshman became the youngest ever F1 driver in 2000?",
+    options: { A: "Tom Pryce", B: "Jenson Button", C: "None - trick question" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 49,
-    round: "Riddles",
-    question: "What goes up but never comes down?",
-    options: { A: "Age", B: "Smoke", C: "Temperature" },
-    correctOption: "A",
+    round: "Sport",
+    question: "How many times has England won the Rugby World Cup?",
+    options: { A: "0", B: "1", C: "2" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 50,
-    round: "Riddles",
-    question: "What has many teeth but cannot bite?",
-    options: { A: "Zipper", B: "Comb", C: "Saw" },
-    correctOption: "B",
+    round: "Sport",
+    question: "Which Welsh boxer became world heavyweight champion in 2024?",
+    options: { A: "Joe Calzaghe", B: "Enzo Maccarinelli", C: "None" },
+    correctOption: "C",
     type: "multiple-choice"
   },
 
-  // ROUND 9: Liverpool FC History (5 questions)
+  // ROUND 6: Easter Knowledge (10 questions)
   {
     id: 51,
-    round: "Liverpool FC History",
-    question: "Liverpool's first European Cup win was in which year?",
-    options: { A: "1975", B: "1977", C: "1979" },
-    correctOption: "B",
+    round: "Easter Knowledge",
+    question: "What day does Lent begin?",
+    options: { A: "Ash Wednesday", B: "Shrove Tuesday", C: "Palm Sunday" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 52,
-    round: "Liverpool FC History",
-    question: "Which manager signed Kenny Dalglish as a player?",
-    options: { A: "Bob Paisley", B: "Bill Shankly", C: "Joe Fagan" },
+    round: "Easter Knowledge",
+    question: "How many days does Lent last?",
+    options: { A: "30", B: "40", C: "46" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 53,
-    round: "Liverpool FC History",
-    question: "Liverpool's record home unbeaten run was broken in which season?",
-    options: { A: "2019–20", B: "2020–21", C: "2018–19" },
-    correctOption: "B",
+    round: "Easter Knowledge",
+    question: "In which country did the Easter egg hunt tradition originate?",
+    options: { A: "France", B: "England", C: "Germany" },
+    correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 54,
-    round: "Liverpool FC History",
-    question: "Which club did Liverpool beat in the 2005 Champions League final?",
-    options: { A: "Juventus", B: "AC Milan", C: "Bayern Munich" },
+    round: "Easter Knowledge",
+    question: "What animal delivers Easter eggs in Australia instead of a bunny?",
+    options: { A: "Kangaroo", B: "Bilby", C: "Koala" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 55,
-    round: "Liverpool FC History",
-    question: "Who captained Liverpool in the 1984 European Cup Final?",
-    options: { A: "Graeme Souness", B: "Phil Thompson", C: "Alan Hansen" },
+    round: "Easter Knowledge",
+    question: "What is the day before Easter Sunday called?",
+    options: { A: "Good Saturday", B: "Black Saturday", C: "Holy Saturday" },
     correctOption: "C",
     type: "multiple-choice"
   },
-
-  // ROUND 10: Liverpool City History (5 questions)
   {
     id: 56,
-    round: "Liverpool City History",
-    question: "Liverpool became a city in which year?",
-    options: { A: "1207", B: "1700", C: "1880" },
+    round: "Easter Knowledge",
+    question: "The world's largest Easter egg was made in which country?",
+    options: { A: "Italy", B: "Belgium", C: "Switzerland" },
     correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 57,
-    round: "Liverpool City History",
-    question: "Which dock is the largest single enclosed dock system in the world?",
-    options: { A: "Albert Dock", B: "Stanley Dock", C: "Bramley-Moore Dock" },
+    round: "Easter Knowledge",
+    question: "What colour are traditional Cadbury Creme Eggs wrapped in?",
+    options: { A: "Gold and red", B: "Purple and yellow", C: "Blue and red" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 58,
-    round: "Liverpool City History",
-    question: "Which famous shipping line was headquartered in Liverpool?",
-    options: { A: "Cunard", B: "White Star", C: "P&O" },
-    correctOption: "A",
+    round: "Easter Knowledge",
+    question: "Easter Island belongs to which country?",
+    options: { A: "Peru", B: "Chile", C: "Ecuador" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 59,
-    round: "Liverpool City History",
-    question: "Which Liverpool building was the tallest in Europe when completed in 1911?",
-    options: { A: "Liver Building", B: "Anglican Cathedral", C: "St George's Hall" },
-    correctOption: "A",
+    round: "Easter Knowledge",
+    question: "What flower is most associated with Easter?",
+    options: { A: "Rose", B: "Lily", C: "Tulip" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 60,
-    round: "Liverpool City History",
-    question: "Liverpool was granted European Capital of Culture in which year?",
-    options: { A: "2006", B: "2008", C: "2010" },
+    round: "Easter Knowledge",
+    question: "In the UK, what can you legally only sell fresh on Good Friday?",
+    options: { A: "Hot cross buns", B: "Nothing special", C: "Simnel cake" },
     correctOption: "B",
     type: "multiple-choice"
   },
@@ -530,16 +512,16 @@ export const questions: Question[] = [
   {
     id: 61,
     round: "Tie-Breaker",
-    question: "How many total goals has Liverpool FC scored all time?",
-    options: { A: "9,500", B: "10,500", C: "11,500" },
+    question: "How many Easter eggs are sold in the UK each year (approximately)?",
+    options: { A: "60 million", B: "80 million", C: "100 million" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 62,
     round: "Tie-Breaker",
-    question: "How many keys on a standard piano?",
-    options: { A: "82", B: "85", C: "88" },
+    question: "The longest Wales vs England rugby match streak was how many consecutive Welsh wins?",
+    options: { A: "8", B: "10", C: "12" },
     correctOption: "C",
     type: "multiple-choice"
   }
