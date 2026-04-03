@@ -190,9 +190,12 @@ const Host = () => {
           )}
 
           {gameState.status === 'finished' && (
-            <div className="text-center py-4">
+            <div className="text-center py-4 space-y-4">
               <p className="text-2xl mb-2">🎉</p>
               <p className="text-muted-foreground text-sm">Quiz complete!</p>
+              <Button onClick={handleHardReset} className="w-full h-14 text-base font-semibold btn-christmas-red rounded-xl">
+                <RotateCcw className="w-5 h-5 mr-2" /> Reset Quiz
+              </Button>
             </div>
           )}
         </div>
