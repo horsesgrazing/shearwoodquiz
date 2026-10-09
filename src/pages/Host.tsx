@@ -62,7 +62,7 @@ const Host = () => {
   const isFirstQuestion = gameState.current_question_index === 0;
 
   const handleStartGame = async () => {
-    try { await startGame(); toast.success('Quiz started! 🎄'); } 
+    try { await startGame(); toast.success('Quiz started! 🎂'); } 
     catch { toast.error('Failed to start game'); }
   };
 

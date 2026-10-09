@@ -30,7 +30,7 @@ const Leaderboard = () => {
 
         {loading ? (
           <div className="text-center py-12">
-            <div className="text-5xl animate-float mb-4">🎄</div>
+            <div className="text-5xl animate-float mb-4">🎂</div>
             <p className="text-muted-foreground">Loading scores...</p>
           </div>
         ) : (

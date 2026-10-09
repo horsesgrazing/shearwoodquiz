@@ -114,7 +114,7 @@ const Game = () => {
     return (
       <div className="min-h-screen bg-background bg-holly-pattern flex items-center justify-center">
         <div className="text-center">
-          <div className="text-5xl animate-float mb-4">🎄</div>
+          <div className="text-5xl animate-float mb-4">🎂</div>
           <p className="text-muted-foreground">Loading...</p>
         </div>
       </div>
@@ -126,7 +126,7 @@ const Game = () => {
       <div className="min-h-screen bg-background bg-holly-pattern pb-28">
         <QuizHeader />
         <div className="flex flex-col items-center justify-center px-6 py-12">
-          <div className="text-6xl animate-float mb-6">🎅</div>
+          <div className="text-6xl animate-float mb-6">🥳</div>
           <h2 className="font-display font-bold text-2xl text-foreground mb-2 text-center">
             Waiting for Host
           </h2>
@@ -151,7 +151,7 @@ const Game = () => {
       if (rank === 1) return { emoji: '🎉', title: 'You Won!', subtitle: 'Champion of the Shearwoods Quiz!' };
       if (rank === 2) return { emoji: '🥈', title: 'Amazing!', subtitle: '2nd Place - So close!' };
       if (rank === 3) return { emoji: '🥉', title: 'Great Job!', subtitle: '3rd Place - Well played!' };
-      return { emoji: '🎄', title: 'Quiz Complete!', subtitle: 'Thanks for playing!' };
+      return { emoji: '🎂', title: 'Quiz Complete!', subtitle: 'Thanks for playing!' };
     };
 
     const celebration = getCelebrationMessage();
