@@ -487,7 +487,7 @@ const TVDisplay = () => {
 
           {/* Double Points Badge in Header */}
           {isDoublePoints && (
-            <div className="bg-gradient-to-r from-yellow-500 via-amber-400 to-yellow-500 text-black font-display text-xl font-bold px-6 py-2 rounded-full animate-pulse shadow-lg border-2 border-yellow-300">
+            <div className="bg-primary text-primary-foreground font-sans uppercase tracking-[0.25em] text-sm font-bold px-5 py-2 rounded-full">
               ⭐ 2x POINTS ⭐
             </div>
           )}

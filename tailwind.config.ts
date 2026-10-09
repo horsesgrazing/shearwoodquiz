@@ -8,8 +8,8 @@ export default {
     container: { center: true, padding: "1rem", screens: { "2xl": "1400px" } },
     extend: {
       fontFamily: { 
-        display: ["Playfair Display", "serif"], 
-        sans: ["Inter", "sans-serif"] 
+        display: ["Instrument Serif", "serif"], 
+        sans: ["Manrope", "sans-serif"] 
       },
       colors: {
         border: "hsl(var(--border))",
@@ -27,6 +27,7 @@ export default {
         correct: "hsl(var(--correct))",
         incorrect: "hsl(var(--incorrect))",
         gold: "hsl(var(--gold))",
+        "on-solid": "hsl(var(--on-solid))",
         silver: "hsl(var(--silver))",
         bronze: "hsl(var(--bronze))",
         easter: {
