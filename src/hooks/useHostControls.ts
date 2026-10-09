@@ -86,6 +86,7 @@ export const useHostControls = () => {
         faceoff_players: [],
         faceoff_index: 0,
         faceoff_revealed: false,
+        question_revealed: false,
         updated_at: new Date().toISOString()
       })
       .eq('id', 1);
@@ -106,6 +107,7 @@ export const useHostControls = () => {
 
   return {
     startGame,
+    revealQuestion,
     nextQuestion,
     previousQuestion,
     endGame,
