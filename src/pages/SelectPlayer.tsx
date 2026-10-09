@@ -68,9 +68,7 @@ const SelectPlayer = () => {
       </div>
 
       <div className="px-4 py-6 max-w-md mx-auto relative z-10">
-        
-        <div className="flex justify-center gap-2 mb-6">
-        </div>
+        <p className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground text-center mb-5">Choose your player</p>
 
         <div className="grid grid-cols-2 gap-3">
           {predefinedPlayers.map((player) => (

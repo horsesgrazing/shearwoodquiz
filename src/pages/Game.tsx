@@ -158,12 +158,7 @@ const Game = () => {
       <div className="min-h-screen bg-background bg-holly-pattern pb-28">
         <QuizHeader />
         <div className="flex flex-col items-center justify-center px-6 py-12">
-          <div className={cn(
-            "text-6xl mb-6",
-            rank <= 3 ? "animate-bounce" : "animate-float"
-          )}>
-            {celebration.emoji}
-          </div>
+          <div className="font-display text-7xl text-foreground mb-4 tabular-nums">{rank}<span className="text-2xl align-top ml-1 text-muted-foreground">{rank===1?'st':rank===2?'nd':rank===3?'rd':'th'}</span></div>
           <h2 className="font-display font-bold text-2xl text-foreground mb-2 text-center">
             {celebration.title}
           </h2>
