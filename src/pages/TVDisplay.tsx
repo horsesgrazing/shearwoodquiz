@@ -15,7 +15,7 @@ const mainQuestions = getMainQuestions();
 const tieBreakerQuestions = getTieBreakerQuestions();
 
 const getTimerDuration = (question: Question | undefined) => {
-  return question?.type === 'music' ? 20 : 15;
+  return question?.type === 'music' || question?.round === 'Across the Decades' ? 20 : 15;
 };
 
 const TVDisplay = () => {
@@ -526,7 +526,7 @@ const TVDisplay = () => {
         {currentQuestion.clip && (
           <div className="mb-8 border-4 border-foreground bg-accent text-accent-foreground rounded-2xl px-10 py-5 shadow-[6px_6px_0_hsl(var(--foreground))]">
             <p className="font-display text-3xl uppercase tracking-wide">
-              {showAnswer ? currentQuestion.clip : "Listen to the clip!"}
+              {showAnswer ? currentQuestion.clip : currentQuestion.clip.startsWith("Show") ? "Watch the TV!" : "Listen to the clip!"}
             </p>
             {currentQuestion.audio && (
               <audio key={currentQuestion.id} src={currentQuestion.audio} controls className="mt-3 mx-auto" />
