@@ -12,6 +12,8 @@ export interface Question {
   type: 'multiple-choice' | 'music';
   /** Points for a correct answer (default 1). Doubled on every 10th question. */
   points?: number;
+  /** Optional per-question timer override in seconds */
+  timerSeconds?: number;
   /** What the quizmaster plays on the TV for audio rounds */
   clip?: string;
   /** Optional audio file URL for the clip */
