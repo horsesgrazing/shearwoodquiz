@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
 import { cn } from '@/lib/utils';
-import { faceoffQuestions } from '@/data/faceoff';
+import { faceoffQuestions, allFaceoffQuestions } from '@/data/faceoff';
 import { useFaceoff, faceoffControls } from '@/hooks/useFaceoff';
 import { FaceoffAvatar } from './FaceoffAvatar';
 import { Button } from '@/components/ui/button';
@@ -15,8 +15,10 @@ interface Props {
 
 export const FaceoffTV = ({ status, finalists, index, revealed }: Props) => {
   const { scores, answerFor, winner } = useFaceoff(finalists, status === 'champion' ? 99 : index, revealed);
-  const q = faceoffQuestions[index];
-  const isLast = index >= faceoffQuestions.length - 1;
+  const q = allFaceoffQuestions[index];
+  const inSuddenDeath = index >= faceoffQuestions.length;
+  const isLast = index >= allFaceoffQuestions.length - 1;
+  const tied = scores.length === 2 && scores[0].score === scores[1].score;
   const fired = useRef(false);
 
   useEffect(() => {
@@ -61,7 +63,7 @@ export const FaceoffTV = ({ status, finalists, index, revealed }: Props) => {
       {/* VS banner */}
       <div className="bg-primary text-primary-foreground px-10 py-6 border-b-4 border-foreground">
         <p className="text-center font-display text-2xl tracking-wide text-accent">
-          CHAMPIONSHIP FACE-OFF · QUESTION {index + 1} OF {faceoffQuestions.length}
+          {inSuddenDeath ? 'SUDDEN DEATH · CLOSEST ANSWER WINS' : `CHAMPIONSHIP FACE-OFF · QUESTION ${index + 1} OF ${faceoffQuestions.length}`}
         </p>
         <div className="flex items-center justify-center gap-10 mt-4">
           {scores.map((s, i) => (
@@ -107,6 +109,8 @@ export const FaceoffTV = ({ status, finalists, index, revealed }: Props) => {
           <Button size="lg" className="btn-pop h-16 px-10 text-xl" onClick={() => faceoffControls.reveal()}>Reveal Answer</Button>
         ) : isLast ? (
           <Button size="lg" className="btn-pop h-16 px-10 text-xl" onClick={() => faceoffControls.crown()}>Crown the Champion</Button>
+        ) : revealed && tied && !inSuddenDeath ? (
+          <Button size="lg" className="btn-pop h-16 px-10 text-xl" onClick={() => faceoffControls.goTo(index + 1)}>Sudden Death!</Button>
         ) : (
           <Button size="lg" className="btn-pop h-16 px-10 text-xl" onClick={() => faceoffControls.goTo(index + 1)}>Next Face-Off Question</Button>
         )}
