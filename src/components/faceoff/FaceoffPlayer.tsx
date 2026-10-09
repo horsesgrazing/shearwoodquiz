@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import confetti from 'canvas-confetti';
 import { cn } from '@/lib/utils';
-import { faceoffQuestions } from '@/data/faceoff';
+import { faceoffQuestions, allFaceoffQuestions } from '@/data/faceoff';
 import { useFaceoff } from '@/hooks/useFaceoff';
 import { FaceoffAvatar } from './FaceoffAvatar';
 import { Button } from '@/components/ui/button';
@@ -19,7 +19,8 @@ export const FaceoffPlayer = ({ me, status, finalists, index, revealed }: Props)
   const { scores, answerFor, submit, winner } = useFaceoff(finalists, status === 'champion' ? 99 : index, revealed);
   const [picked, setPicked] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
-  const q = faceoffQuestions[index];
+  const q = allFaceoffQuestions[index];
+  const inSuddenDeath = index >= faceoffQuestions.length;
   const isFinalist = !!me && finalists.includes(me);
   const mine = me ? answerFor(me, q.id) : undefined;
 
@@ -75,8 +76,8 @@ export const FaceoffPlayer = ({ me, status, finalists, index, revealed }: Props)
   return (
     <div className="px-4 py-5 max-w-md mx-auto space-y-5">
       <div className="text-center">
-        <p className="font-display text-sm tracking-wide text-primary">CHAMPIONSHIP FACE-OFF</p>
-        <p className="font-display text-3xl leading-none">Q{index + 1} of {faceoffQuestions.length}</p>
+        <p className="font-display text-sm tracking-wide text-primary">{inSuddenDeath ? 'SUDDEN DEATH' : 'CHAMPIONSHIP FACE-OFF'}</p>
+        <p className="font-display text-3xl leading-none">{inSuddenDeath ? 'Closest answer wins!' : `Q${index + 1} of ${faceoffQuestions.length}`}</p>
       </div>
       {Scoreboard}
       <h2 className="font-display text-3xl leading-tight">{q.question}</h2>
