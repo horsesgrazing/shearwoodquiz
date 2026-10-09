@@ -1,3 +1,4 @@
+import { Check, X } from "lucide-react";
 import { cn } from '@/lib/utils';
 
 interface AnswerButtonProps {
@@ -60,10 +61,8 @@ export const AnswerButton = ({
         {option}
       </span>
       <span className="font-medium text-[15px] flex-1 leading-snug">{text}</span>
-      {showResult && isCorrect && (
-      )}
-      {showResult && selected && !isCorrect && (
-      )}
+      {showResult && isCorrect && <Check className="w-5 h-5 text-correct" />}
+      {showResult && selected && !isCorrect && <X className="w-5 h-5 text-incorrect" />}
     </button>
   );
 };
