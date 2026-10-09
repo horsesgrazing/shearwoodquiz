@@ -31,6 +31,7 @@ export const useHostControls = () => {
       .from('game_state')
       .update({ 
         current_question_index: nextIndex,
+        question_revealed: false,
         updated_at: new Date().toISOString()
       })
       .eq('id', 1);
@@ -42,6 +43,7 @@ export const useHostControls = () => {
       .from('game_state')
       .update({ 
         current_question_index: prevIndex,
+        question_revealed: true,
         updated_at: new Date().toISOString()
       })
       .eq('id', 1);
