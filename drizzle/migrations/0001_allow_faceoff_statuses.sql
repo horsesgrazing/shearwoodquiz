@@ -1,0 +1,2 @@
+ALTER TABLE public.game_state DROP CONSTRAINT IF EXISTS game_state_status_check;
+ALTER TABLE public.game_state ADD CONSTRAINT game_state_status_check CHECK (status IN ('lobby', 'live', 'finished', 'bonus', 'faceoff', 'champion'));
