@@ -16,9 +16,9 @@ export const faceoffQuestions: Question[] = [
   {
     id: FACEOFF_ID_OFFSET + 2,
     round: 'Championship Face-Off',
-    question: 'Which famous singer was born Reginald Kenneth Dwight?',
-    options: { A: 'Elton John', B: 'Rod Stewart', C: 'Tom Jones' },
-    correctOption: 'A',
+    question: 'Which British author created the detective Hercule Poirot?',
+    options: { A: 'Barbara Cartland', B: 'J.K. Rowling', C: 'Agatha Christie' },
+    correctOption: 'C',
     type: 'multiple-choice',
   },
   {
