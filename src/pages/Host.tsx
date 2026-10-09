@@ -14,7 +14,10 @@ import { Button } from '@/components/ui/button';
 import { LeaderboardTable } from '@/components/LeaderboardTable';
 import { LobbyPlayersList } from '@/components/LobbyPlayersList';
 import { toast } from 'sonner';
-import { Play, SkipForward, SkipBack, Square, RotateCcw, Trash2, Users, Monitor, ExternalLink } from 'lucide-react';
+import { faceoffControls } from '@/hooks/useFaceoff';
+import { faceoffQuestions } from '@/data/faceoff';
+import { FaceoffHostPanel } from '@/components/faceoff/FaceoffHostPanel';
+import { Play, SkipForward, SkipBack, Square, RotateCcw, Trash2, Users, Monitor, ExternalLink, Swords } from 'lucide-react';
 
 const Host = () => {
   const navigate = useNavigate();
@@ -78,6 +81,14 @@ const Host = () => {
   const handleEndGame = async () => {
     try { await endGame(); toast.success('Quiz ended!'); } 
     catch { toast.error('Failed to end game'); }
+  };
+
+  const handleStartFaceoff = async () => {
+    const top = [...players].sort((a, b) => b.score - a.score).slice(0, 2).map((p) => p.name);
+    if (top.length < 2) { toast.error('Need at least two players for a face-off'); return; }
+    if (!confirm(`Start the face-off: ${top[0]} vs ${top[1]}?`)) return;
+    try { await faceoffControls.start(top); toast.success(`${top[0]} vs ${top[1]} — FIGHT!`); }
+    catch { toast.error('Could not start the face-off'); }
   };
 
   const handleResetScores = async () => {
@@ -181,10 +192,25 @@ const Host = () => {
                   Next <SkipForward className="w-4 h-4 ml-1" />
                 </Button>
               </div>
+              {isLastQuestion && (
+                <Button onClick={handleStartFaceoff} className="w-full h-14 text-base btn-pop rounded-xl">
+                  <Swords className="w-5 h-5 mr-2" /> Start Championship Face-Off
+                </Button>
+              )}
               <Button onClick={handleEndGame} variant="outline" className="w-full h-12 rounded-xl border-primary/50 text-primary hover:bg-primary/10">
                 <Square className="w-4 h-4 mr-2" /> End Quiz
               </Button>
             </>
+          )}
+
+          {gameState.status === 'finished' && players.length >= 2 && (
+            <Button onClick={handleStartFaceoff} className="w-full h-14 text-base btn-pop rounded-xl">
+              <Swords className="w-5 h-5 mr-2" /> Start Championship Face-Off
+            </Button>
+          )}
+
+          {(gameState.status === 'faceoff' || gameState.status === 'champion') && (
+            <FaceoffHostPanel status={gameState.status} finalists={gameState.faceoff_players ?? []} index={gameState.faceoff_index ?? 0} revealed={!!gameState.faceoff_revealed} onReset={handleHardReset} />
           )}
 
           {gameState.status === 'finished' && (
