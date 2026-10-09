@@ -114,7 +114,6 @@ const Game = () => {
     return (
       <div className="min-h-screen bg-background bg-holly-pattern flex items-center justify-center">
         <div className="text-center">
-          <div className="text-5xl animate-float mb-4">🎂</div>
           <p className="text-muted-foreground">Loading...</p>
         </div>
       </div>
@@ -148,10 +147,10 @@ const Game = () => {
   if (gameState.status === 'finished') {
     // Get rank-based celebration message
     const getCelebrationMessage = () => {
-      if (rank === 1) return { emoji: '🎉', title: 'You Won!', subtitle: 'Champion of the Shearwoods Quiz!' };
-      if (rank === 2) return { emoji: '🥈', title: 'Amazing!', subtitle: '2nd Place - So close!' };
-      if (rank === 3) return { emoji: '🥉', title: 'Great Job!', subtitle: '3rd Place - Well played!' };
-      return { emoji: '🎂', title: 'Quiz Complete!', subtitle: 'Thanks for playing!' };
+      if (rank === 1) return { title: 'You Won!', subtitle: 'Champion of the Shearwoods Quiz!' };
+      if (rank === 2) return { title: 'Amazing!', subtitle: '2nd Place - So close!' };
+      if (rank === 3) return { title: 'Great Job!', subtitle: '3rd Place - Well played!' };
+      return { title: 'Quiz Complete!', subtitle: 'Thanks for playing!' };
     };
 
     const celebration = getCelebrationMessage();
@@ -229,10 +228,10 @@ const Game = () => {
           origin: { y: 0.6 },
           colors: ['#22c55e', '#f59e0b', '#ef4444', '#ffffff']
         });
-        toast.success(isDoublePoints ? 'Correct! DOUBLE POINTS! 🎉🎉' : 'Correct! 🎉');
+        toast.success(isDoublePoints ? 'Correct! DOUBLE POINTS!' : 'Correct!');
       } else {
         playIncorrect();
-        toast.error('Unlucky! 😅');
+        toast.error('Unlucky!');
       }
     } catch (error) {
       toast.error('Failed to submit answer');
@@ -261,12 +260,12 @@ const Game = () => {
         });
         const basePoints = isDoublePoints ? points / 2 : points;
         const message = isDoublePoints 
-          ? `${basePoints === 2 ? 'Perfect!' : 'Partial!'} DOUBLE POINTS! +${points} 🎉🎉`
-          : `${points === 2 ? 'Perfect! Both correct!' : 'Partial correct!'} +${points} points 🎉`;
+          ? `${basePoints === 2 ? 'Perfect!' : 'Partial!'} DOUBLE POINTS! +${points}`
+          : `${points === 2 ? 'Perfect! Both correct!' : 'Partial correct!'} +${points} points`;
         toast.success(message);
       } else {
         playIncorrect();
-        toast.error('Unlucky! 😅');
+        toast.error('Unlucky!');
       }
     } catch (error) {
       toast.error('Failed to submit answer');
@@ -292,8 +291,7 @@ const Game = () => {
             </span>
             {isDoublePoints && (
               <span className="text-xs font-bold text-primary-foreground uppercase tracking-[0.2em] bg-primary px-3 py-1 rounded-full">
-                ⭐ 2x POINTS ⭐
-              </span>
+                2x POINTS </span>
             )}
             <span className="text-xs text-muted-foreground font-medium">
               Q{gameState.current_question_index + 1}/{mainQuestions.length}
@@ -368,7 +366,7 @@ const Game = () => {
                   : 'bg-incorrect/20 border-2 border-incorrect'
               }`}>
                 <p className="font-display font-bold text-xl">
-                  {getAnswer(currentQuestion.id)?.is_correct ? '🎉 CORRECT!' : '😅 Unlucky!'}
+                  {getAnswer(currentQuestion.id)?.is_correct ? 'CORRECT!' : 'Unlucky!'}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
                   Score: {getPlayerScore(currentPlayer || '')} • Rank: #{getPlayerRank(currentPlayer || '')}

@@ -28,7 +28,7 @@ export const HostPasswordDialog = ({ open, onOpenChange, onSuccess }: HostPasswo
     
     setTimeout(() => {
       if (password.toLowerCase() === HOST_PASSWORD.toLowerCase()) {
-        toast.success('Welcome, Quizmaster! 👑');
+        toast.success('Welcome, Quizmaster!');
         onSuccess();
         onOpenChange(false);
         setPassword('');
@@ -44,7 +44,6 @@ export const HostPasswordDialog = ({ open, onOpenChange, onSuccess }: HostPasswo
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="card-christmas border-border/50 max-w-sm">
         <DialogHeader>
-          <div className="text-4xl text-center mb-2">👑</div>
           <DialogTitle className="font-display text-center text-xl">
             Quizmaster Access
           </DialogTitle>

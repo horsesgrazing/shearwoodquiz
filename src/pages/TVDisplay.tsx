@@ -171,7 +171,6 @@ const TVDisplay = () => {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <div className="text-8xl animate-float mb-6">🎂</div>
           <h1 className="font-display text-4xl text-gradient-gold">Loading...</h1>
         </div>
       </div>
@@ -190,9 +189,6 @@ const TVDisplay = () => {
             80 Years of Legends
           </h2>
           <div className="flex justify-center gap-4 text-6xl animate-float">
-            <span>🎂</span>
-            <span>🎈</span>
-            <span>🎉</span>
           </div>
         </div>
 
@@ -273,7 +269,6 @@ const TVDisplay = () => {
     return (
       <div className="min-h-screen bg-background bg-holly-pattern flex flex-col items-center justify-center p-8">
         <div className="text-center mb-12">
-          <div className="text-8xl mb-6 animate-bounce">🏆</div>
           <h1 className="font-display text-6xl md:text-8xl text-gradient-gold mb-4">
             Quiz Complete!
           </h1>
@@ -282,7 +277,7 @@ const TVDisplay = () => {
         {winner && (
           <div className="card-christmas rounded-3xl p-8 mb-8 glow-gold text-center animate-scale-in">
             <p className="text-2xl text-muted-foreground mb-2">
-              {hasTie ? '🎉 Joint Winners! 🎉' : '🎉 Winner 🎉'}
+              {hasTie ? 'Joint Winners!' : 'Winner'}
             </p>
             {hasTie ? (
               <div className="flex justify-center gap-8 mb-4">
@@ -348,7 +343,7 @@ const TVDisplay = () => {
                   )}
                 >
                   <span className="text-3xl w-12 text-center">
-                    {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}`}
+                    {index + 1}
                   </span>
                   {avatar && isImageAvatar(avatar) ? (
                     <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-primary/30 shadow-md">
@@ -394,7 +389,6 @@ const TVDisplay = () => {
             </h2>
             <div className="space-y-6 text-xl md:text-2xl text-foreground">
               <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
-                <span className="text-3xl">⏱️</span>
                 <p>You have <span className="font-bold text-primary">15 seconds</span> - if you don't answer in time, tough!</p>
               </div>
               <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
@@ -406,7 +400,6 @@ const TVDisplay = () => {
                 <p><span className="font-bold text-incorrect">No moaning!</span></p>
               </div>
               <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
-                <span className="text-3xl">🎉</span>
                 <p><span className="font-bold text-correct">Have fun!</span></p>
               </div>
             </div>
@@ -432,7 +425,6 @@ const TVDisplay = () => {
         <div className="w-full max-w-3xl animate-scale-in">
           <div className="card-christmas rounded-3xl p-8 glow-gold">
             <div className="text-center">
-              <div className="text-8xl mb-6 animate-bounce">☕</div>
               <h2 className="font-display text-5xl md:text-6xl text-gradient-gold mb-4">
                 Break anyone?
               </h2>
@@ -474,7 +466,6 @@ const TVDisplay = () => {
       <div className="bg-card/90 backdrop-blur-xl border-b border-border/50 p-6">
         <div className="flex items-center justify-between max-w-7xl mx-auto">
           <div className="flex items-center gap-4">
-            <span className="text-4xl">🎂</span>
             <div>
               <p className="text-primary font-semibold uppercase tracking-wider text-lg">
                 {currentQuestion.round}
@@ -488,8 +479,7 @@ const TVDisplay = () => {
           {/* Double Points Badge in Header */}
           {isDoublePoints && (
             <div className="bg-primary text-primary-foreground font-sans uppercase tracking-[0.25em] text-sm font-bold px-5 py-2 rounded-full">
-              ⭐ 2x POINTS ⭐
-            </div>
+              2x POINTS </div>
           )}
 
           {/* Timer */}
@@ -500,7 +490,6 @@ const TVDisplay = () => {
             timerActive ? "bg-correct/30 text-correct" :
             "bg-muted/30 text-muted-foreground"
           )}>
-            <span className="text-2xl">⏱️</span>
             <span>{timeLeft}s</span>
           </div>
 
@@ -640,7 +629,7 @@ const TVDisplay = () => {
                     <img src={avatar} alt={player.name} className="w-full h-full object-cover" />
                   </div>
                 ) : (
-                  <span className="text-2xl">{avatar || '🎈'}</span>
+                  <span className="text-2xl">{avatar || ''}</span>
                 )}
                 <span className="text-foreground font-semibold text-lg">{player.name}</span>
                 <span className="text-primary font-display font-bold text-2xl tabular-nums">

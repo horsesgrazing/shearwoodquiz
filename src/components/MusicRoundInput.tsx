@@ -77,7 +77,7 @@ export const MusicRoundInput = ({
       <div className="space-y-3">
         <div>
           <label className="text-xs text-muted-foreground uppercase tracking-wider mb-2 block">
-            🎤 Artist Name
+            Artist Name
           </label>
           <Input
             type="text"
