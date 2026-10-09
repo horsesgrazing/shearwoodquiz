@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { faceoffQuestions, FACEOFF_ID_OFFSET } from '@/data/faceoff';
+import { faceoffQuestions, allFaceoffQuestions, FACEOFF_ID_OFFSET } from '@/data/faceoff';
 
 export interface FaceoffAnswer {
   player_name: string;
@@ -36,7 +36,7 @@ export const useFaceoff = (finalists: string[], index = 0, revealed = false) => 
     answers.find((a) => a.player_name === name && a.question_id === questionId);
 
   const submit = async (name: string, questionId: number, option: string) => {
-    const q = faceoffQuestions.find((x) => x.id === questionId);
+    const q = allFaceoffQuestions.find((x) => x.id === questionId);
     if (!q || answerFor(name, questionId)) return false;
     const is_correct = q.correctOption === option;
     const { error } = await supabase.from('answers').insert({
@@ -69,7 +69,7 @@ export const faceoffControls = {
     }).eq('id', 1);
   },
   goTo: async (index: number) => {
-    const i = Math.max(0, Math.min(index, faceoffQuestions.length - 1));
+    const i = Math.max(0, Math.min(index, allFaceoffQuestions.length - 1));
     await supabase.from('game_state').update({
       faceoff_index: i,
       faceoff_revealed: false,

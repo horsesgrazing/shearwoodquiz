@@ -1,8 +1,8 @@
-import { faceoffQuestions } from '@/data/faceoff';
+import { faceoffQuestions, allFaceoffQuestions } from '@/data/faceoff';
 import { useFaceoff, faceoffControls } from '@/hooks/useFaceoff';
 import { FaceoffAvatar } from './FaceoffAvatar';
 import { Button } from '@/components/ui/button';
-import { Eye, SkipBack, SkipForward, Crown, RotateCcw } from 'lucide-react';
+import { Eye, SkipBack, SkipForward, Crown, RotateCcw, Zap } from 'lucide-react';
 
 interface Props {
   status: 'faceoff' | 'champion';
@@ -14,14 +14,20 @@ interface Props {
 
 export const FaceoffHostPanel = ({ status, finalists, index, revealed, onReset }: Props) => {
   const { scores, answerFor, winner } = useFaceoff(finalists, status === 'champion' ? 99 : index, revealed);
-  const q = faceoffQuestions[index];
-  const isLast = index >= faceoffQuestions.length - 1;
+  const q = allFaceoffQuestions[index];
+  const inSuddenDeath = index >= faceoffQuestions.length;
+  const isLast = index >= allFaceoffQuestions.length - 1;
+  const tied = scores.length === 2 && scores[0].score === scores[1].score;
 
   return (
     <div className="space-y-4">
       <div className="bg-primary text-primary-foreground rounded-3xl border-4 border-foreground shadow-pop p-4">
         <p className="font-display text-sm text-accent text-center mb-3">
-          {status === 'champion' ? 'CHAMPION CROWNED' : `FACE-OFF · Q${index + 1} OF ${faceoffQuestions.length}`}
+          {status === 'champion'
+            ? 'CHAMPION CROWNED'
+            : inSuddenDeath
+              ? 'SUDDEN DEATH · CLOSEST ANSWER WINS'
+              : `FACE-OFF · Q${index + 1} OF ${faceoffQuestions.length}`}
         </p>
         <div className="flex items-center justify-around">
           {scores.map((s) => (
@@ -58,6 +64,10 @@ export const FaceoffHostPanel = ({ status, finalists, index, revealed, onReset }
             ) : isLast ? (
               <Button onClick={() => faceoffControls.crown()} className="h-12 btn-pop rounded-xl">
                 <Crown className="w-4 h-4 mr-1" /> Crown
+              </Button>
+            ) : revealed && tied ? (
+              <Button onClick={() => faceoffControls.goTo(index + 1)} className="h-12 btn-pop rounded-xl">
+                <Zap className="w-4 h-4 mr-1" /> Sudden Death
               </Button>
             ) : (
               <Button onClick={() => faceoffControls.goTo(index + 1)} className="h-12 btn-pop rounded-xl">
