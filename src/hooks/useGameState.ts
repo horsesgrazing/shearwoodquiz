@@ -3,8 +3,11 @@ import { supabase } from '@/integrations/supabase/client';
 
 interface GameState {
   id: number;
-  status: 'lobby' | 'live' | 'finished' | 'bonus';
+  status: 'lobby' | 'live' | 'finished' | 'bonus' | 'faceoff' | 'champion';
   current_question_index: number;
+  faceoff_players: string[];
+  faceoff_index: number;
+  faceoff_revealed: boolean;
   updated_at: string;
 }
 
