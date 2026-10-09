@@ -5,7 +5,7 @@ import sadieAvatar from '@/assets/avatars/sadie.png';
 import amyAvatar from '@/assets/avatars/amy.png';
 import bradAvatar from '@/assets/avatars/brad.png';
 import mariAvatar from '@/assets/avatars/mari.png';
-import rayAvatar from '@/assets/avatars/ray.png';
+import rayAvatarAsset from '@/assets/avatars/ray-80th.png.asset.json';
 import emmaAvatar from '@/assets/avatars/emma.png';
 import emilyAvatar from '@/assets/avatars/emily.png';
 import rayJrAvatar from '@/assets/avatars/rayjr.png';
@@ -25,7 +25,7 @@ export const predefinedPlayers: PlayerProfile[] = [
   { name: "Amy", avatar: amyAvatar },
   { name: "Brad", avatar: bradAvatar },
   { name: "Mari", avatar: mariAvatar },
-  { name: "Ray", avatar: rayAvatar },
+  { name: "Ray", avatar: rayAvatarAsset.url },
   { name: "Emma", avatar: emmaAvatar },
   { name: "Emily", avatar: emilyAvatar },
   { name: "Ray Jr", avatar: rayJrAvatar },
