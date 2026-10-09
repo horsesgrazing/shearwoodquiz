@@ -171,7 +171,7 @@ const TVDisplay = () => {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <div className="text-8xl animate-float mb-6">🐰</div>
+          <div className="text-8xl animate-float mb-6">🎂</div>
           <h1 className="font-display text-4xl text-gradient-gold">Loading...</h1>
         </div>
       </div>
@@ -184,15 +184,15 @@ const TVDisplay = () => {
       <div className="min-h-screen bg-background bg-holly-pattern flex flex-col items-center justify-center p-8">
         <div className="text-center mb-12">
           <h1 className="font-display text-6xl md:text-8xl text-gradient-gold mb-4">
-            Big Easter Quiz
+            Ray's 80th Birthday Quiz
           </h1>
           <h2 className="font-display text-4xl md:text-6xl text-foreground mb-8">
-            Wales vs England
+            80 Years of Legends
           </h2>
           <div className="flex justify-center gap-4 text-6xl animate-float">
-            <span>🐰</span>
-            <span>🥚</span>
-            <span>🌷</span>
+            <span>🎂</span>
+            <span>🎈</span>
+            <span>🎉</span>
           </div>
         </div>
 
@@ -474,7 +474,7 @@ const TVDisplay = () => {
       <div className="bg-card/90 backdrop-blur-xl border-b border-border/50 p-6">
         <div className="flex items-center justify-between max-w-7xl mx-auto">
           <div className="flex items-center gap-4">
-            <span className="text-4xl">🐰</span>
+            <span className="text-4xl">🎂</span>
             <div>
               <p className="text-primary font-semibold uppercase tracking-wider text-lg">
                 {currentQuestion.round}
@@ -505,7 +505,7 @@ const TVDisplay = () => {
           </div>
 
           <div className="font-display text-2xl text-gradient-gold">
-            Big Easter Quiz
+            Ray's 80th Birthday Quiz
           </div>
         </div>
       </div>
@@ -640,7 +640,7 @@ const TVDisplay = () => {
                     <img src={avatar} alt={player.name} className="w-full h-full object-cover" />
                   </div>
                 ) : (
-                  <span className="text-2xl">{avatar || '🥚'}</span>
+                  <span className="text-2xl">{avatar || '🎈'}</span>
                 )}
                 <span className="text-foreground font-semibold text-lg">{player.name}</span>
                 <span className="text-primary font-display font-bold text-2xl tabular-nums">

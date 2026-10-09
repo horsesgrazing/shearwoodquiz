@@ -57,7 +57,7 @@ export const LeaderboardTable = ({ players, compact = false }: LeaderboardTableP
   if (players.length === 0) {
     return (
       <div className="text-center py-12">
-        <span className="text-4xl mb-3 block">🎄</span>
+        <span className="text-4xl mb-3 block">🎂</span>
         <p className="text-muted-foreground">No players yet!</p>
       </div>
     );
