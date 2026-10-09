@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Gamepad2 } from 'lucide-react';
-import heroBanner from '@/assets/hero-banner.png';
+import heroBanner from '@/assets/rays80th.png.asset.json';
 
 const Home = () => {
   const navigate = useNavigate();
@@ -16,8 +16,8 @@ const Home = () => {
         {/* Hero Image */}
         <div className="w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border-4 border-primary/30 animate-scale-in">
           <img 
-            src={heroBanner} 
-            alt="The Big Easter Quiz" 
+            src={heroBanner.url} 
+            alt="Ray's 80th Birthday Quiz" 
             className="w-full h-auto"
           />
         </div>
