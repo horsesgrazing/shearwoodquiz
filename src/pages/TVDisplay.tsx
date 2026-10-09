@@ -15,7 +15,7 @@ const mainQuestions = getMainQuestions();
 const tieBreakerQuestions = getTieBreakerQuestions();
 
 const getTimerDuration = (question: Question | undefined) => {
-  return question?.type === 'music' ? 20 : 15;
+  return question?.type === 'music' || question?.round === 'Across the Decades' ? 20 : 15;
 };
 
 const TVDisplay = () => {
