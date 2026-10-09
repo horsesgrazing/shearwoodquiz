@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1791587208221,
+      "tag": "0000_add_faceoff_to_game_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791587373464,
+      "tag": "0001_allow_faceoff_statuses",
+      "breakpoints": true
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { useGameState } from '@/hooks/useGameState';
 import { usePlayer } from '@/hooks/usePlayer';
 import { useLeaderboard } from '@/hooks/useLeaderboard';
 import { useTimerSound } from '@/hooks/useTimerSound';
+import { FaceoffPlayer } from '@/components/faceoff/FaceoffPlayer';
 import { questions, getMainQuestions } from '@/data/questions';
 import { isHost } from '@/data/players';
 import { cn } from '@/lib/utils';
@@ -116,6 +117,16 @@ const Game = () => {
         <div className="text-center">
           <p className="text-muted-foreground">Loading...</p>
         </div>
+      </div>
+    );
+  }
+
+  if (gameState.status === 'faceoff' || gameState.status === 'champion') {
+    return (
+      <div className="min-h-screen bg-background pb-28">
+        <QuizHeader />
+        <FaceoffPlayer me={currentPlayer} status={gameState.status} finalists={gameState.faceoff_players ?? []} index={gameState.faceoff_index ?? 0} revealed={!!gameState.faceoff_revealed} />
+        <BottomNav />
       </div>
     );
   }

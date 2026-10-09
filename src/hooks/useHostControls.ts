@@ -72,6 +72,9 @@ export const useHostControls = () => {
       .update({ 
         status: 'lobby', 
         current_question_index: 0,
+        faceoff_players: [],
+        faceoff_index: 0,
+        faceoff_revealed: false,
         updated_at: new Date().toISOString()
       })
       .eq('id', 1);

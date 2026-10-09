@@ -3,6 +3,7 @@ import { useGameState } from '@/hooks/useGameState';
 import { useLeaderboard } from '@/hooks/useLeaderboard';
 import { useTimerSound } from '@/hooks/useTimerSound';
 import { useHostControls } from '@/hooks/useHostControls';
+import { FaceoffTV } from '@/components/faceoff/FaceoffTV';
 import { getMainQuestions, getTieBreakerQuestions, Question } from '@/data/questions';
 import { isHost, isImageAvatar, getPredefinedAvatarForName } from '@/data/players';
 import { cn } from '@/lib/utils';
@@ -175,6 +176,10 @@ const TVDisplay = () => {
         </div>
       </div>
     );
+  }
+
+  if (gameState.status === 'faceoff' || gameState.status === 'champion') {
+    return <FaceoffTV status={gameState.status} finalists={gameState.faceoff_players ?? []} index={gameState.faceoff_index ?? 0} revealed={!!gameState.faceoff_revealed} />;
   }
 
   // Lobby screen

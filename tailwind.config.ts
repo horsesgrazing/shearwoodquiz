@@ -8,7 +8,7 @@ export default {
     container: { center: true, padding: "1rem", screens: { "2xl": "1400px" } },
     extend: {
       fontFamily: { 
-        display: ["Instrument Serif", "serif"], 
+        display: ["Bricolage Grotesque", "sans-serif"], 
         sans: ["Manrope", "sans-serif"] 
       },
       colors: {
