@@ -375,84 +375,84 @@ export const questions: Question[] = [
     type: "multiple-choice"
   },
 
-  // ROUND 5: Sport (10 questions)
+  // ROUND 5: Screen, Stage & Culture (10 questions)
   {
     id: 41,
-    round: "Sport",
-    question: "How many Grand Slams has the Wales rugby team won?",
-    options: { A: "10", B: "12", C: "14" },
+    round: "Screen, Stage & Culture",
+    question: "Which actor played Del Boy in Only Fools and Horses?",
+    options: { A: "Nicholas Lyndhurst", B: "David Jason", C: "John Sullivan" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 42,
-    round: "Sport",
-    question: "Who is England's all-time top goal scorer?",
-    options: { A: "Wayne Rooney", B: "Harry Kane", C: "Gary Lineker" },
-    correctOption: "B",
+    round: "Screen, Stage & Culture",
+    question: "What was the name of the pub regularly visited by the characters in The Royle Family?",
+    options: { A: "The Feathers", B: "The Rovers Return", C: "The Queen Vic" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 43,
-    round: "Sport",
-    question: "Which Welsh footballer played for Real Madrid?",
-    options: { A: "Ryan Giggs", B: "Gareth Bale", C: "Aaron Ramsey" },
+    round: "Screen, Stage & Culture",
+    question: "Which actor played Alf Garnett in Till Death Us Do Part?",
+    options: { A: "Tom Courtenay", B: "Warren Mitchell", C: "Albert Finney" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 44,
-    round: "Sport",
-    question: "What is the capacity of Wembley Stadium?",
-    options: { A: "80,000", B: "90,000", C: "100,000" },
+    round: "Screen, Stage & Culture",
+    question: "Which long-running ITV soap first aired in December 1960?",
+    options: { A: "Emmerdale Farm", B: "Coronation Street", C: "Crossroads" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 45,
-    round: "Sport",
-    question: "Which Welsh rugby player holds the record for most international points?",
-    options: { A: "Neil Jenkins", B: "Stephen Jones", C: "Leigh Halfpenny" },
-    correctOption: "A",
-    type: "multiple-choice"
-  },
-  {
-    id: 46,
-    round: "Sport",
-    question: "England won the football World Cup in which year?",
-    options: { A: "1962", B: "1966", C: "1970" },
+    round: "Screen, Stage & Culture",
+    question: "Who played the title character in the original 1969 film The Italian Job?",
+    options: { A: "Noël Coward", B: "Michael Caine", C: "Tommy Steele" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
+    id: 46,
+    round: "Screen, Stage & Culture",
+    question: "Which comedian created and starred as Alan Partridge?",
+    options: { A: "Steve Coogan", B: "Chris Morris", C: "Ricky Gervais" },
+    correctOption: "A",
+    type: "multiple-choice"
+  },
+  {
     id: 47,
-    round: "Sport",
-    question: "What sport is played at the Principality Stadium besides rugby?",
-    options: { A: "Cricket", B: "Football", C: "Boxing" },
+    round: "Screen, Stage & Culture",
+    question: "What was the name of the fictional holiday camp in the sitcom Hi-de-Hi!?",
+    options: { A: "Butlin's", B: "Maplins", C: "Pontin's" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 48,
-    round: "Sport",
-    question: "Which Welshman became the youngest ever F1 driver in 2000?",
-    options: { A: "Tom Pryce", B: "Jenson Button", C: "None - trick question" },
+    round: "Screen, Stage & Culture",
+    question: "Which actor played Inspector Morse in the original television series?",
+    options: { A: "Alec Guinness", B: "John Thaw", C: "Alan Bates" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 49,
-    round: "Sport",
-    question: "How many times has England won the Rugby World Cup?",
-    options: { A: "0", B: "1", C: "2" },
-    correctOption: "B",
+    round: "Screen, Stage & Culture",
+    question: "Which Liverpool-born comedian hosted Blind Date for nearly two decades?",
+    options: { A: "Cilla Black", B: "Ken Dodd", C: "Les Dawson" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 50,
-    round: "Sport",
-    question: "Which Welsh boxer became world heavyweight champion in 2024?",
-    options: { A: "Joe Calzaghe", B: "Enzo Maccarinelli", C: "None" },
+    round: "Screen, Stage & Culture",
+    question: "Which British comedy duo were responsible for the catchphrase 'Bring me sunshine'?",
+    options: { A: "The Two Ronnies", B: "Fry and Laurie", C: "Morecambe and Wise" },
     correctOption: "C",
     type: "multiple-choice"
   },
