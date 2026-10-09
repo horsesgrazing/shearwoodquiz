@@ -44,18 +44,27 @@ export type Database = {
       game_state: {
         Row: {
           current_question_index: number
+          faceoff_index: number
+          faceoff_players: string[]
+          faceoff_revealed: boolean
           id: number
           status: string
           updated_at: string
         }
         Insert: {
           current_question_index?: number
+          faceoff_index?: number
+          faceoff_players?: string[]
+          faceoff_revealed?: boolean
           id?: number
           status?: string
           updated_at?: string
         }
         Update: {
           current_question_index?: number
+          faceoff_index?: number
+          faceoff_players?: string[]
+          faceoff_revealed?: boolean
           id?: number
           status?: string
           updated_at?: string
