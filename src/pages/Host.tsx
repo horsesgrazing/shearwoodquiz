@@ -17,14 +17,14 @@ import { toast } from 'sonner';
 import { faceoffControls } from '@/hooks/useFaceoff';
 import { faceoffQuestions } from '@/data/faceoff';
 import { FaceoffHostPanel } from '@/components/faceoff/FaceoffHostPanel';
-import { Play, SkipForward, SkipBack, Square, RotateCcw, Trash2, Users, Monitor, ExternalLink, Swords } from 'lucide-react';
+import { Play, SkipForward, SkipBack, Square, RotateCcw, Trash2, Users, Monitor, ExternalLink, Swords, Eye } from 'lucide-react';
 
 const Host = () => {
   const navigate = useNavigate();
   const { currentPlayer } = usePlayerContext();
   const { gameState, loading } = useGameState();
   const { players } = useLeaderboard();
-  const { startGame, nextQuestion, previousQuestion, endGame, resetScores, hardReset, getAnswerCount } = useHostControls();
+  const { startGame, nextQuestion, previousQuestion, endGame, resetScores, hardReset, getAnswerCount, revealQuestion } = useHostControls();
   const [answerCount, setAnswerCount] = useState(0);
 
   useEffect(() => {
@@ -71,6 +71,11 @@ const Host = () => {
   const handleNextQuestion = async () => {
     try { await nextQuestion(gameState.current_question_index); toast.success('Next question!'); } 
     catch { toast.error('Failed to advance question'); }
+  };
+
+  const handleShowQuestion = async () => {
+    try { await revealQuestion(); toast.success('Question shown!'); } 
+    catch { toast.error('Failed to show question'); }
   };
 
   const handlePreviousQuestion = async () => {
@@ -187,6 +192,11 @@ const Host = () => {
 
           {gameState.status === 'live' && (
             <>
+              {!gameState.question_revealed && (
+                <Button onClick={handleShowQuestion} className="w-full h-14 text-base font-semibold btn-christmas-green rounded-xl mb-3">
+                  <Eye className="w-5 h-5 mr-2" /> Show Question {gameState.current_question_index + 1}
+                </Button>
+              )}
               <div className="grid grid-cols-2 gap-3">
                 <Button onClick={handlePreviousQuestion} disabled={isFirstQuestion} variant="outline" className="h-12 rounded-xl border-border/50">
                   <SkipBack className="w-4 h-4 mr-1" /> Prev
