@@ -20,7 +20,7 @@ const getTimerDuration = (question: Question | undefined) => {
 
 const TVDisplay = () => {
   const { gameState, loading } = useGameState();
-  const { nextQuestion, endGame } = useHostControls();
+  const { nextQuestion, endGame, revealQuestion } = useHostControls();
   const { players } = useLeaderboard();
   const { playTick, playTimeUp, playVictory } = useTimerSound();
   const [showAnswer, setShowAnswer] = useState(false);
@@ -29,9 +29,7 @@ const TVDisplay = () => {
   const [timerStarted, setTimerStarted] = useState(false);
   const [imageLoadFailed, setImageLoadFailed] = useState(false);
   const [showRules, setShowRules] = useState(true);
-  const [showBreak, setShowBreak] = useState(false);
   const lastTickRef = useRef(15);
-  const lastBreakShownRef = useRef(-1);
 
   // Winner reveal state
   const [revealPhase, setRevealPhase] = useState<'suspense' | 'winner' | null>(null);
@@ -56,13 +54,6 @@ const TVDisplay = () => {
     // Only show rules before the very first question
     if (gameState?.current_question_index === 0) {
       setShowRules(true);
-    }
-    // Show break screen after every 10th question (after 10, 20, 30, 40, 50)
-    // This triggers when moving TO questions 11, 21, 31, etc. (index 10, 20, 30)
-    const questionNum = gameState?.current_question_index ?? 0;
-    if (questionNum > 0 && questionNum % 10 === 0 && lastBreakShownRef.current !== questionNum) {
-      setShowBreak(true);
-      lastBreakShownRef.current = questionNum;
     }
   }, [gameState?.current_question_index, timerDuration]);
 
@@ -99,14 +90,18 @@ const TVDisplay = () => {
 
   const handleStartTimer = useCallback(() => {
     setShowRules(false);
-    setShowBreak(false);
     setTimerStarted(true);
     setTimerActive(true);
   }, []);
 
-  const handleDismissBreak = useCallback(() => {
-    setShowBreak(false);
-  }, []);
+  const handleRevealQuestion = useCallback(async () => {
+    setShowRules(false);
+    try {
+      await revealQuestion();
+    } catch (e) {
+      console.error('Failed to reveal question:', e);
+    }
+  }, [revealQuestion]);
 
   const handleNextQuestion = useCallback(async () => {
     if (!gameState) return;
@@ -395,7 +390,7 @@ const TVDisplay = () => {
                 <p>You have <span className="font-bold text-primary">15 seconds</span> - if you don't answer in time, tough!</p>
               </div>
               <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
-                <p><span className="font-bold text-primary">60 questions</span>, break after 10 if required</p>
+                <p><span className="font-bold text-primary">60 questions</span> across 6 rounds</p>
               </div>
               <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
                 <p><span className="font-bold text-incorrect">No moaning!</span></p>
@@ -406,7 +401,7 @@ const TVDisplay = () => {
             </div>
             <div className="mt-8 text-center">
               <Button
-                onClick={handleStartTimer}
+                onClick={() => { handleRevealQuestion(); handleStartTimer(); }}
                 className="h-16 px-12 text-2xl font-bold bg-primary hover:bg-primary/80 text-primary-foreground rounded-2xl flex items-center gap-4 mx-auto"
               >
                 <PlayCircle className="w-8 h-8" />
