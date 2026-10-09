@@ -16,9 +16,6 @@ const Leaderboard = () => {
       <div className="px-4 py-6 max-w-md mx-auto relative z-10">
         <div className="text-center mb-6">
           <div className="flex justify-center gap-2 mb-3">
-            <span className="text-2xl animate-float" style={{ animationDelay: '0s' }}>🥇</span>
-            <span className="text-3xl animate-float" style={{ animationDelay: '0.2s' }}>🏆</span>
-            <span className="text-2xl animate-float" style={{ animationDelay: '0.4s' }}>🥈</span>
           </div>
           <h1 className="font-display font-bold text-2xl text-foreground mb-1">
             Leaderboard
@@ -30,7 +27,6 @@ const Leaderboard = () => {
 
         {loading ? (
           <div className="text-center py-12">
-            <div className="text-5xl animate-float mb-4">🎂</div>
             <p className="text-muted-foreground">Loading scores...</p>
           </div>
         ) : (

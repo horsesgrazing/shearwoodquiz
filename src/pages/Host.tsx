@@ -49,7 +49,6 @@ const Host = () => {
     return (
       <div className="min-h-screen bg-background bg-holly-pattern flex items-center justify-center">
         <div className="text-center">
-          <div className="text-5xl animate-float mb-4">👑</div>
           <p className="text-muted-foreground">Loading host controls...</p>
         </div>
       </div>
@@ -62,7 +61,7 @@ const Host = () => {
   const isFirstQuestion = gameState.current_question_index === 0;
 
   const handleStartGame = async () => {
-    try { await startGame(); toast.success('Quiz started! 🎂'); } 
+    try { await startGame(); toast.success('Quiz started!'); } 
     catch { toast.error('Failed to start game'); }
   };
 
@@ -77,7 +76,7 @@ const Host = () => {
   };
 
   const handleEndGame = async () => {
-    try { await endGame(); toast.success('Quiz ended! 🏆'); } 
+    try { await endGame(); toast.success('Quiz ended!'); } 
     catch { toast.error('Failed to end game'); }
   };
 
@@ -102,7 +101,6 @@ const Host = () => {
       <div className="px-4 py-5 max-w-md mx-auto space-y-5">
         {/* Host Banner */}
         <div className="card-christmas rounded-2xl p-4 text-center glow-gold">
-          <span className="text-3xl">👑</span>
           <h1 className="font-display font-bold text-xl text-gradient-gold">Quizmaster Controls</h1>
         </div>
 
@@ -191,7 +189,6 @@ const Host = () => {
 
           {gameState.status === 'finished' && (
             <div className="text-center py-4 space-y-4">
-              <p className="text-2xl mb-2">🎉</p>
               <p className="text-muted-foreground text-sm">Quiz complete!</p>
               <Button onClick={handleHardReset} className="w-full h-14 text-base font-semibold btn-christmas-red rounded-xl">
                 <RotateCcw className="w-5 h-5 mr-2" /> Reset Quiz

@@ -6,45 +6,45 @@
 
 @layer base {
   :root {
-    --background: 30 8% 5%;
-    --foreground: 40 25% 92%;
-    --card: 30 6% 9%;
-    --card-foreground: 40 25% 92%;
-    --popover: 30 6% 9%;
-    --popover-foreground: 40 25% 92%;
-    --primary: 42 52% 55%;
-    --primary-foreground: 30 10% 6%;
-    --secondary: 30 5% 15%;
-    --secondary-foreground: 40 25% 92%;
-    --muted: 30 5% 13%;
-    --muted-foreground: 35 8% 58%;
-    --accent: 42 70% 72%;
-    --accent-foreground: 30 10% 6%;
+    --background: 40 20% 98%;
+    --foreground: 30 10% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 30 10% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 10% 8%;
+    --primary: 30 10% 9%;
+    --primary-foreground: 40 20% 98%;
+    --secondary: 40 14% 94%;
+    --secondary-foreground: 30 10% 8%;
+    --muted: 40 12% 94%;
+    --muted-foreground: 30 5% 42%;
+    --accent: 38 55% 42%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 352 70% 48%;
     --destructive-foreground: 40 25% 96%;
-    --border: 38 15% 18%;
-    --input: 38 15% 18%;
-    --ring: 42 52% 55%;
+    --border: 36 14% 88%;
+    --input: 36 14% 88%;
+    --ring: 30 10% 9%;
     --radius: 0.875rem;
 
     /* Legacy theme token names, remapped to the premium palette */
-    --easter-purple: 42 52% 55%;
+    --easter-purple: 30 10% 9%;
     --easter-green: 152 35% 42%;
-    --easter-yellow: 42 70% 72%;
+    --easter-yellow: 38 55% 42%;
     --easter-pink: 352 70% 48%;
     --easter-blue: 38 20% 60%;
-    --easter-cream: 40 25% 92%;
+    --easter-cream: 40 20% 98%;
     --easter-dark: 30 10% 6%;
-    --pastel-green: 152 25% 30%;
-    --pastel-purple: 42 30% 35%;
-    --pastel-pink: 352 35% 35%;
+    --pastel-green: 152 30% 90%;
+    --pastel-purple: 38 40% 90%;
+    --pastel-pink: 352 50% 93%;
 
     --correct: 152 45% 40%;
     --incorrect: 352 70% 48%;
-    --gold: 42 52% 55%;
-    --silver: 220 6% 70%;
+    --gold: 38 55% 42%;
+    --silver: 220 6% 55%;
     --bronze: 25 45% 48%;
-    --on-solid: 40 25% 97%;
+    --on-solid: 0 0% 100%;
   }
 }
 
@@ -55,7 +55,7 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Manrope', sans-serif;
-    background-image: radial-gradient(ellipse 80% 50% at 50% -10%, hsl(42 52% 55% / 0.10), transparent 70%);
+    background-image: radial-gradient(ellipse 80% 50% at 50% -10%, hsl(38 55% 60% / 0.08), transparent 70%);
     background-attachment: fixed;
     letter-spacing: -0.005em;
   }
@@ -68,32 +68,27 @@
     letter-spacing: -0.01em;
   }
   
-  .text-gradient-gold {
-    background: linear-gradient(180deg, hsl(42 70% 78%), hsl(42 52% 52%));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .text-shadow-glow { text-shadow: 0 2px 30px hsl(42 52% 55% / 0.25); }
+  .text-gradient-gold { color: hsl(var(--foreground)); }
+  .text-shadow-glow { text-shadow: none; }
   .bg-festive-gradient { background: transparent; }
   .bg-holly-pattern { background-image: none; }
   .card-christmas {
-    background: linear-gradient(180deg, hsl(30 6% 10%), hsl(30 6% 8%));
+    background: hsl(var(--card));
     border: 1px solid hsl(var(--border));
-    box-shadow: 0 1px 0 hsl(42 52% 70% / 0.06) inset, 0 20px 40px -20px hsl(0 0% 0% / 0.6);
+    box-shadow: 0 1px 2px hsl(30 10% 8% / 0.04), 0 8px 24px -12px hsl(30 10% 8% / 0.10);
   }
   .btn-christmas-red {
-    background: linear-gradient(180deg, hsl(42 60% 62%), hsl(42 52% 50%));
+    background: hsl(var(--primary));
     color: hsl(var(--primary-foreground)) !important;
-    box-shadow: 0 1px 0 hsl(42 80% 85% / 0.5) inset, 0 10px 30px -10px hsl(42 52% 55% / 0.5);
+    box-shadow: 0 1px 2px hsl(30 10% 8% / 0.2), 0 10px 24px -12px hsl(30 10% 8% / 0.45);
   }
   .btn-christmas-green {
-    background: hsl(var(--secondary));
+    background: hsl(var(--card));
+    color: hsl(var(--foreground)) !important;
     border: 1px solid hsl(var(--border));
-    box-shadow: 0 1px 0 hsl(40 25% 92% / 0.05) inset;
   }
-  .glow-gold { box-shadow: 0 0 0 1px hsl(42 52% 55% / 0.35), 0 20px 50px -20px hsl(42 52% 55% / 0.35); }
-  .glow-red { box-shadow: 0 0 0 1px hsl(var(--destructive) / 0.4); }
+  .glow-gold { box-shadow: 0 0 0 1px hsl(var(--gold) / 0.5), 0 12px 30px -14px hsl(var(--gold) / 0.45); }
+  .glow-red { box-shadow: 0 0 0 1.5px hsl(var(--foreground)); }
 
   .animate-float {
     animation: float 3s ease-in-out infinite;

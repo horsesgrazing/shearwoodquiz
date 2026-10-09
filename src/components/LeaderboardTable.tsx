@@ -18,9 +18,6 @@ export const LeaderboardTable = ({ players, compact = false }: LeaderboardTableP
   const { currentPlayer } = usePlayerContext();
 
   const getRankIcon = (rank: number) => {
-    if (rank === 1) return "🥇";
-    if (rank === 2) return "🥈";
-    if (rank === 3) return "🥉";
     return `${rank}`;
   };
 
@@ -57,7 +54,6 @@ export const LeaderboardTable = ({ players, compact = false }: LeaderboardTableP
   if (players.length === 0) {
     return (
       <div className="text-center py-12">
-        <span className="text-4xl mb-3 block">🎂</span>
         <p className="text-muted-foreground">No players yet!</p>
       </div>
     );

@@ -66,7 +66,6 @@ export const GameTimer = ({
         isActive ? "bg-correct/30 text-correct" :
         "bg-muted/30 text-muted-foreground"
       )}>
-        <span>⏱️</span>
         <span>{timeLeft}s</span>
       </div>
     );
@@ -84,7 +83,7 @@ export const GameTimer = ({
           {timeLeft > 0 ? `${timeLeft}s remaining` : "Time's up!"}
         </span>
         <span className="text-lg">
-          {timeLeft <= 3 && isActive ? "🔥" : timeLeft <= 5 && isActive ? "⚡" : "⏱️"}
+          {timeLeft <= 3 && isActive ? "" : timeLeft <= 5 && isActive ? "" : ""}
         </span>
       </div>
       
