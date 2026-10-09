@@ -293,85 +293,85 @@ export const questions: Question[] = [
     type: "multiple-choice"
   },
 
-  // ROUND 4: Food & Drink (10 questions)
+  // ROUND 4: Liverpool FC, Proper Reds Only (10 questions)
   {
     id: 31,
-    round: "Food & Drink",
-    question: "What is the traditional Welsh dish made from seaweed?",
-    options: { A: "Laverbread", B: "Cawl", C: "Welsh rarebit" },
-    correctOption: "A",
-    type: "multiple-choice"
-  },
-  {
-    id: 32,
-    round: "Food & Drink",
-    question: "What type of pastry is a Cornish pasty traditionally made with?",
-    options: { A: "Puff pastry", B: "Shortcrust pastry", C: "Filo pastry" },
+    round: "Liverpool FC, Proper Reds Only",
+    question: "Which club did Liverpool beat in their first European Cup final in 1977?",
+    options: { A: "Bayern Munich", B: "Borussia Mönchengladbach", C: "Borussia Dortmund" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
-    id: 33,
-    round: "Food & Drink",
-    question: "Which cheese is traditionally from the Caerphilly area of Wales?",
-    options: { A: "Cheddar", B: "Stilton", C: "Caerphilly" },
+    id: 32,
+    round: "Liverpool FC, Proper Reds Only",
+    question: "Who scored Liverpool's first-ever goal in a European Cup final?",
+    options: { A: "Phil Neal", B: "Kenny Dalglish", C: "Terry McDermott" },
     correctOption: "C",
     type: "multiple-choice"
   },
   {
+    id: 33,
+    round: "Liverpool FC, Proper Reds Only",
+    question: "Which player scored the only goal when Liverpool beat Real Madrid in the 1981 European Cup final?",
+    options: { A: "Kenny Dalglish", B: "Alan Kennedy", C: "Ian Rush" },
+    correctOption: "B",
+    type: "multiple-choice"
+  },
+  {
     id: 34,
-    round: "Food & Drink",
-    question: "What is the main ingredient in a traditional English trifle?",
-    options: { A: "Sponge cake", B: "Meringue", C: "Biscuits" },
+    round: "Liverpool FC, Proper Reds Only",
+    question: "Which club did Liverpool sign Ian Rush from in 1980?",
+    options: { A: "Chester City", B: "Wrexham", C: "Tranmere Rovers" },
     correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 35,
-    round: "Food & Drink",
-    question: "Welsh cakes are traditionally cooked on what?",
-    options: { A: "An oven tray", B: "A bakestone/griddle", C: "A frying pan" },
-    correctOption: "B",
+    round: "Liverpool FC, Proper Reds Only",
+    question: "Who holds the record for the most competitive appearances for Liverpool?",
+    options: { A: "Steven Gerrard", B: "Jamie Carragher", C: "Ian Callaghan" },
+    correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 36,
-    round: "Food & Drink",
-    question: "What is the most popular Easter egg brand in the UK?",
-    options: { A: "Cadbury", B: "Lindt", C: "Thorntons" },
-    correctOption: "A",
-    type: "multiple-choice"
-  },
-  {
-    id: 37,
-    round: "Food & Drink",
-    question: "What type of bread is traditionally eaten on Good Friday?",
-    options: { A: "Sourdough", B: "Hot cross buns", C: "Bara brith" },
+    round: "Liverpool FC, Proper Reds Only",
+    question: "Which Liverpool manager became the first manager to win the European Cup three times?",
+    options: { A: "Bill Shankly", B: "Bob Paisley", C: "Joe Fagan" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
+    id: 37,
+    round: "Liverpool FC, Proper Reds Only",
+    question: "Who captained Liverpool in the 1984 European Cup final against Roma?",
+    options: { A: "Kenny Dalglish", B: "Phil Neal", C: "Graeme Souness" },
+    correctOption: "C",
+    type: "multiple-choice"
+  },
+  {
     id: 38,
-    round: "Food & Drink",
-    question: "What is 'cawl'?",
-    options: { A: "A Welsh stew", B: "A Welsh cake", C: "A Welsh beer" },
+    round: "Liverpool FC, Proper Reds Only",
+    question: "Which Liverpool player became the first from the club to win the Ballon d'Or?",
+    options: { A: "Michael Owen", B: "Steven Gerrard", C: "Robbie Fowler" },
     correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 39,
-    round: "Food & Drink",
-    question: "Which English county is famous for its cream tea?",
-    options: { A: "Cornwall", B: "Devon", C: "Both claim it" },
-    correctOption: "C",
+    round: "Liverpool FC, Proper Reds Only",
+    question: "Liverpool completed the League and FA Cup double in 1986. Who scored twice in the FA Cup final against Everton?",
+    options: { A: "Kenny Dalglish", B: "Ian Rush", C: "John Wark" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 40,
-    round: "Food & Drink",
-    question: "Simnel cake is traditionally associated with which holiday?",
-    options: { A: "Christmas", B: "Easter", C: "Harvest Festival" },
-    correctOption: "B",
+    round: "Liverpool FC, Proper Reds Only",
+    question: "Which Liverpool goalkeeper famously used the 'spaghetti legs' routine during the penalty shootout in the 1984 European Cup final?",
+    options: { A: "Ray Clemence", B: "Jerzy Dudek", C: "Bruce Grobbelaar" },
+    correctOption: "C",
     type: "multiple-choice"
   },
 
