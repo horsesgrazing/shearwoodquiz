@@ -16,84 +16,84 @@ export interface Question {
 }
 
 export const questions: Question[] = [
-  // ROUND 1: Wales vs England (10 questions)
+  // ROUND 1: Eight Decades of Ray (10 questions)
   {
     id: 1,
-    round: "Wales vs England",
-    question: "Which country has the older national flag?",
-    options: { A: "Wales", B: "England", C: "They're the same age" },
-    correctOption: "A",
+    round: "Eight Decades of Ray",
+    question: "Ray was born in the 1940s. Which famous British wartime Prime Minister was still in office at the end of the Second World War in 1945?",
+    options: { A: "Neville Chamberlain", B: "Winston Churchill", C: "Clement Attlee" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 2,
-    round: "Wales vs England",
-    question: "Which Welsh castle is the largest in Wales?",
-    options: { A: "Caernarfon", B: "Cardiff", C: "Conwy" },
+    round: "Eight Decades of Ray",
+    question: "Which British monarch came to the throne in 1952?",
+    options: { A: "Queen Elizabeth II", B: "King George VI", C: "Queen Victoria" },
     correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 3,
-    round: "Wales vs England",
-    question: "What is the longest river in England?",
-    options: { A: "Thames", B: "Severn", C: "Trent" },
-    correctOption: "B",
+    round: "Eight Decades of Ray",
+    question: "Which Liverpool band released \"Love Me Do\" in 1962?",
+    options: { A: "The Rolling Stones", B: "The Searchers", C: "The Beatles" },
+    correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 4,
-    round: "Wales vs England",
-    question: "What does 'Cymru' mean?",
-    options: { A: "Land of dragons", B: "Fellow countrymen", C: "Red land" },
+    round: "Eight Decades of Ray",
+    question: "England won the FIFA World Cup in 1966. Which country did they beat in the final?",
+    options: { A: "Brazil", B: "West Germany", C: "Argentina" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 5,
-    round: "Wales vs England",
-    question: "Which English city was the first to have a public railway?",
-    options: { A: "Manchester", B: "Liverpool", C: "Stockton" },
-    correctOption: "C",
+    round: "Eight Decades of Ray",
+    question: "Which film character, first played by Sean Connery in 1962, has the code number 007?",
+    options: { A: "James Bond", B: "Harry Palmer", C: "Austin Powers" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 6,
-    round: "Wales vs England",
-    question: "What is the highest mountain in Wales?",
-    options: { A: "Pen y Fan", B: "Snowdon (Yr Wyddfa)", C: "Cadair Idris" },
-    correctOption: "B",
+    round: "Eight Decades of Ray",
+    question: "Which Swedish group won the Eurovision Song Contest in 1974 with \"Waterloo\"?",
+    options: { A: "Boney M", B: "Ace of Base", C: "ABBA" },
+    correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 7,
-    round: "Wales vs England",
-    question: "Which Welsh town has the longest place name in Europe?",
-    options: { A: "Llanfairpwllgwyngyll", B: "Machynlleth", C: "Pontrhydfendigaid" },
-    correctOption: "A",
-    type: "multiple-choice"
-  },
-  {
-    id: 8,
-    round: "Wales vs England",
-    question: "In which year was the first Wales vs England rugby match played?",
-    options: { A: "1881", B: "1895", C: "1905" },
-    correctOption: "A",
-    type: "multiple-choice"
-  },
-  {
-    id: 9,
-    round: "Wales vs England",
-    question: "Which English monarch was the first Prince of Wales?",
-    options: { A: "Edward I", B: "Edward II", C: "Henry VII" },
+    round: "Eight Decades of Ray",
+    question: "In 1981, Prince Charles married which woman at St Paul's Cathedral?",
+    options: { A: "Camilla Parker Bowles", B: "Lady Diana Spencer", C: "Sarah Ferguson" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
+    id: 8,
+    round: "Eight Decades of Ray",
+    question: "Which British band released \"Wonderwall\" in 1995?",
+    options: { A: "Blur", B: "Pulp", C: "Oasis" },
+    correctOption: "C",
+    type: "multiple-choice"
+  },
+  {
+    id: 9,
+    round: "Eight Decades of Ray",
+    question: "Which company launched the first iPhone in 2007?",
+    options: { A: "Apple", B: "Nokia", C: "Samsung" },
+    correctOption: "A",
+    type: "multiple-choice"
+  },
+  {
     id: 10,
-    round: "Wales vs England",
-    question: "What is the national flower of Wales?",
-    options: { A: "Daffodil", B: "Leek", C: "Both are national emblems" },
+    round: "Eight Decades of Ray",
+    question: "Which city hosted the 2012 Summer Olympic Games?",
+    options: { A: "Beijing", B: "Rio de Janeiro", C: "London" },
     correctOption: "C",
     type: "multiple-choice"
   },
