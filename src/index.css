@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,45 +6,47 @@
 
 @layer base {
   :root {
-    --background: 40 20% 98%;
-    --foreground: 30 10% 8%;
+    --background: 44 100% 97%;
+    --foreground: 240 20% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 30 10% 8%;
+    --card-foreground: 240 20% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 30 10% 8%;
-    --primary: 30 10% 9%;
-    --primary-foreground: 40 20% 98%;
-    --secondary: 40 14% 94%;
-    --secondary-foreground: 30 10% 8%;
-    --muted: 40 12% 94%;
-    --muted-foreground: 30 5% 42%;
-    --accent: 38 55% 42%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 352 70% 48%;
-    --destructive-foreground: 40 25% 96%;
-    --border: 36 14% 88%;
-    --input: 36 14% 88%;
-    --ring: 30 10% 9%;
-    --radius: 0.875rem;
+    --popover-foreground: 240 20% 10%;
+    --primary: 350 85% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 205 90% 55%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 44 50% 92%;
+    --muted-foreground: 240 8% 38%;
+    --accent: 47 100% 58%;
+    --accent-foreground: 240 20% 10%;
+    --destructive: 350 85% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 20% 10%;
+    --input: 240 20% 10%;
+    --ring: 350 85% 48%;
+    --radius: 1rem;
 
-    /* Legacy theme token names, remapped to the premium palette */
-    --easter-purple: 30 10% 9%;
-    --easter-green: 152 35% 42%;
-    --easter-yellow: 38 55% 42%;
-    --easter-pink: 352 70% 48%;
-    --easter-blue: 38 20% 60%;
-    --easter-cream: 40 20% 98%;
-    --easter-dark: 30 10% 6%;
-    --pastel-green: 152 30% 90%;
-    --pastel-purple: 38 40% 90%;
-    --pastel-pink: 352 50% 93%;
+    /* Legacy token names, remapped to the fun palette */
+    --easter-purple: 350 85% 48%;
+    --easter-green: 150 70% 38%;
+    --easter-yellow: 47 100% 58%;
+    --easter-pink: 330 85% 60%;
+    --easter-blue: 205 90% 55%;
+    --easter-cream: 44 100% 97%;
+    --easter-dark: 240 20% 10%;
+    --pastel-green: 150 60% 88%;
+    --pastel-purple: 47 100% 88%;
+    --pastel-pink: 350 90% 92%;
 
-    --correct: 152 45% 40%;
-    --incorrect: 352 70% 48%;
-    --gold: 38 55% 42%;
-    --silver: 220 6% 55%;
-    --bronze: 25 45% 48%;
+    --correct: 150 70% 38%;
+    --incorrect: 350 85% 48%;
+    --gold: 47 100% 50%;
+    --silver: 220 10% 60%;
+    --bronze: 25 70% 48%;
     --on-solid: 0 0% 100%;
+    --shadow-pop: 4px 4px 0 0 hsl(240 20% 10%);
+    --shadow-pop-sm: 3px 3px 0 0 hsl(240 20% 10%);
   }
 }
 
@@ -55,40 +57,53 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Manrope', sans-serif;
-    background-image: radial-gradient(ellipse 80% 50% at 50% -10%, hsl(38 55% 60% / 0.08), transparent 70%);
-    background-attachment: fixed;
+    background-image: radial-gradient(hsl(240 20% 10% / 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
     letter-spacing: -0.005em;
   }
 }
 
 @layer utilities {
   .font-display {
-    font-family: 'Instrument Serif', serif;
-    font-weight: 400 !important;
-    letter-spacing: -0.01em;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em;
   }
   
-  .text-gradient-gold { color: hsl(var(--foreground)); }
-  .text-shadow-glow { text-shadow: none; }
+  .text-gradient-gold { color: hsl(var(--primary)); }
+  .text-shadow-glow { text-shadow: 3px 3px 0 hsl(var(--accent)); }
   .bg-festive-gradient { background: transparent; }
   .bg-holly-pattern { background-image: none; }
+  .shadow-pop { box-shadow: var(--shadow-pop); }
+  .shadow-pop-sm { box-shadow: var(--shadow-pop-sm); }
   .card-christmas {
     background: hsl(var(--card));
-    border: 1px solid hsl(var(--border));
-    box-shadow: 0 1px 2px hsl(30 10% 8% / 0.04), 0 8px 24px -12px hsl(30 10% 8% / 0.10);
+    border: 3px solid hsl(var(--foreground));
+    box-shadow: var(--shadow-pop);
   }
-  .btn-christmas-red {
-    background: hsl(var(--primary));
+  .btn-pop, .btn-christmas-red {
+    background: hsl(var(--primary)) !important;
     color: hsl(var(--primary-foreground)) !important;
-    box-shadow: 0 1px 2px hsl(30 10% 8% / 0.2), 0 10px 24px -12px hsl(30 10% 8% / 0.45);
+    border: 3px solid hsl(var(--foreground));
+    box-shadow: var(--shadow-pop);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    transition: transform .1s, box-shadow .1s;
   }
   .btn-christmas-green {
-    background: hsl(var(--card));
-    color: hsl(var(--foreground)) !important;
-    border: 1px solid hsl(var(--border));
+    background: hsl(var(--accent)) !important;
+    color: hsl(var(--accent-foreground)) !important;
+    border: 3px solid hsl(var(--foreground));
+    box-shadow: var(--shadow-pop);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    transition: transform .1s, box-shadow .1s;
   }
-  .glow-gold { box-shadow: 0 0 0 1px hsl(var(--gold) / 0.5), 0 12px 30px -14px hsl(var(--gold) / 0.45); }
-  .glow-red { box-shadow: 0 0 0 1.5px hsl(var(--foreground)); }
+  .btn-pop:active, .btn-christmas-red:active, .btn-christmas-green:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 0 hsl(var(--foreground)); }
+  .glow-gold { box-shadow: 6px 6px 0 0 hsl(var(--accent)), 0 0 0 3px hsl(var(--foreground)); }
+  .glow-red { box-shadow: 4px 4px 0 0 hsl(var(--primary)); }
+  .animate-pop { animation: pop .6s cubic-bezier(.2,1.6,.4,1) both; }
 
   .animate-float {
     animation: float 3s ease-in-out infinite;
@@ -148,3 +163,4 @@
   0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
   100% { background-position: 0 200px, 0 300px, 0 250px, 0 350px, 0 400px; }
 }
+@keyframes pop { 0% { transform: scale(.4) rotate(-8deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
