@@ -125,7 +125,6 @@ const Game = () => {
       <div className="min-h-screen bg-background bg-holly-pattern pb-28">
         <QuizHeader />
         <div className="flex flex-col items-center justify-center px-6 py-12">
-          <div className="text-6xl animate-float mb-6">🥳</div>
           <h2 className="font-display font-bold text-2xl text-foreground mb-2 text-center">
             Waiting for Host
           </h2>
@@ -357,7 +356,7 @@ const Game = () => {
                 disabled={!selectedOption || isSubmitting}
                 className="w-full h-14 text-base font-semibold btn-christmas-red rounded-xl"
               >
-                {isSubmitting ? 'Submitting...' : '🔒 Lock In Answer'}
+                {isSubmitting ? 'Submitting...' : 'Lock In Answer'}
               </Button>
             ) : (
               <div className={`p-4 rounded-xl text-center ${

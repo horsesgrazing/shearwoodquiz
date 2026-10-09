@@ -257,7 +257,6 @@ const TVDisplay = () => {
       return (
         <div className="min-h-screen bg-background bg-holly-pattern flex flex-col items-center justify-center p-8">
           <div className="text-center">
-            <div className="text-8xl animate-pulse mb-8">🥁</div>
             <h1 className="font-display text-5xl md:text-7xl text-gradient-gold animate-pulse">
               And the winner is...
             </h1>
@@ -385,18 +384,15 @@ const TVDisplay = () => {
         <div className="w-full max-w-3xl animate-scale-in">
           <div className="card-christmas rounded-3xl p-8 glow-gold">
             <h2 className="font-display text-4xl md:text-5xl text-gradient-gold text-center mb-8">
-              📋 Quiz Rules 📋
-            </h2>
+              Quiz Rules </h2>
             <div className="space-y-6 text-xl md:text-2xl text-foreground">
               <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
                 <p>You have <span className="font-bold text-primary">15 seconds</span> - if you don't answer in time, tough!</p>
               </div>
               <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
-                <span className="text-3xl">📝</span>
                 <p><span className="font-bold text-primary">60 questions</span>, break after 10 if required</p>
               </div>
               <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">
-                <span className="text-3xl">🤐</span>
                 <p><span className="font-bold text-incorrect">No moaning!</span></p>
               </div>
               <div className="flex items-start gap-4 p-4 bg-muted/20 rounded-xl">

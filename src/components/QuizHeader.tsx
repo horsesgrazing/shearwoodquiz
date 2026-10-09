@@ -32,8 +32,8 @@ export const QuizHeader = () => {
       <div className="flex items-center justify-between px-4 py-3 max-w-md mx-auto">
         <div className="flex items-center gap-2">
           <div>
-            <h1 className="font-display font-bold text-base text-foreground leading-tight">Easter Quiz</h1>
-            <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Wales vs England</p>
+            <h1 className="font-display font-bold text-base text-foreground leading-tight">Ray's 80th</h1>
+            <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Birthday Quiz</p>
           </div>
         </div>
         {currentPlayer && (

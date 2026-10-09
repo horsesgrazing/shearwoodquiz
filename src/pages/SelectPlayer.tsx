@@ -68,7 +68,7 @@ const SelectPlayer = () => {
       </div>
 
       <div className="px-4 py-6 max-w-md mx-auto relative z-10">
-        {/* Easter decoration */}
+        
         <div className="flex justify-center gap-2 mb-6">
         </div>
 

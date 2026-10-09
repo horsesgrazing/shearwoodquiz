@@ -45,7 +45,7 @@ export const MusicRoundInput = ({
           }`}>
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs text-muted-foreground uppercase tracking-wider">Artist</span>
-              <span className="text-lg">{isArtistCorrect ? '✅' : '❌'}</span>
+              <span className="text-lg">{isArtistCorrect ? '' : ''}</span>
             </div>
             <p className="font-medium text-foreground">Your answer: {submittedArtist}</p>
             {!isArtistCorrect && (
@@ -60,7 +60,7 @@ export const MusicRoundInput = ({
           }`}>
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs text-muted-foreground uppercase tracking-wider">Year (±1 allowed)</span>
-              <span className="text-lg">{isYearCorrect ? '✅' : '❌'}</span>
+              <span className="text-lg">{isYearCorrect ? '' : ''}</span>
             </div>
             <p className="font-medium text-foreground">Your answer: {submittedYear}</p>
             {!isYearCorrect && (
@@ -91,7 +91,7 @@ export const MusicRoundInput = ({
         
         <div>
           <label className="text-xs text-muted-foreground uppercase tracking-wider mb-2 block">
-            📅 Year Released
+            Year Released
           </label>
           <Input
             type="number"
@@ -111,7 +111,7 @@ export const MusicRoundInput = ({
         disabled={!artistGuess.trim() || !yearGuess.trim() || disabled || isSubmitting}
         className="w-full h-14 text-base font-semibold btn-christmas-red rounded-xl"
       >
-        {isSubmitting ? 'Submitting...' : '🔒 Lock In Answer'}
+        {isSubmitting ? 'Submitting...' : 'Lock In Answer'}
       </Button>
     </div>
   );

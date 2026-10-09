@@ -61,10 +61,8 @@ export const AnswerButton = ({
       </span>
       <span className="font-medium text-[15px] flex-1 leading-snug">{text}</span>
       {showResult && isCorrect && (
-        <span className="text-xl">✓</span>
       )}
       {showResult && selected && !isCorrect && (
-        <span className="text-xl">✗</span>
       )}
     </button>
   );

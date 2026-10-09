@@ -31,7 +31,6 @@ export class ErrorBoundary extends Component<Props, State> {
       return this.props.fallback || (
         <div className="min-h-screen bg-background flex items-center justify-center p-8">
           <div className="text-center card-christmas rounded-3xl p-8 max-w-2xl w-full">
-            <div className="text-6xl mb-4">⚠️</div>
             <h1 className="font-display text-3xl text-foreground mb-4">Something went wrong</h1>
             <p className="text-muted-foreground mb-6">
               {this.state.error?.message || 'An unexpected error occurred'}
