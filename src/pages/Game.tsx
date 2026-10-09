@@ -206,6 +206,30 @@ const Game = () => {
     );
   }
 
+  // Phones stay locked until the Quizmaster shows the question
+  if ((gameState.status === 'live' || gameState.status === 'bonus') && !gameState.question_revealed) {
+    return (
+      <div className="min-h-screen bg-background bg-holly-pattern pb-28">
+        <QuizHeader />
+        <div className="flex flex-col items-center justify-center px-6 py-12">
+          <h2 className="font-display font-bold text-2xl text-foreground mb-2 text-center">
+            Watch the TV!
+          </h2>
+          <p className="text-muted-foreground text-center mb-8 text-sm">
+            Waiting for the Quizmaster to show the next question
+          </p>
+          <div className="card-christmas rounded-2xl p-6 w-full max-w-xs text-center">
+            <p className="text-sm text-muted-foreground mb-2">Your score</p>
+            <p className="font-display font-bold text-5xl text-gradient-gold">
+              {getPlayerScore(currentPlayer || '')}
+            </p>
+          </div>
+        </div>
+        <BottomNav />
+      </div>
+    );
+  }
+
   const currentQuestion = mainQuestions[gameState.current_question_index];
   if (!currentQuestion) {
     return (
@@ -314,7 +338,7 @@ const Game = () => {
           {!showResult && !alreadyAnswered && (
             <GameTimer 
               questionIndex={gameState.current_question_index}
-              duration={isMusicRound ? 20 : 10}
+              duration={isMusicRound ? 20 : 15}
               disabled={showResult || alreadyAnswered}
             />
           )}

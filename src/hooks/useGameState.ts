@@ -8,6 +8,7 @@ interface GameState {
   faceoff_players: string[];
   faceoff_index: number;
   faceoff_revealed: boolean;
+  question_revealed: boolean;
   updated_at: string;
 }
 

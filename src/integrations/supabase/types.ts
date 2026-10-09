@@ -48,6 +48,7 @@ export type Database = {
           faceoff_players: string[]
           faceoff_revealed: boolean
           id: number
+          question_revealed: boolean
           status: string
           updated_at: string
         }
@@ -57,6 +58,7 @@ export type Database = {
           faceoff_players?: string[]
           faceoff_revealed?: boolean
           id?: number
+          question_revealed?: boolean
           status?: string
           updated_at?: string
         }
@@ -66,6 +68,7 @@ export type Database = {
           faceoff_players?: string[]
           faceoff_revealed?: boolean
           id?: number
+          question_revealed?: boolean
           status?: string
           updated_at?: string
         }

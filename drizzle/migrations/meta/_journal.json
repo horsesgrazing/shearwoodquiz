@@ -15,6 +15,13 @@
       "when": 1791587373464,
       "tag": "0001_allow_faceoff_statuses",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791588483573,
+      "tag": "0002_add_question_revealed",
+      "breakpoints": true
     }
   ]
 }
