@@ -9,6 +9,17 @@ export const useHostControls = () => {
       .update({ 
         status: 'live', 
         current_question_index: 0,
+        question_revealed: false,
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', 1);
+  };
+
+  const revealQuestion = async () => {
+    await supabase
+      .from('game_state')
+      .update({ 
+        question_revealed: true,
         updated_at: new Date().toISOString()
       })
       .eq('id', 1);
