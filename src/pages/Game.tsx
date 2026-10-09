@@ -291,7 +291,7 @@ const Game = () => {
               {currentQuestion.round}
             </span>
             {isDoublePoints && (
-              <span className="text-xs font-bold text-black uppercase tracking-wider bg-gradient-to-r from-yellow-500 via-amber-400 to-yellow-500 px-3 py-1 rounded-full animate-pulse">
+              <span className="text-xs font-bold text-primary-foreground uppercase tracking-[0.2em] bg-primary px-3 py-1 rounded-full">
                 ⭐ 2x POINTS ⭐
               </span>
             )}

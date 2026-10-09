@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,45 +6,45 @@
 
 @layer base {
   :root {
-    --background: 210 30% 96%;
-    --foreground: 220 25% 12%;
-    --card: 0 0% 100%;
-    --card-foreground: 220 25% 12%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 25% 12%;
-    --primary: 280 60% 50%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 145 55% 45%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 210 20% 90%;
-    --muted-foreground: 220 10% 45%;
-    --accent: 45 90% 55%;
-    --accent-foreground: 220 25% 12%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 210 15% 85%;
-    --input: 210 15% 85%;
-    --ring: 280 60% 50%;
-    --radius: 1rem;
-    
-    /* Easter palette */
-    --easter-purple: 280 60% 50%;
-    --easter-green: 145 55% 45%;
-    --easter-yellow: 45 90% 55%;
-    --easter-pink: 330 70% 65%;
-    --easter-blue: 200 70% 60%;
-    --easter-cream: 45 30% 96%;
-    --easter-dark: 220 25% 12%;
-    --pastel-green: 145 50% 70%;
-    --pastel-purple: 280 40% 75%;
-    --pastel-pink: 330 60% 80%;
-    
-    /* Quiz specific */
-    --correct: 145 55% 45%;
-    --incorrect: 0 70% 55%;
-    --gold: 45 90% 55%;
-    --silver: 220 10% 75%;
-    --bronze: 25 60% 45%;
+    --background: 30 8% 5%;
+    --foreground: 40 25% 92%;
+    --card: 30 6% 9%;
+    --card-foreground: 40 25% 92%;
+    --popover: 30 6% 9%;
+    --popover-foreground: 40 25% 92%;
+    --primary: 42 52% 55%;
+    --primary-foreground: 30 10% 6%;
+    --secondary: 30 5% 15%;
+    --secondary-foreground: 40 25% 92%;
+    --muted: 30 5% 13%;
+    --muted-foreground: 35 8% 58%;
+    --accent: 42 70% 72%;
+    --accent-foreground: 30 10% 6%;
+    --destructive: 352 70% 48%;
+    --destructive-foreground: 40 25% 96%;
+    --border: 38 15% 18%;
+    --input: 38 15% 18%;
+    --ring: 42 52% 55%;
+    --radius: 0.875rem;
+
+    /* Legacy theme token names, remapped to the premium palette */
+    --easter-purple: 42 52% 55%;
+    --easter-green: 152 35% 42%;
+    --easter-yellow: 42 70% 72%;
+    --easter-pink: 352 70% 48%;
+    --easter-blue: 38 20% 60%;
+    --easter-cream: 40 25% 92%;
+    --easter-dark: 30 10% 6%;
+    --pastel-green: 152 25% 30%;
+    --pastel-purple: 42 30% 35%;
+    --pastel-pink: 352 35% 35%;
+
+    --correct: 152 45% 40%;
+    --incorrect: 352 70% 48%;
+    --gold: 42 52% 55%;
+    --silver: 220 6% 70%;
+    --bronze: 25 45% 48%;
+    --on-solid: 40 25% 97%;
   }
 }
 
@@ -54,74 +54,47 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Manrope', sans-serif;
+    background-image: radial-gradient(ellipse 80% 50% at 50% -10%, hsl(42 52% 55% / 0.10), transparent 70%);
+    background-attachment: fixed;
+    letter-spacing: -0.005em;
   }
 }
 
 @layer utilities {
   .font-display {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400 !important;
+    letter-spacing: -0.01em;
   }
   
   .text-gradient-gold {
-    background: linear-gradient(135deg, hsl(280 60% 50%), hsl(330 70% 65%), hsl(280 60% 60%));
+    background: linear-gradient(180deg, hsl(42 70% 78%), hsl(42 52% 52%));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-  
-  .text-shadow-glow {
-    text-shadow: 0 0 30px hsl(var(--easter-purple) / 0.5), 0 0 60px hsl(var(--easter-purple) / 0.3);
-  }
-  
-  .bg-festive-gradient {
-    background: linear-gradient(180deg, 
-      hsl(var(--background)) 0%, 
-      hsl(var(--pastel-green) / 0.3) 50%,
-      hsl(var(--background)) 100%
-    );
-  }
-  
-  .bg-holly-pattern {
-    background-image: 
-      radial-gradient(circle at 15% 25%, hsl(var(--pastel-green) / 0.2) 0%, transparent 25%),
-      radial-gradient(circle at 85% 75%, hsl(var(--easter-pink) / 0.15) 0%, transparent 25%),
-      radial-gradient(circle at 50% 50%, hsl(var(--easter-yellow) / 0.1) 0%, transparent 50%);
-  }
-  
+  .text-shadow-glow { text-shadow: 0 2px 30px hsl(42 52% 55% / 0.25); }
+  .bg-festive-gradient { background: transparent; }
+  .bg-holly-pattern { background-image: none; }
   .card-christmas {
-    background: linear-gradient(145deg, 
-      hsl(var(--card)) 0%, 
-      hsl(210 20% 95%) 100%
-    );
-    border: 1px solid hsl(var(--easter-purple) / 0.2);
-    box-shadow: 
-      0 4px 20px hsl(220 25% 12% / 0.1),
-      inset 0 1px 0 hsl(var(--easter-purple) / 0.1);
+    background: linear-gradient(180deg, hsl(30 6% 10%), hsl(30 6% 8%));
+    border: 1px solid hsl(var(--border));
+    box-shadow: 0 1px 0 hsl(42 52% 70% / 0.06) inset, 0 20px 40px -20px hsl(0 0% 0% / 0.6);
   }
-  
   .btn-christmas-red {
-    background: linear-gradient(135deg, hsl(280 60% 55%), hsl(280 60% 45%));
-    box-shadow: 
-      0 4px 15px hsl(var(--easter-purple) / 0.4),
-      inset 0 1px 0 hsl(280 60% 70% / 0.3);
+    background: linear-gradient(180deg, hsl(42 60% 62%), hsl(42 52% 50%));
+    color: hsl(var(--primary-foreground)) !important;
+    box-shadow: 0 1px 0 hsl(42 80% 85% / 0.5) inset, 0 10px 30px -10px hsl(42 52% 55% / 0.5);
   }
-  
   .btn-christmas-green {
-    background: linear-gradient(135deg, hsl(145 55% 50%), hsl(145 55% 40%));
-    box-shadow: 
-      0 4px 15px hsl(var(--easter-green) / 0.4),
-      inset 0 1px 0 hsl(145 55% 60% / 0.3);
+    background: hsl(var(--secondary));
+    border: 1px solid hsl(var(--border));
+    box-shadow: 0 1px 0 hsl(40 25% 92% / 0.05) inset;
   }
-  
-  .glow-gold {
-    box-shadow: 0 0 20px hsl(var(--easter-purple) / 0.2), 0 0 40px hsl(var(--easter-pink) / 0.1);
-  }
-  
-  .glow-red {
-    box-shadow: 0 0 20px hsl(var(--easter-purple) / 0.3);
-  }
-  
+  .glow-gold { box-shadow: 0 0 0 1px hsl(42 52% 55% / 0.35), 0 20px 50px -20px hsl(42 52% 55% / 0.35); }
+  .glow-red { box-shadow: 0 0 0 1px hsl(var(--destructive) / 0.4); }
+
   .animate-float {
     animation: float 3s ease-in-out infinite;
   }
@@ -138,7 +111,8 @@
     animation: pulse-glow 2s ease-in-out infinite;
   }
   
-  .snowfall {
+  .snowfall { display: none; }
+  .snowfall-legacy {
     background-image: 
       radial-gradient(4px 4px at 20px 30px, hsl(var(--easter-pink) / 0.4), transparent),
       radial-gradient(3px 3px at 40px 70px, hsl(var(--easter-purple) / 0.3), transparent),
@@ -156,7 +130,7 @@
 
 @keyframes float {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-12px) rotate(2deg); }
+  50% { transform: translateY(-6px); }
 }
 
 @keyframes twinkle {
@@ -171,8 +145,8 @@
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px hsl(var(--easter-purple) / 0.3); }
-  50% { box-shadow: 0 0 40px hsl(var(--easter-purple) / 0.6), 0 0 60px hsl(var(--easter-purple) / 0.3); }
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--gold) / 0.15); }
+  50% { box-shadow: 0 0 30px hsl(var(--gold) / 0.35); }
 }
 
 @keyframes snow {

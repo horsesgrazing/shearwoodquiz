@@ -50,9 +50,9 @@ export const AnswerButton = ({
         "w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0",
         "font-display font-bold text-lg",
         showResult && isCorrect 
-          ? "bg-correct text-white" 
+          ? "bg-correct text-on-solid" 
           : showResult && selected && !isCorrect
-          ? "bg-incorrect text-white"
+          ? "bg-incorrect text-on-solid"
           : selected 
           ? "bg-primary text-primary-foreground" 
           : "bg-muted text-muted-foreground"
