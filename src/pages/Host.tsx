@@ -149,6 +149,9 @@ const Host = () => {
                 <p className="font-medium text-foreground text-sm leading-snug">
                   {currentQuestion.question}
                 </p>
+                {currentQuestion.clip && (
+                  <p className="text-xs mt-2 font-bold text-foreground">Play: {currentQuestion.clip}</p>
+                )}
                 <p className="text-xs text-muted-foreground mt-2">
                   Answer: <span className="text-correct font-bold">{currentQuestion.correctOption}</span>
                 </p>
