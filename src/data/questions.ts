@@ -12,6 +12,8 @@ export interface Question {
   type: 'multiple-choice' | 'music';
   /** Points for a correct answer (default 1). Doubled on every 10th question. */
   points?: number;
+  /** Optional per-question timer override in seconds */
+  timerSeconds?: number;
   /** What the quizmaster plays on the TV for audio rounds */
   clip?: string;
   /** Optional audio file URL for the clip */
@@ -104,98 +106,97 @@ export const questions: Question[] = [
     type: "multiple-choice"
   },
 
-  // ROUND 2: Name That Tune (10 audio clips)
+  // ROUND 2: Across the Decades (10 questions — album covers, who am I, lyrics, Liverpool music)
   {
     id: 11,
-    round: "Name That Tune",
-    question: "Name the artist.",
-    clip: "Elvis Presley — \"Jailhouse Rock\"",
-    options: { A: "Elvis Presley", B: "Buddy Holly", C: "Chuck Berry" },
-    correctOption: "A",
+    round: "Across the Decades",
+    question: "Take a look at the TV. Name the album.",
+    image: "/quiz/abbey-road.png",
+    options: { A: "Rubber Soul", B: "Abbey Road", C: "Revolver" },
+    correctOption: "B",
+    timerSeconds: 20,
     type: "multiple-choice"
   },
   {
     id: 12,
-    round: "Name That Tune",
-    question: "Name the artist and the song.",
-    clip: "The Beatles — \"A Hard Day's Night\"",
-    options: { A: "The Beatles — Help!", B: "The Beatles — A Hard Day's Night", C: "The Kinks — A Hard Day's Night" },
-    correctOption: "B",
-    points: 2,
+    round: "Across the Decades",
+    question: "Take a look at the TV. Which band released this album?",
+    image: "/quiz/dark-side-moon.png",
+    options: { A: "Pink Floyd", B: "Led Zeppelin", C: "Genesis" },
+    correctOption: "A",
+    timerSeconds: 20,
     type: "multiple-choice"
   },
   {
     id: 13,
-    round: "Name That Tune",
-    question: "Name the band.",
-    clip: "The Rolling Stones — \"(I Can't Get No) Satisfaction\"",
-    options: { A: "The Who", B: "The Animals", C: "The Rolling Stones" },
+    round: "Across the Decades",
+    question: "Who am I? I was born Farrokh Bulsara, fronted one of Britain's biggest bands and performed at Live Aid in 1985.",
+    options: { A: "Elton John", B: "David Bowie", C: "Freddie Mercury" },
     correctOption: "C",
+    timerSeconds: 20,
     type: "multiple-choice"
   },
   {
     id: 14,
-    round: "Name That Tune",
-    question: "In which decade was this released?",
-    clip: "ABBA — \"Dancing Queen\"",
-    options: { A: "The 1960s", B: "The 1970s", C: "The 1980s" },
+    round: "Across the Decades",
+    question: "Who am I? My real name is Reginald Kenneth Dwight. I have sold hundreds of millions of records and was born in Middlesex in 1947.",
+    options: { A: "Rod Stewart", B: "Elton John", C: "Barry Manilow" },
     correctOption: "B",
+    timerSeconds: 20,
     type: "multiple-choice"
   },
   {
     id: 15,
-    round: "Name That Tune",
-    question: "Name the band.",
-    clip: "Queen — \"Don't Stop Me Now\"",
-    options: { A: "Queen", B: "Status Quo", C: "Thin Lizzy" },
+    round: "Across the Decades",
+    question: "Finish the lyric — The Beatles: \"Well, she was just seventeen…\"",
+    options: { A: "\"You know what I mean.\"", B: "\"And I love her so.\"", C: "\"She's the girl for me.\"" },
     correctOption: "A",
+    timerSeconds: 20,
     type: "multiple-choice"
   },
   {
     id: 16,
-    round: "Name That Tune",
-    question: "Name the duo.",
-    clip: "Wham! — \"Wake Me Up Before You Go-Go\"",
-    options: { A: "Tears for Fears", B: "Pet Shop Boys", C: "Wham!" },
+    round: "Across the Decades",
+    question: "Finish the lyric — Oasis: \"Today is gonna be the day…\"",
+    options: { A: "\"Backbeat, the word is on the street.\"", B: "\"I don't believe that anybody feels the way I do.\"", C: "\"That they're gonna throw it back to you.\"" },
     correctOption: "C",
+    timerSeconds: 20,
     type: "multiple-choice"
   },
   {
     id: 17,
-    round: "Name That Tune",
-    question: "Name the artist and the song.",
-    clip: "Oasis — \"Don't Look Back in Anger\"",
-    options: { A: "Oasis — Don't Look Back in Anger", B: "Oasis — Wonderwall", C: "Blur — Don't Look Back in Anger" },
-    correctOption: "A",
-    points: 2,
+    round: "Across the Decades",
+    question: "Which Liverpool band had huge 1980s hits with \"Relax\" and \"Two Tribes\"?",
+    options: { A: "Dead or Alive", B: "Frankie Goes to Hollywood", C: "Bronski Beat" },
+    correctOption: "B",
+    timerSeconds: 20,
     type: "multiple-choice"
   },
   {
     id: 18,
-    round: "Name That Tune",
-    question: "Name the artist.",
-    clip: "Robbie Williams — \"Angels\"",
-    options: { A: "Gary Barlow", B: "Robbie Williams", C: "Ronan Keating" },
-    correctOption: "B",
+    round: "Across the Decades",
+    question: "Which Liverpool-born singer had hits including \"Anyone Who Had a Heart\" and later became the presenter of Blind Date?",
+    options: { A: "Cilla Black", B: "Lulu", C: "Dusty Springfield" },
+    correctOption: "A",
+    timerSeconds: 20,
     type: "multiple-choice"
   },
   {
     id: 19,
-    round: "Name That Tune",
-    question: "Name the singer.",
-    clip: "Amy Winehouse — \"Rehab\"",
-    options: { A: "Adele", B: "Duffy", C: "Amy Winehouse" },
+    round: "Across the Decades",
+    question: "Which Swedish group became international stars after winning Eurovision in 1974 with \"Waterloo\"?",
+    options: { A: "Roxette", B: "Ace of Base", C: "ABBA" },
     correctOption: "C",
+    timerSeconds: 20,
     type: "multiple-choice"
   },
   {
     id: 20,
-    round: "Name That Tune",
-    question: "Name the artist and the song.",
-    clip: "The Killers — \"Mr. Brightside\"",
-    options: { A: "Kings of Leon — Mr. Brightside", B: "The Killers — Mr. Brightside", C: "The Killers — Somebody Told Me" },
+    round: "Across the Decades",
+    question: "The hard one: which was the first Beatles single to reach Number One on the UK singles chart?",
+    options: { A: "\"Please Please Me\"", B: "\"From Me to You\"", C: "\"She Loves You\"" },
     correctOption: "B",
-    points: 2,
+    timerSeconds: 20,
     type: "multiple-choice"
   },
 

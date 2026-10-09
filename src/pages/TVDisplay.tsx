@@ -15,7 +15,7 @@ const mainQuestions = getMainQuestions();
 const tieBreakerQuestions = getTieBreakerQuestions();
 
 const getTimerDuration = (question: Question | undefined) => {
-  return question?.type === 'music' ? 20 : 15;
+  return question?.timerSeconds ?? (question?.type === 'music' ? 20 : 15);
 };
 
 const TVDisplay = () => {
@@ -442,7 +442,7 @@ const TVDisplay = () => {
     );
   }
 
-  const isPictureRound = currentQuestion.round === "Picture Round" || currentQuestion.round === "Celebrities" || currentQuestion.round === "Logos & Brands";
+  const isPictureRound = !!currentQuestion.image;
   const isMusicRound = currentQuestion.type === "music";
   const isDoublePoints = (gameState.current_question_index + 1) % 10 === 0; // Every 10th question
 
