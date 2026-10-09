@@ -15,7 +15,7 @@ const mainQuestions = getMainQuestions();
 const tieBreakerQuestions = getTieBreakerQuestions();
 
 const getTimerDuration = (question: Question | undefined) => {
-  return 15; // Fixed 15 second timer for all questions
+  return question?.type === 'music' ? 20 : 15;
 };
 
 const TVDisplay = () => {
@@ -414,29 +414,28 @@ const TVDisplay = () => {
     );
   }
 
-  // Break Screen - standalone full screen after every 10 questions
-  if (showBreak) {
+  // Question hidden until the Quizmaster shows it — phones are locked until then
+  if (!gameState.question_revealed) {
     return (
       <div className="min-h-screen bg-background bg-holly-pattern flex flex-col items-center justify-center p-8">
         <div className="w-full max-w-3xl animate-scale-in">
-          <div className="card-christmas rounded-3xl p-8 glow-gold">
-            <div className="text-center">
-              <h2 className="font-display text-5xl md:text-6xl text-gradient-gold mb-4">
-                Break anyone?
-              </h2>
-              <p className="text-2xl text-muted-foreground mb-8">
-                {gameState.current_question_index} questions down, {mainQuestions.length - gameState.current_question_index} to go!
-              </p>
-              <div className="flex justify-center gap-4">
-                <Button
-                  onClick={handleDismissBreak}
-                  className="h-16 px-12 text-2xl font-bold bg-primary hover:bg-primary/80 text-primary-foreground rounded-2xl flex items-center gap-4"
-                >
-                  <PlayCircle className="w-8 h-8" />
-                  Continue Quiz
-                </Button>
-              </div>
-            </div>
+          <div className="card-christmas rounded-3xl p-8 glow-gold text-center">
+            <p className="text-primary font-semibold uppercase tracking-wider text-xl mb-3">
+              {currentQuestion.round}
+            </p>
+            <h2 className="font-display text-5xl md:text-7xl text-gradient-gold mb-6">
+              Question {gameState.current_question_index + 1}
+            </h2>
+            <p className="text-2xl text-muted-foreground mb-10">
+              Phones are locked until you show the question
+            </p>
+            <Button
+              onClick={handleRevealQuestion}
+              className="h-16 px-12 text-2xl font-bold bg-primary hover:bg-primary/80 text-primary-foreground rounded-2xl flex items-center gap-4 mx-auto"
+            >
+              <PlayCircle className="w-8 h-8" />
+              Show Question
+            </Button>
           </div>
         </div>
       </div>
@@ -659,7 +658,7 @@ const TVDisplay = () => {
       </div>
 
       {/* Keyboard listener for revealing answer */}
-      <KeyboardListener onReveal={handleReveal} onNext={handleNextQuestion} onStart={handleStartTimer} timerStarted={timerStarted} showAnswer={showAnswer} />
+      <KeyboardListener onReveal={handleReveal} onNext={handleNextQuestion} onStart={handleStartTimer} onShow={handleRevealQuestion} timerStarted={timerStarted} showAnswer={showAnswer} questionShown={!!gameState.question_revealed} />
     </div>
   );
 };
@@ -669,20 +668,26 @@ const KeyboardListener = ({
   onReveal, 
   onNext, 
   onStart, 
+  onShow,
   timerStarted, 
-  showAnswer 
+  showAnswer,
+  questionShown
 }: { 
   onReveal: () => void; 
   onNext: () => void; 
   onStart: () => void; 
+  onShow: () => void;
   timerStarted: boolean; 
-  showAnswer: boolean; 
+  showAnswer: boolean;
+  questionShown: boolean;
 }) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.code === 'Space' || e.key === ' ') {
         e.preventDefault();
-        if (!timerStarted) {
+        if (!questionShown) {
+          onShow();
+        } else if (!timerStarted) {
           onStart();
         } else if (!showAnswer) {
           onReveal();
