@@ -10,6 +10,12 @@ export interface Question {
   };
   correctOption: 'A' | 'B' | 'C' | 'D';
   type: 'multiple-choice' | 'music';
+  /** Points for a correct answer (default 1). Doubled on every 10th question. */
+  points?: number;
+  /** What the quizmaster plays on the TV for audio rounds */
+  clip?: string;
+  /** Optional audio file URL for the clip */
+  audio?: string;
   image?: string;
   artist?: string;
   year?: number;
@@ -98,85 +104,98 @@ export const questions: Question[] = [
     type: "multiple-choice"
   },
 
-  // ROUND 2: General Knowledge (10 questions)
+  // ROUND 2: Name That Tune (10 audio clips)
   {
     id: 11,
-    round: "General Knowledge",
-    question: "What is the hardest natural substance on Earth?",
-    options: { A: "Titanium", B: "Diamond", C: "Quartz" },
-    correctOption: "B",
+    round: "Name That Tune",
+    question: "Name the artist.",
+    clip: "Elvis Presley — \"Jailhouse Rock\"",
+    options: { A: "Elvis Presley", B: "Buddy Holly", C: "Chuck Berry" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 12,
-    round: "General Knowledge",
-    question: "How many bones does an adult human have?",
-    options: { A: "186", B: "206", C: "226" },
+    round: "Name That Tune",
+    question: "Name the artist and the song.",
+    clip: "The Beatles — \"A Hard Day's Night\"",
+    options: { A: "The Beatles — Help!", B: "The Beatles — A Hard Day's Night", C: "The Kinks — A Hard Day's Night" },
     correctOption: "B",
+    points: 2,
     type: "multiple-choice"
   },
   {
     id: 13,
-    round: "General Knowledge",
-    question: "What is the smallest country in the world by area?",
-    options: { A: "Monaco", B: "Vatican City", C: "San Marino" },
-    correctOption: "B",
+    round: "Name That Tune",
+    question: "Name the band.",
+    clip: "The Rolling Stones — \"(I Can't Get No) Satisfaction\"",
+    options: { A: "The Who", B: "The Animals", C: "The Rolling Stones" },
+    correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 14,
-    round: "General Knowledge",
-    question: "Which planet has the most moons?",
-    options: { A: "Jupiter", B: "Saturn", C: "Uranus" },
+    round: "Name That Tune",
+    question: "In which decade was this released?",
+    clip: "ABBA — \"Dancing Queen\"",
+    options: { A: "The 1960s", B: "The 1970s", C: "The 1980s" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 15,
-    round: "General Knowledge",
-    question: "What year was the first iPhone released?",
-    options: { A: "2005", B: "2007", C: "2009" },
-    correctOption: "B",
+    round: "Name That Tune",
+    question: "Name the band.",
+    clip: "Queen — \"Don't Stop Me Now\"",
+    options: { A: "Queen", B: "Status Quo", C: "Thin Lizzy" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 16,
-    round: "General Knowledge",
-    question: "Which animal can sleep for up to 3 years?",
-    options: { A: "Sloth", B: "Tortoise", C: "Snail" },
+    round: "Name That Tune",
+    question: "Name the duo.",
+    clip: "Wham! — \"Wake Me Up Before You Go-Go\"",
+    options: { A: "Tears for Fears", B: "Pet Shop Boys", C: "Wham!" },
     correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 17,
-    round: "General Knowledge",
-    question: "What is the only food that never spoils?",
-    options: { A: "Rice", B: "Honey", C: "Salt" },
-    correctOption: "B",
+    round: "Name That Tune",
+    question: "Name the artist and the song.",
+    clip: "Oasis — \"Don't Look Back in Anger\"",
+    options: { A: "Oasis — Don't Look Back in Anger", B: "Oasis — Wonderwall", C: "Blur — Don't Look Back in Anger" },
+    correctOption: "A",
+    points: 2,
     type: "multiple-choice"
   },
   {
     id: 18,
-    round: "General Knowledge",
-    question: "Which country invented tea?",
-    options: { A: "India", B: "Japan", C: "China" },
-    correctOption: "C",
+    round: "Name That Tune",
+    question: "Name the artist.",
+    clip: "Robbie Williams — \"Angels\"",
+    options: { A: "Gary Barlow", B: "Robbie Williams", C: "Ronan Keating" },
+    correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 19,
-    round: "General Knowledge",
-    question: "How many time zones does Russia have?",
-    options: { A: "9", B: "11", C: "13" },
-    correctOption: "B",
+    round: "Name That Tune",
+    question: "Name the singer.",
+    clip: "Amy Winehouse — \"Rehab\"",
+    options: { A: "Adele", B: "Duffy", C: "Amy Winehouse" },
+    correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 20,
-    round: "General Knowledge",
-    question: "What is the rarest blood type?",
-    options: { A: "O negative", B: "AB negative", C: "B negative" },
+    round: "Name That Tune",
+    question: "Name the artist and the song.",
+    clip: "The Killers — \"Mr. Brightside\"",
+    options: { A: "Kings of Leon — Mr. Brightside", B: "The Killers — Mr. Brightside", C: "The Killers — Somebody Told Me" },
     correctOption: "B",
+    points: 2,
     type: "multiple-choice"
   },
 

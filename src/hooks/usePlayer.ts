@@ -72,7 +72,8 @@ export const usePlayer = (playerName: string | null) => {
     // Double points for every 10th question (index 9, 19, 29, etc.)
     if (isCorrect) {
       const isDoublePoints = questionIndex !== undefined && (questionIndex + 1) % 10 === 0;
-      const pointsToAdd = isDoublePoints ? 2 : 1;
+      const basePoints = questions.find(q => q.id === questionId)?.points ?? 1;
+      const pointsToAdd = basePoints * (isDoublePoints ? 2 : 1);
       
       const { data: player } = await supabase
         .from('players')
