@@ -457,85 +457,87 @@ export const questions: Question[] = [
     type: "multiple-choice"
   },
 
-  // ROUND 6: Easter Knowledge (10 questions)
+  // ROUND 6: The Ray & Marie Files (10 questions)
   {
     id: 51,
-    round: "Easter Knowledge",
-    question: "What day does Lent begin?",
-    options: { A: "Ash Wednesday", B: "Shrove Tuesday", C: "Palm Sunday" },
+    round: "The Ray & Marie Files",
+    question: "In what year was Ray born?",
+    options: { A: "1946", B: "1948", C: "1950" },
     correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 52,
-    round: "Easter Knowledge",
-    question: "How many days does Lent last?",
-    options: { A: "30", B: "40", C: "46" },
+    round: "The Ray & Marie Files",
+    question: "What did Ray deliver in his early days?",
+    options: { A: "Newspapers", B: "Milk", C: "Bread" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 53,
-    round: "Easter Knowledge",
-    question: "In which country did the Easter egg hunt tradition originate?",
-    options: { A: "France", B: "England", C: "Germany" },
+    round: "The Ray & Marie Files",
+    question: "What was the door number of Ray and Marie's first flat?",
+    options: { A: "12", B: "26", C: "16" },
     correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 54,
-    round: "Easter Knowledge",
-    question: "What animal delivers Easter eggs in Australia instead of a bunny?",
-    options: { A: "Kangaroo", B: "Bilby", C: "Koala" },
+    round: "The Ray & Marie Files",
+    question: "Where did Ray first meet Marie?",
+    options: { A: "At a dance", B: "At a wedding", C: "At work" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 55,
-    round: "Easter Knowledge",
-    question: "What is the day before Easter Sunday called?",
-    options: { A: "Good Saturday", B: "Black Saturday", C: "Holy Saturday" },
-    correctOption: "C",
-    type: "multiple-choice"
-  },
-  {
-    id: 56,
-    round: "Easter Knowledge",
-    question: "The world's largest Easter egg was made in which country?",
-    options: { A: "Italy", B: "Belgium", C: "Switzerland" },
+    round: "The Ray & Marie Files",
+    question: "What school did Ray go to?",
+    options: { A: "Saint Wilfred's", B: "Saint Hugh's", C: "Saint Joseph's" },
     correctOption: "A",
     type: "multiple-choice"
   },
   {
+    id: 56,
+    round: "The Ray & Marie Files",
+    question: "What was Ray and Marie's wedding song?",
+    options: { A: "Twist and Shout by The Beatles", B: "I Saw Her Standing There by The Beatles", C: "Can't Buy Me Love by The Beatles" },
+    correctOption: "B",
+    points: 2,
+    type: "multiple-choice"
+  },
+  {
     id: 57,
-    round: "Easter Knowledge",
-    question: "What colour are traditional Cadbury Creme Eggs wrapped in?",
-    options: { A: "Gold and red", B: "Purple and yellow", C: "Blue and red" },
+    round: "The Ray & Marie Files",
+    question: "What song was Number One in the month Ray and Marie got married?",
+    options: { A: "A Hard Day's Night by The Beatles", B: "Reach Out I'll Be There by The Four Tops", C: "Downtown by Petula Clark" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 58,
-    round: "Easter Knowledge",
-    question: "Easter Island belongs to which country?",
-    options: { A: "Peru", B: "Chile", C: "Ecuador" },
-    correctOption: "B",
+    round: "The Ray & Marie Files",
+    question: "Where was Ray living when he first met Marie?",
+    options: { A: "16 Upper Mann Street", B: "43 Bradley Road", C: "22 Knotty Ash Road" },
+    correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 59,
-    round: "Easter Knowledge",
-    question: "What flower is most associated with Easter?",
-    options: { A: "Rose", B: "Lily", C: "Tulip" },
-    correctOption: "B",
+    round: "The Ray & Marie Files",
+    question: "Who played the organ at Ray and Marie's wedding?",
+    options: { A: "Marie's old headmistress", B: "The church verger", C: "Ray's sister" },
+    correctOption: "A",
+    points: 2,
     type: "multiple-choice"
   },
   {
     id: 60,
-    round: "Easter Knowledge",
-    question: "In the UK, what can you legally only sell fresh on Good Friday?",
-    options: { A: "Hot cross buns", B: "Nothing special", C: "Simnel cake" },
-    correctOption: "B",
+    round: "The Ray & Marie Files",
+    question: "What was the name of the street that Marie lived on?",
+    options: { A: "Bradley Road", B: "Knotty Ash Road", C: "Upper Mann Street" },
+    correctOption: "C",
     type: "multiple-choice"
   },
 
