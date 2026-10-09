@@ -13,7 +13,7 @@ interface Props {
 }
 
 export const FaceoffHostPanel = ({ status, finalists, index, revealed, onReset }: Props) => {
-  const { scores, answerFor, winner } = useFaceoff(finalists);
+  const { scores, answerFor, winner } = useFaceoff(finalists, status === 'champion' ? 99 : index, revealed);
   const q = faceoffQuestions[index];
   const isLast = index >= faceoffQuestions.length - 1;
 

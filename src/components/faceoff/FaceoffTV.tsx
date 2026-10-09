@@ -14,7 +14,7 @@ interface Props {
 }
 
 export const FaceoffTV = ({ status, finalists, index, revealed }: Props) => {
-  const { scores, answerFor, winner } = useFaceoff(finalists);
+  const { scores, answerFor, winner } = useFaceoff(finalists, status === 'champion' ? 99 : index, revealed);
   const q = faceoffQuestions[index];
   const isLast = index >= faceoffQuestions.length - 1;
   const fired = useRef(false);

@@ -1,0 +1,1 @@
+- Championship face-off lives in game_state (status 'faceoff'/'champion', faceoff_players, faceoff_index, faceoff_revealed) and reuses the answers table with question ids > 1000 — keeps it separate from main-quiz scores without new tables.

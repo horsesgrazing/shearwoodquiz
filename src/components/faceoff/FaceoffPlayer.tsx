@@ -16,7 +16,7 @@ interface Props {
 }
 
 export const FaceoffPlayer = ({ me, status, finalists, index, revealed }: Props) => {
-  const { scores, answerFor, submit, winner } = useFaceoff(finalists);
+  const { scores, answerFor, submit, winner } = useFaceoff(finalists, status === 'champion' ? 99 : index, revealed);
   const [picked, setPicked] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const q = faceoffQuestions[index];

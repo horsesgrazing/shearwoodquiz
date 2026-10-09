@@ -10,7 +10,7 @@ export interface FaceoffAnswer {
 }
 
 /** Live face-off answers + per-finalist tallies. Polls so every screen stays in sync. */
-export const useFaceoff = (finalists: string[]) => {
+export const useFaceoff = (finalists: string[], index = 0, revealed = false) => {
   const [answers, setAnswers] = useState<FaceoffAnswer[]>([]);
 
   const fetchAnswers = useCallback(async () => {
@@ -27,8 +27,10 @@ export const useFaceoff = (finalists: string[]) => {
     return () => clearInterval(t);
   }, [fetchAnswers]);
 
+  // Only count questions whose answer has been revealed, so scores never spoil the reveal
+  const lastCounted = FACEOFF_ID_OFFSET + index + (revealed ? 1 : 0);
   const scoreFor = (name: string) =>
-    answers.filter((a) => a.player_name === name && a.is_correct).length;
+    answers.filter((a) => a.player_name === name && a.is_correct && a.question_id <= lastCounted).length;
 
   const answerFor = (name: string, questionId: number) =>
     answers.find((a) => a.player_name === name && a.question_id === questionId);
