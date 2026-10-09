@@ -502,8 +502,8 @@ const TVDisplay = () => {
       <div className="flex-1 flex flex-col items-center justify-center p-8">
         {/* Picture Round - Show Image */}
         {isPictureRound && currentQuestion.image && (
-          <div className="mb-8 w-full max-w-2xl">
-            <div className="aspect-video bg-muted/20 rounded-2xl overflow-hidden border-2 border-border/50 flex items-center justify-center">
+          <div className="mb-8 w-full max-w-3xl">
+            <div className="h-[55vh] bg-muted/20 rounded-2xl overflow-hidden border-4 border-foreground shadow-[8px_8px_0_hsl(var(--foreground))] flex items-center justify-center">
               {!imageLoadFailed ? (
                 <img
                   src={toPublicAssetUrl(currentQuestion.image)}
@@ -523,7 +523,7 @@ const TVDisplay = () => {
         )}
 
         {/* Audio clip panel (Name That Tune) */}
-        {currentQuestion.clip && (
+        {currentQuestion.clip && currentQuestion.type === "music" && (
           <div className="mb-8 border-4 border-foreground bg-accent text-accent-foreground rounded-2xl px-10 py-5 shadow-[6px_6px_0_hsl(var(--foreground))]">
             <p className="font-display text-3xl uppercase tracking-wide">
               {showAnswer ? currentQuestion.clip : "Listen to the clip!"}
