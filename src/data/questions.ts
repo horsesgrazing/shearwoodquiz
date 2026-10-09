@@ -205,7 +205,7 @@ export const questions: Question[] = [
     id: 21,
     round: "Who's That? Hard Mode",
     question: "Which music icon is this?",
-    clip: "Childhood photo: Freddie Mercury",
+    image: "/quiz/question-21.jpg",
     options: { A: "Freddie Mercury", B: "Elvis Presley", C: "Frank Sinatra" },
     correctOption: "A",
     type: "multiple-choice"
@@ -214,7 +214,7 @@ export const questions: Question[] = [
     id: 22,
     round: "Who's That? Hard Mode",
     question: "Who is this?",
-    clip: "Very early career photo: Helen Mirren",
+    image: "/quiz/question-22.jpg",
     options: { A: "Maggie Smith", B: "Vanessa Redgrave", C: "Helen Mirren" },
     correctOption: "C",
     type: "multiple-choice"
@@ -223,7 +223,7 @@ export const questions: Question[] = [
     id: 23,
     round: "Who's That? Hard Mode",
     question: "Who do these belong to?",
-    clip: "Eyes and eyebrows only: Paul McCartney",
+    image: "/quiz/question-23.jpg",
     options: { A: "Paul McCartney", B: "John Lennon", C: "George Harrison" },
     correctOption: "A",
     type: "multiple-choice"
@@ -232,7 +232,7 @@ export const questions: Question[] = [
     id: 24,
     round: "Who's That? Hard Mode",
     question: "Which singer is this?",
-    clip: "Mouth and chin only: Mick Jagger",
+    image: "/quiz/question-24.jpg",
     options: { A: "Rod Stewart", B: "Mick Jagger", C: "David Bowie" },
     correctOption: "B",
     type: "multiple-choice"
@@ -241,7 +241,7 @@ export const questions: Question[] = [
     id: 25,
     round: "Who's That? Hard Mode",
     question: "Who is this?",
-    clip: "Heavily blurred face: Michael Caine",
+    image: "/quiz/question-25.jpg",
     options: { A: "Sean Connery", B: "Roger Moore", C: "Michael Caine" },
     correctOption: "C",
     type: "multiple-choice"
@@ -250,7 +250,7 @@ export const questions: Question[] = [
     id: 26,
     round: "Who's That? Hard Mode",
     question: "Which famous British actor is this?",
-    clip: "Black-and-white young photo: Judi Dench",
+    image: "/quiz/question-26.jpg",
     options: { A: "Judi Dench", B: "Julie Andrews", C: "Angela Lansbury" },
     correctOption: "A",
     type: "multiple-choice"
@@ -259,7 +259,7 @@ export const questions: Question[] = [
     id: 27,
     round: "Who's That? Hard Mode",
     question: "Name both people.",
-    clip: "Face mash-up: David Bowie + Elton John",
+    image: "/quiz/question-27.jpg",
     options: { A: "David Bowie and Elton John", B: "David Bowie and Rod Stewart", C: "Elton John and Freddie Mercury" },
     correctOption: "A",
     points: 2,
@@ -269,7 +269,7 @@ export const questions: Question[] = [
     id: 28,
     round: "Who's That? Hard Mode",
     question: "Which sporting legend is this?",
-    clip: "Silhouette only: Muhammad Ali",
+    image: "/quiz/question-28.jpg",
     options: { A: "Mike Tyson", B: "Muhammad Ali", C: "Joe Frazier" },
     correctOption: "B",
     type: "multiple-choice"
@@ -278,7 +278,7 @@ export const questions: Question[] = [
     id: 29,
     round: "Who's That? Hard Mode",
     question: "Which Liverpool legend is this?",
-    clip: "Young footballer photo: Kenny Dalglish",
+    image: "/quiz/question-29.jpg",
     options: { A: "Kevin Keegan", B: "Ian Rush", C: "Kenny Dalglish" },
     correctOption: "C",
     type: "multiple-choice"
