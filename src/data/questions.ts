@@ -286,10 +286,10 @@ export const questions: Question[] = [
   {
     id: 30,
     round: "Who's That? Hard Mode",
-    question: "Which member of the family is this?",
-    clip: "Old family photograph: Ray, aged roughly 20 to 30",
-    options: { A: "Ray", B: "Ray's brother", C: "Ray's dad" },
-    correctOption: "A",
+    question: "Baby photo! Which member of the family is this?",
+    image: "/quiz/question-30.jpg",
+    options: { A: "Ray", B: "Neil", C: "Ray Jr" },
+    correctOption: "B",
     points: 2,
     type: "multiple-choice"
   },
