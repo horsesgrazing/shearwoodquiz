@@ -1,0 +1,1 @@
+ALTER TABLE public.game_state ADD COLUMN IF NOT EXISTS question_revealed boolean NOT NULL DEFAULT false;
