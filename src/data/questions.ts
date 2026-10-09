@@ -199,85 +199,97 @@ export const questions: Question[] = [
     type: "multiple-choice"
   },
 
-  // ROUND 3: Music (10 questions)
+  // ROUND 3: Who's That? Hard Mode (10 questions — photo round)
   {
     id: 21,
-    round: "Music",
-    question: "Which Welsh singer had a hit with 'It's Not Unusual'?",
-    options: { A: "Shirley Bassey", B: "Tom Jones", C: "Bonnie Tyler" },
-    correctOption: "B",
+    round: "Who's That? Hard Mode",
+    question: "Which music icon is this?",
+    clip: "Childhood photo: Freddie Mercury",
+    options: { A: "Freddie Mercury", B: "Elvis Presley", C: "Frank Sinatra" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 22,
-    round: "Music",
-    question: "Which band released the album 'Gold Against the Soul'?",
-    options: { A: "Stereophonics", B: "Manic Street Preachers", C: "Catatonia" },
-    correctOption: "B",
+    round: "Who's That? Hard Mode",
+    question: "Who is this?",
+    clip: "Very early career photo: Helen Mirren",
+    options: { A: "Maggie Smith", B: "Vanessa Redgrave", C: "Helen Mirren" },
+    correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 23,
-    round: "Music",
-    question: "Who sang 'Goldfinger' for the James Bond film?",
-    options: { A: "Shirley Bassey", B: "Adele", C: "Cilla Black" },
+    round: "Who's That? Hard Mode",
+    question: "Who do these belong to?",
+    clip: "Eyes and eyebrows only: Paul McCartney",
+    options: { A: "Paul McCartney", B: "John Lennon", C: "George Harrison" },
     correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 24,
-    round: "Music",
-    question: "Which English band had a hit with 'Wonderwall'?",
-    options: { A: "Blur", B: "Oasis", C: "Pulp" },
+    round: "Who's That? Hard Mode",
+    question: "Which singer is this?",
+    clip: "Mouth and chin only: Mick Jagger",
+    options: { A: "Rod Stewart", B: "Mick Jagger", C: "David Bowie" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
     id: 25,
-    round: "Music",
-    question: "Duffy, who had a hit with 'Mercy', is from which Welsh town?",
-    options: { A: "Swansea", B: "Neath", C: "Bangor" },
+    round: "Who's That? Hard Mode",
+    question: "Who is this?",
+    clip: "Heavily blurred face: Michael Caine",
+    options: { A: "Sean Connery", B: "Roger Moore", C: "Michael Caine" },
     correctOption: "C",
     type: "multiple-choice"
   },
   {
     id: 26,
-    round: "Music",
-    question: "Which English city are the Arctic Monkeys from?",
-    options: { A: "Manchester", B: "Sheffield", C: "Leeds" },
-    correctOption: "B",
+    round: "Who's That? Hard Mode",
+    question: "Which famous British actor is this?",
+    clip: "Black-and-white young photo: Judi Dench",
+    options: { A: "Judi Dench", B: "Julie Andrews", C: "Angela Lansbury" },
+    correctOption: "A",
     type: "multiple-choice"
   },
   {
     id: 27,
-    round: "Music",
-    question: "What was the Stereophonics' first UK number one single?",
-    options: { A: "Dakota", B: "Have a Nice Day", C: "Maybe Tomorrow" },
+    round: "Who's That? Hard Mode",
+    question: "Name both people.",
+    clip: "Face mash-up: David Bowie + Elton John",
+    options: { A: "David Bowie and Elton John", B: "David Bowie and Rod Stewart", C: "Elton John and Freddie Mercury" },
     correctOption: "A",
+    points: 2,
     type: "multiple-choice"
   },
   {
     id: 28,
-    round: "Music",
-    question: "Which Welsh singer performed at the 2012 Olympics closing ceremony?",
-    options: { A: "Katherine Jenkins", B: "Charlotte Church", C: "Bryn Terfel" },
-    correctOption: "A",
-    type: "multiple-choice"
-  },
-  {
-    id: 29,
-    round: "Music",
-    question: "The song 'Total Eclipse of the Heart' was sung by which Welsh artist?",
-    options: { A: "Shirley Bassey", B: "Bonnie Tyler", C: "Mary Hopkin" },
+    round: "Who's That? Hard Mode",
+    question: "Which sporting legend is this?",
+    clip: "Silhouette only: Muhammad Ali",
+    options: { A: "Mike Tyson", B: "Muhammad Ali", C: "Joe Frazier" },
     correctOption: "B",
     type: "multiple-choice"
   },
   {
-    id: 30,
-    round: "Music",
-    question: "Which English band's debut album was 'Definitely Maybe'?",
-    options: { A: "Blur", B: "Radiohead", C: "Oasis" },
+    id: 29,
+    round: "Who's That? Hard Mode",
+    question: "Which Liverpool legend is this?",
+    clip: "Young footballer photo: Kenny Dalglish",
+    options: { A: "Kevin Keegan", B: "Ian Rush", C: "Kenny Dalglish" },
     correctOption: "C",
+    type: "multiple-choice"
+  },
+  {
+    id: 30,
+    round: "Who's That? Hard Mode",
+    question: "Which member of the family is this?",
+    clip: "Old family photograph: Ray, aged roughly 20 to 30",
+    options: { A: "Ray", B: "Ray's brother", C: "Ray's dad" },
+    correctOption: "A",
+    points: 2,
     type: "multiple-choice"
   },
 
