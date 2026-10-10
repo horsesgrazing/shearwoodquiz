@@ -308,13 +308,13 @@ const Game = () => {
   const isMusicRound = currentQuestion.type === 'music';
 
   return (
-    <div className="min-h-screen bg-background bg-holly-pattern pb-28">
+    <div className="h-[100dvh] bg-background bg-holly-pattern flex flex-col overflow-hidden">
       <QuizHeader />
       
-      <div className="px-4 py-5 max-w-md mx-auto">
+      <div className="flex-1 min-h-0 px-4 py-3 max-w-md mx-auto w-full flex flex-col">
         {/* Question Header */}
-        <div className="mb-5">
-          <div className="flex items-center justify-between mb-3">
+        <div className="shrink-0">
+          <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold text-primary uppercase tracking-wider bg-primary/10 px-3 py-1 rounded-full">
               {currentQuestion.round}
             </span>
