@@ -8,6 +8,7 @@ interface AnswerButtonProps {
   disabled: boolean;
   isCorrect?: boolean;
   showResult?: boolean;
+  className?: string;
   onClick: () => void;
 }
 
@@ -18,6 +19,7 @@ export const AnswerButton = ({
   disabled,
   isCorrect,
   showResult,
+  className,
   onClick
 }: AnswerButtonProps) => {
   const getStyles = () => {
@@ -42,9 +44,10 @@ export const AnswerButton = ({
       disabled={disabled}
       className={cn(
         "w-full p-4 rounded-xl border-2 text-left transition-all duration-200",
-        "flex items-center gap-4",
+        "flex items-center gap-4 overflow-hidden",
         getStyles(),
-        disabled && !showResult && "opacity-50 cursor-not-allowed"
+        disabled && !showResult && "opacity-50 cursor-not-allowed",
+        className
       )}
     >
       <span className={cn(

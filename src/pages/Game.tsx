@@ -308,13 +308,13 @@ const Game = () => {
   const isMusicRound = currentQuestion.type === 'music';
 
   return (
-    <div className="min-h-screen bg-background bg-holly-pattern pb-28">
+    <div className="h-[100dvh] bg-background bg-holly-pattern flex flex-col overflow-hidden">
       <QuizHeader />
       
-      <div className="px-4 py-5 max-w-md mx-auto">
+      <div className="flex-1 min-h-0 px-4 py-3 max-w-md mx-auto w-full flex flex-col">
         {/* Question Header */}
-        <div className="mb-5">
-          <div className="flex items-center justify-between mb-3">
+        <div className="shrink-0">
+          <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold text-primary uppercase tracking-wider bg-primary/10 px-3 py-1 rounded-full">
               {currentQuestion.round}
             </span>
@@ -330,7 +330,7 @@ const Game = () => {
               Q{gameState.current_question_index + 1}/{mainQuestions.length}
             </span>
           </div>
-          <h2 className="font-display font-bold text-xl text-foreground leading-snug mb-4">
+          <h2 className="font-display font-bold text-lg text-foreground leading-snug mb-2">
             {currentQuestion.question}
           </h2>
           
@@ -365,14 +365,15 @@ const Game = () => {
           />
         ) : (
           <>
-            {/* Answer Options */}
-            <div className="space-y-3 mb-5">
+            {/* Answer Options — flex to fill remaining space, never push the page taller */}
+            <div className="flex-1 min-h-0 flex flex-col justify-center gap-2 py-2">
               {(['A', 'B', 'C'] as const).map((option) => (
                 currentQuestion.options[option] && (
                   <AnswerButton
                     key={option}
                     option={option}
                     text={currentQuestion.options[option]!}
+                    className="flex-1 min-h-[52px] max-h-24"
                     selected={selectedOption === option}
                     disabled={showResult || alreadyAnswered}
                     isCorrect={currentQuestion.correctOption === option}
@@ -388,12 +389,12 @@ const Game = () => {
               <Button
                 onClick={handleSubmit}
                 disabled={!selectedOption || isSubmitting}
-                className="w-full h-14 text-base font-semibold btn-christmas-red rounded-xl"
+                className="shrink-0 w-full h-12 text-base font-semibold btn-christmas-red rounded-xl"
               >
                 {isSubmitting ? 'Submitting...' : 'Lock In Answer'}
               </Button>
             ) : (
-              <div className={`p-4 rounded-xl text-center ${
+              <div className={`shrink-0 p-3 rounded-xl text-center ${
                 getAnswer(currentQuestion.id)?.is_correct 
                   ? 'bg-correct/20 border-2 border-correct' 
                   : 'bg-incorrect/20 border-2 border-incorrect'
@@ -412,6 +413,9 @@ const Game = () => {
           </>
         )}
       </div>
+
+      {/* Reserves the space under the bottom nav so nothing scrolls */}
+      <div className="shrink-0 h-[calc(4rem+env(safe-area-inset-bottom))] bg-card/95 border-t border-border/50" />
 
       <BottomNav />
     </div>
