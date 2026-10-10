@@ -8,6 +8,22 @@ interface P { id: string; name: string; score: number; avatar?: string | null }
 
 const isImg = (a?: string | null) => !!a && isImageAvatar(a);
 
+const consolationFacts = [
+  { fact: 'In tennis, a score of zero is called “love”.', punchline: 'So technically, you’re just spreading the love.' },
+  { fact: 'The last-place rider in the Tour de France is known as the “lanterne rouge”.', punchline: 'Not last. A very exclusive French title.' },
+  { fact: 'In golf, the lowest score wins.', punchline: 'You’ve clearly been playing the wrong sport.' },
+  { fact: 'A “wooden spoon” is a nickname for finishing last in a competition.', punchline: 'Finally, a prize you can stir the gravy with.' },
+  { fact: 'In cricket, getting out without scoring is called a “duck”.', punchline: 'At least your score came with wildlife.' },
+  { fact: 'Olympic silver medals are awarded to the runners-up.', punchline: 'Even the Olympics have a very fancy “nearly”.' },
+  { fact: 'In chess, a stalemate is a draw — even if one player has far fewer pieces.', punchline: 'Next time, insist this was all part of your strategy.' },
+  { fact: 'In snooker, a foul gives points to your opponent.', punchline: 'See? Sometimes losing is just being generous.' },
+  { fact: 'In knockout tournaments, one defeat can end your run.', punchline: 'You got 60 questions. That’s excellent value for money.' },
+  { fact: 'In Monopoly, bankruptcy takes a player out of the game.', punchline: 'You still have your house. We’re calling that a win.' },
+  { fact: 'In baseball, three strikes mean you’re out.', punchline: 'Thankfully, Geoff was much more patient.' },
+];
+
+const REVEAL_INTERVAL = 5500;
+
 // Reveals the final standings one by one from last place up, then crowns the two finalists.
 export function FinishReveal({ players, onFinale }: { players: P[]; onFinale?: () => void }) {
   const sorted = [...players].sort((a, b) => b.score - a.score);
@@ -20,8 +36,8 @@ export function FinishReveal({ players, onFinale }: { players: P[]; onFinale?: (
     const t: ReturnType<typeof setTimeout>[] = [];
     t.push(setTimeout(() => setPhase('counting'), 2500));
     const bottom = Math.max(n - 2, 0);
-    for (let i = 1; i <= bottom; i++) t.push(setTimeout(() => setShown(i), 2500 + i * 1400));
-    const afterBottom = 2500 + bottom * 1400 + 1200;
+    for (let i = 1; i <= bottom; i++) t.push(setTimeout(() => setShown(i), 2500 + (i - 1) * REVEAL_INTERVAL));
+    const afterBottom = 2500 + bottom * REVEAL_INTERVAL;
     t.push(setTimeout(() => setPhase('drumroll'), afterBottom));
     t.push(setTimeout(() => {
       setShown(n);
@@ -40,11 +56,13 @@ export function FinishReveal({ players, onFinale }: { players: P[]; onFinale?: (
   }, [n]);
 
   const finalists = sorted.slice(0, 2);
+  const consolationPlayer = phase === 'counting' && shown > 0 ? sorted[n - shown] : undefined;
+  const consolation = consolationFacts[(shown - 1) % consolationFacts.length];
 
   const Avatar = ({ p, size }: { p: P; size: string }) => {
     const a = getPredefinedAvatarForName(p.name) ?? p.avatar;
-    return isImg(a) ? (
-      <img src={a!} alt={p.name} className={cn(size, 'rounded-full object-cover border-4 border-foreground')} />
+    return a && isImg(a) ? (
+      <img src={a} alt={p.name} className={cn(size, 'rounded-full object-cover border-4 border-foreground')} />
     ) : (
       <div className={cn(size, 'rounded-full border-4 border-foreground bg-accent flex items-center justify-center font-display font-extrabold')}>
         {p.name.slice(0, 1).toUpperCase()}
@@ -53,13 +71,22 @@ export function FinishReveal({ players, onFinale }: { players: P[]; onFinale?: (
   };
 
   return (
-    <div className="h-[100dvh] overflow-hidden bg-background flex flex-col items-center p-6 gap-4">
-      <h1 className="font-display font-extrabold text-5xl md:text-7xl text-center shrink-0 uppercase tracking-tight">
+    <div className="h-[100dvh] overflow-hidden bg-background flex flex-col items-center p-4 md:p-6 gap-3">
+      <h1 className="font-display font-extrabold text-3xl md:text-5xl text-center shrink-0 uppercase">
         {phase === 'intro' && 'The Final Standings...'}
         {phase === 'counting' && 'Here we go!'}
         {phase === 'drumroll' && <span className="inline-block animate-pulse">And into the Final...</span>}
         {phase === 'final' && <span className="text-primary">Championship Finalists!</span>}
       </h1>
+
+      {consolationPlayer && consolation && (
+        <section key={consolationPlayer.id} aria-live="polite" aria-label={`${consolationPlayer.name}'s consolation prize`} className="w-full max-w-3xl shrink-0 text-center animate-scale-in border-y-4 border-foreground bg-accent px-4 py-3">
+          <p className="font-bold text-xs uppercase text-accent-foreground">Consolation prize · {n - shown + 1}th place</p>
+          <h2 className="font-display font-extrabold text-2xl md:text-3xl text-accent-foreground break-words">{consolationPlayer.name}, this one’s for you!</h2>
+          <p className="text-sm md:text-lg text-accent-foreground mt-1">{consolation.fact}</p>
+          <p className="font-bold text-sm md:text-lg text-primary mt-1">{consolation.punchline}</p>
+        </section>
+      )}
 
       {phase === 'final' && (
         <div className="flex items-center justify-center gap-10 shrink-0 animate-scale-in">

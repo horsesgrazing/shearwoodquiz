@@ -1,5 +1,8 @@
 # Roadmap
 
+## Current
+- Add a consolation fact for each non-finalist during the TV standings reveal and verify the sequence.
+
 ## Waiting on Geoff
 - Tie-Breaker bonus questions (ids 61-62): still the old Easter ones, need replacement content.
 - Sudden death: now multiple choice with three spaced options; Geoff may want a true typed-in closest answer.
