@@ -330,7 +330,7 @@ const Game = () => {
               Q{gameState.current_question_index + 1}/{mainQuestions.length}
             </span>
           </div>
-          <h2 className="font-display font-bold text-xl text-foreground leading-snug mb-4">
+          <h2 className="font-display font-bold text-lg text-foreground leading-snug mb-2">
             {currentQuestion.question}
           </h2>
           
