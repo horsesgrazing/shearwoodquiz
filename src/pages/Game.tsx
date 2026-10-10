@@ -414,6 +414,9 @@ const Game = () => {
         )}
       </div>
 
+      {/* Reserves the space under the bottom nav so nothing scrolls */}
+      <div className="shrink-0 h-[calc(4rem+env(safe-area-inset-bottom))] bg-card/95 border-t border-border/50" />
+
       <BottomNav />
     </div>
   );
