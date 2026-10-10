@@ -389,12 +389,12 @@ const Game = () => {
               <Button
                 onClick={handleSubmit}
                 disabled={!selectedOption || isSubmitting}
-                className="w-full h-14 text-base font-semibold btn-christmas-red rounded-xl"
+                className="shrink-0 w-full h-12 text-base font-semibold btn-christmas-red rounded-xl"
               >
                 {isSubmitting ? 'Submitting...' : 'Lock In Answer'}
               </Button>
             ) : (
-              <div className={`p-4 rounded-xl text-center ${
+              <div className={`shrink-0 p-3 rounded-xl text-center ${
                 getAnswer(currentQuestion.id)?.is_correct 
                   ? 'bg-correct/20 border-2 border-correct' 
                   : 'bg-incorrect/20 border-2 border-incorrect'
