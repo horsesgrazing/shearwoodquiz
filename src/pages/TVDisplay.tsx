@@ -6,6 +6,7 @@ import { useHostControls } from '@/hooks/useHostControls';
 import { FaceoffTV } from '@/components/faceoff/FaceoffTV';
 import { getMainQuestions, getTieBreakerQuestions, Question } from '@/data/questions';
 import { isHost, isImageAvatar, getPredefinedAvatarForName } from '@/data/players';
+import { FinishReveal } from '@/components/FinishReveal';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { SkipForward, Eye, PlayCircle } from 'lucide-react';
@@ -115,7 +116,7 @@ const TVDisplay = () => {
 
   // Winner reveal animation effect (hooks must be declared before any early returns)
   useEffect(() => {
-    if (gameState?.status === 'finished' && !hasPlayedVictoryRef.current) {
+    if (false && gameState?.status === 'finished' && !hasPlayedVictoryRef.current) {
       hasPlayedVictoryRef.current = true;
       setRevealPhase('suspense');
 
@@ -248,120 +249,7 @@ const TVDisplay = () => {
 
   // Finished screen
   if (gameState.status === 'finished') {
-    const sortedPlayers = [...eligiblePlayers].sort((a, b) => b.score - a.score);
-    const winner = sortedPlayers[0];
-    const hasTie = detectTie();
-
-    // Suspense phase
-    if (revealPhase === 'suspense') {
-      return (
-        <div className="min-h-screen bg-background bg-holly-pattern flex flex-col items-center justify-center p-8">
-          <div className="text-center">
-            <h1 className="font-display text-5xl md:text-7xl text-gradient-gold animate-pulse">
-              And the winner is...
-            </h1>
-          </div>
-        </div>
-      );
-    }
-
-    return (
-      <div className="min-h-screen bg-background bg-holly-pattern flex flex-col items-center justify-center p-8">
-        <div className="text-center mb-12">
-          <h1 className="font-display text-6xl md:text-8xl text-gradient-gold mb-4">
-            Quiz Complete!
-          </h1>
-        </div>
-
-        {winner && (
-          <div className="card-christmas rounded-3xl p-8 mb-8 glow-gold text-center animate-scale-in">
-            <p className="text-2xl text-muted-foreground mb-2">
-              {hasTie ? 'Joint Winners!' : 'Winner'}
-            </p>
-            {hasTie ? (
-              <div className="flex justify-center gap-8 mb-4">
-                {sortedPlayers.filter(p => p.score === winner.score).map(p => {
-                  const avatar = getPredefinedAvatarForName(p.name) ?? p.avatar;
-                  const initials = p.name.trim().slice(0, 1).toUpperCase() || '?';
-
-                  return (
-                    <div key={p.id} className="text-center">
-                      {avatar && isImageAvatar(avatar) ? (
-                        <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-primary/30 shadow-xl mx-auto mb-2">
-                          <img src={avatar} alt={p.name} className="w-full h-full object-cover" />
-                        </div>
-                      ) : (
-                        <div className="w-24 h-24 rounded-full bg-primary/15 text-primary border-4 border-primary/20 flex items-center justify-center font-display font-bold text-2xl mx-auto mb-2">
-                          {initials}
-                        </div>
-                      )}
-                      <h2 className="font-display text-4xl text-foreground">{p.name}</h2>
-                    </div>
-                  );
-                })}
-              </div>
-            ) : (
-              <>
-                {(() => {
-                  const winnerAvatar = getPredefinedAvatarForName(winner.name) ?? winner.avatar;
-                  const winnerInitials = winner.name.trim().slice(0, 1).toUpperCase() || '?';
-
-                  return winnerAvatar && isImageAvatar(winnerAvatar) ? (
-                    <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-primary/30 shadow-xl mx-auto mb-4">
-                      <img src={winnerAvatar} alt={winner.name} className="w-full h-full object-cover" />
-                    </div>
-                  ) : (
-                    <div className="w-32 h-32 rounded-full bg-primary/15 text-primary border-4 border-primary/20 flex items-center justify-center font-display font-bold text-4xl mx-auto mb-4">
-                      {winnerInitials}
-                    </div>
-                  );
-                })()}
-                <h2 className="font-display text-5xl text-foreground mb-2">{winner.name}</h2>
-              </>
-            )}
-            <p className="text-4xl text-primary font-bold">{winner.score} points</p>
-          </div>
-        )}
-
-        <div className="card-christmas rounded-2xl p-6 max-w-2xl w-full">
-          <h3 className="font-display text-2xl text-center mb-4">Final Standings</h3>
-          <div className="space-y-3">
-            {sortedPlayers.map((player, index) => {
-              const avatar = getPredefinedAvatarForName(player.name) ?? player.avatar;
-              const initials = player.name.trim().slice(0, 1).toUpperCase() || '?';
-
-              return (
-                <div
-                  key={player.id}
-                  className={cn(
-                    "flex items-center gap-4 p-4 rounded-xl transition-all",
-                    index === 0 && "bg-primary/20 scale-105",
-                    index === 1 && "bg-accent/20",
-                    index === 2 && "bg-correct/20",
-                    index > 2 && "bg-muted/30"
-                  )}
-                >
-                  <span className="text-3xl w-12 text-center">
-                    {index + 1}
-                  </span>
-                  {avatar && isImageAvatar(avatar) ? (
-                    <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-primary/30 shadow-md">
-                      <img src={avatar} alt={player.name} className="w-full h-full object-cover" />
-                    </div>
-                  ) : (
-                    <div className="w-12 h-12 rounded-full bg-primary/15 text-primary border-2 border-primary/20 flex items-center justify-center font-display font-bold text-base">
-                      {initials}
-                    </div>
-                  )}
-                  <span className="flex-1 font-semibold text-xl">{player.name}</span>
-                  <span className="text-2xl font-bold text-primary">{player.score}</span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    );
+    return <FinishReveal players={eligiblePlayers} onFinale={playVictory} />;
   }
 
   // Live question screen
