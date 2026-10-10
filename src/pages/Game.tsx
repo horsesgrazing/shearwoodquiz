@@ -365,14 +365,15 @@ const Game = () => {
           />
         ) : (
           <>
-            {/* Answer Options */}
-            <div className="space-y-3 mb-5">
+            {/* Answer Options — flex to fill remaining space, never push the page taller */}
+            <div className="flex-1 min-h-0 flex flex-col justify-center gap-2 py-2">
               {(['A', 'B', 'C'] as const).map((option) => (
                 currentQuestion.options[option] && (
                   <AnswerButton
                     key={option}
                     option={option}
                     text={currentQuestion.options[option]!}
+                    className="flex-1 min-h-[52px] max-h-24"
                     selected={selectedOption === option}
                     disabled={showResult || alreadyAnswered}
                     isCorrect={currentQuestion.correctOption === option}
