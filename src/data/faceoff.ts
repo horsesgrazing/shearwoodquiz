@@ -24,9 +24,9 @@ export const faceoffQuestions: Question[] = [
   {
     id: FACEOFF_ID_OFFSET + 3,
     round: 'Championship Face-Off',
-    question: 'Which country has the most natural lakes in the world?',
-    options: { A: 'Canada', B: 'Finland', C: 'Russia' },
-    correctOption: 'A',
+    question: 'Which US state is the largest by area?',
+    options: { A: 'Texas', B: 'Alaska', C: 'California' },
+    correctOption: 'B',
     type: 'multiple-choice',
   },
   {
