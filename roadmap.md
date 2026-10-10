@@ -1,8 +1,5 @@
 # Roadmap
 
-## Current
-- Add a consolation fact for each non-finalist during the TV standings reveal and verify the sequence.
-
 ## Waiting on Geoff
 - Tie-Breaker bonus questions (ids 61-62): still the old Easter ones, need replacement content.
 - Sudden death: now multiple choice with three spaced options; Geoff may want a true typed-in closest answer.
@@ -11,4 +8,5 @@
 - Elton John also appears in the music round (real-name riddle) and the picture round mash-up — confirm those stay.
 
 ## Done
+- Each non-finalist gets a playful consolation fact during the TV standings reveal; all nine prizes and the finalist announcement verified without changing the live game.
 - Picture round photos supplied by Geoff and shown on the TV: young Judi Dench (Q26), young Helen Mirren (Q22), baby Neil (Q30, answer Neil).
