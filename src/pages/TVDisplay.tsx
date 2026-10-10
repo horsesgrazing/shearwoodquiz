@@ -497,7 +497,10 @@ const TVDisplay = () => {
       </div>
 
       {/* Main content — always fits the screen, no scrolling */}
-      <div className="flex-1 min-h-0 flex flex-col items-center px-6 py-3 gap-3">
+      <div className={cn(
+        "flex-1 min-h-0 flex flex-col items-center px-6 py-3 gap-3",
+        !isPictureRound && "justify-center"
+      )}>
         {/* Picture Round — image fills all remaining space */}
         {isPictureRound && currentQuestion.image && (
           <div className="flex-1 min-h-0 w-full max-w-4xl flex">
