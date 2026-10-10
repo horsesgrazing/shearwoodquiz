@@ -8,6 +8,7 @@ interface AnswerButtonProps {
   disabled: boolean;
   isCorrect?: boolean;
   showResult?: boolean;
+  className?: string;
   onClick: () => void;
 }
 
@@ -18,6 +19,7 @@ export const AnswerButton = ({
   disabled,
   isCorrect,
   showResult,
+  className,
   onClick
 }: AnswerButtonProps) => {
   const getStyles = () => {
