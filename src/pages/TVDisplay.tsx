@@ -455,35 +455,33 @@ const TVDisplay = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background bg-holly-pattern flex flex-col">
+    <div className="h-[100dvh] bg-background bg-holly-pattern flex flex-col overflow-hidden">
 
       {/* Header */}
-      <div className="bg-card/90 backdrop-blur-xl border-b border-border/50 p-6">
-        <div className="flex items-center justify-between max-w-7xl mx-auto">
-          <div className="flex items-center gap-4">
-            <div>
-              <p className="text-primary font-semibold uppercase tracking-wider text-lg">
-                {currentQuestion.round}
-              </p>
-              <p className="text-muted-foreground text-sm">
-                Question {gameState.current_question_index + 1} of {allQuestions.length}
-              </p>
-            </div>
+      <div className="bg-card/90 backdrop-blur-xl border-b border-border/50 px-6 py-2 shrink-0">
+        <div className="flex items-center justify-between gap-4 max-w-7xl mx-auto">
+          <div>
+            <p className="text-primary font-semibold uppercase tracking-wider text-sm">
+              {currentQuestion.round}
+            </p>
+            <p className="text-muted-foreground text-xs">
+              Question {gameState.current_question_index + 1} of {allQuestions.length}
+            </p>
           </div>
 
           {/* Double Points Badge in Header */}
           {isDoublePoints && (
-            <div className="bg-primary text-primary-foreground font-sans uppercase tracking-[0.25em] text-sm font-bold px-5 py-2 rounded-full">
+            <div className="bg-primary text-primary-foreground font-sans uppercase tracking-[0.25em] text-xs font-bold px-4 py-1.5 rounded-full">
               2x POINTS </div>
           )}
           {(currentQuestion.points ?? 1) > 1 && (
-            <div className="bg-accent text-accent-foreground font-sans uppercase tracking-[0.25em] text-sm font-bold px-5 py-2 rounded-full border-2 border-foreground">
+            <div className="bg-accent text-accent-foreground font-sans uppercase tracking-[0.25em] text-xs font-bold px-4 py-1.5 rounded-full border-2 border-foreground">
               {currentQuestion.points} POINTS: ARTIST + SONG</div>
           )}
 
           {/* Timer */}
           <div className={cn(
-            "flex items-center gap-3 px-6 py-3 rounded-full font-display text-3xl font-bold transition-all",
+            "flex items-center gap-2 px-5 py-1.5 rounded-full font-display text-2xl font-bold transition-all",
             timeLeft <= 3 && timerActive ? "bg-incorrect/30 text-incorrect animate-pulse" :
             timeLeft <= 5 && timerActive ? "bg-accent/30 text-accent" :
             timerActive ? "bg-correct/30 text-correct" :
@@ -492,18 +490,18 @@ const TVDisplay = () => {
             <span>{timeLeft}s</span>
           </div>
 
-          <div className="font-display text-2xl text-gradient-gold">
+          <div className="font-display text-lg text-gradient-gold hidden md:block">
             Ray's 80th Birthday Quiz
           </div>
         </div>
       </div>
 
-      {/* Main content */}
-      <div className="flex-1 flex flex-col items-center justify-center p-8">
-        {/* Picture Round - Show Image */}
+      {/* Main content — always fits the screen, no scrolling */}
+      <div className="flex-1 min-h-0 flex flex-col items-center px-6 py-3 gap-3">
+        {/* Picture Round — image fills all remaining space */}
         {isPictureRound && currentQuestion.image && (
-          <div className="mb-8 w-full max-w-3xl">
-            <div className="h-[55vh] bg-muted/20 rounded-2xl overflow-hidden border-4 border-foreground shadow-[8px_8px_0_hsl(var(--foreground))] flex items-center justify-center">
+          <div className="flex-1 min-h-0 w-full max-w-4xl flex">
+            <div className="flex-1 min-h-0 bg-muted/20 rounded-2xl overflow-hidden border-4 border-foreground shadow-[8px_8px_0_hsl(var(--foreground))] flex items-center justify-center">
               {!imageLoadFailed ? (
                 <img
                   src={toPublicAssetUrl(currentQuestion.image)}
@@ -524,59 +522,24 @@ const TVDisplay = () => {
 
         {/* Audio clip panel (Name That Tune) */}
         {currentQuestion.clip && currentQuestion.type === "music" && (
-          <div className="mb-8 border-4 border-foreground bg-accent text-accent-foreground rounded-2xl px-10 py-5 shadow-[6px_6px_0_hsl(var(--foreground))]">
-            <p className="font-display text-3xl uppercase tracking-wide">
+          <div className="shrink-0 border-4 border-foreground bg-accent text-accent-foreground rounded-2xl px-8 py-3 shadow-[6px_6px_0_hsl(var(--foreground))]">
+            <p className="font-display text-2xl uppercase tracking-wide">
               {showAnswer ? currentQuestion.clip : "Listen to the clip!"}
             </p>
             {currentQuestion.audio && (
-              <audio key={currentQuestion.id} src={currentQuestion.audio} controls className="mt-3 mx-auto" />
+              <audio key={currentQuestion.id} src={currentQuestion.audio} controls className="mt-2 mx-auto" />
             )}
           </div>
         )}
 
-        {/* Start Timer Button */}
-        {!timerStarted && (
-          <div className="mb-8">
-            <Button
-              onClick={handleStartTimer}
-              className="h-16 px-12 text-2xl font-bold bg-primary hover:bg-primary/80 text-primary-foreground rounded-2xl flex items-center gap-4"
-            >
-              <PlayCircle className="w-8 h-8" />
-              Start Timer
-            </Button>
-          </div>
-        )}
-
-        {/* Host Control Buttons */}
-        <div className="mb-8 flex gap-4 justify-center">
-          {!showAnswer && timerStarted && (
-            <Button
-              onClick={handleReveal}
-              className="h-14 px-8 text-lg font-bold bg-accent hover:bg-accent/80 text-accent-foreground rounded-xl flex items-center gap-3"
-            >
-              <Eye className="w-6 h-6" />
-              Reveal Answer
-            </Button>
-          )}
-          {showAnswer && (
-            <Button
-              onClick={handleNextQuestion}
-              className="h-14 px-8 text-lg font-bold bg-primary hover:bg-primary/80 text-primary-foreground rounded-xl flex items-center gap-3"
-            >
-              <SkipForward className="w-6 h-6" />
-              Next Question
-            </Button>
-          )}
-        </div>
-
         {/* Question */}
-        <div className="text-center max-w-5xl">
-          <h2 className="font-display text-4xl md:text-6xl text-foreground leading-tight mb-12">
+        <div className="shrink-0 w-full max-w-5xl text-center flex flex-col gap-3">
+          <h2 className="font-display text-2xl md:text-4xl text-foreground leading-tight">
             {currentQuestion.question}
           </h2>
 
           {/* Options */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 max-w-4xl mx-auto w-full">
             {currentQuestion.options && typeof currentQuestion.options === 'object' ? (
               Object.entries(currentQuestion.options).map(([letter, text]) => {
                 if (!text) return null;
@@ -586,16 +549,16 @@ const TVDisplay = () => {
                   <div
                     key={letter}
                     className={cn(
-                      "p-6 rounded-2xl border-2 transition-all duration-300",
+                      "p-3 rounded-2xl border-2 transition-all duration-300",
                       showAnswer && isCorrect
                         ? "bg-correct/20 border-correct glow-green"
                         : "bg-card border-border/50"
                     )}
                   >
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-3">
                       <span
                         className={cn(
-                          "w-14 h-14 rounded-full flex items-center justify-center font-bold text-2xl",
+                          "w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shrink-0",
                           showAnswer && isCorrect
                             ? "bg-correct text-correct-foreground"
                             : "bg-primary/20 text-primary"
@@ -603,13 +566,13 @@ const TVDisplay = () => {
                       >
                         {letter}
                       </span>
-                      <span className="text-2xl font-medium text-foreground">{text}</span>
+                      <span className="text-lg font-medium text-foreground text-left">{text}</span>
                     </div>
                   </div>
                 );
               })
             ) : (
-              <div className="col-span-3 text-center text-muted-foreground p-6">
+              <div className="col-span-3 text-center text-muted-foreground p-4">
                 Options not available
               </div>
             )}
@@ -617,33 +580,32 @@ const TVDisplay = () => {
 
           {/* Music round hint */}
           {isMusicRound && (
-            <div className="mt-8 text-muted-foreground">
-              <p className="text-lg">Artist: <span className="font-bold text-foreground">{showAnswer ? currentQuestion.artist : '???'}</span></p>
-              <p className="text-lg">Year: <span className="font-bold text-foreground">{showAnswer ? currentQuestion.year : '????'}</span></p>
+            <div className="text-muted-foreground text-base">
+              <p>Artist: <span className="font-bold text-foreground">{showAnswer ? currentQuestion.artist : '???'}</span> · Year: <span className="font-bold text-foreground">{showAnswer ? currentQuestion.year : '????'}</span></p>
             </div>
           )}
         </div>
       </div>
 
       {/* Footer with mini leaderboard */}
-      <div className="bg-card/90 backdrop-blur-xl border-t border-border/50 p-4">
-        <div className="flex items-center justify-center gap-8 max-w-5xl mx-auto">
+      <div className="bg-card/90 backdrop-blur-xl border-t border-border/50 px-4 py-2 shrink-0">
+        <div className="flex items-center justify-center gap-4 max-w-6xl mx-auto overflow-hidden">
           {eligiblePlayers
             .sort((a, b) => b.score - a.score)
             .map((player) => {
             const avatar = getPredefinedAvatarForName(player.name) ?? player.avatar;
 
             return (
-              <div key={player.id} className="flex items-center gap-3">
+              <div key={player.id} className="flex items-center gap-2 shrink-0">
                 {avatar && isImageAvatar(avatar) ? (
-                  <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/30 shadow-md">
+                  <div className="w-7 h-7 rounded-full overflow-hidden border-2 border-primary/30 shadow-md">
                     <img src={avatar} alt={player.name} className="w-full h-full object-cover" />
                   </div>
                 ) : (
-                  <span className="text-2xl">{avatar || ''}</span>
+                  <span className="text-lg">{avatar || ''}</span>
                 )}
-                <span className="text-foreground font-semibold text-lg">{player.name}</span>
-                <span className="text-primary font-display font-bold text-2xl tabular-nums">
+                <span className="text-foreground font-semibold text-sm">{player.name}</span>
+                <span className="text-primary font-display font-bold text-lg tabular-nums">
                   {player.score}
                 </span>
               </div>
@@ -652,9 +614,38 @@ const TVDisplay = () => {
         </div>
       </div>
 
-      {/* Keyboard hint for host */}
-      <div className="fixed bottom-4 right-4 text-xs text-muted-foreground/50">
-        <kbd className="px-2 py-1 bg-muted rounded">Space</kbd> reveal | Use buttons above to control quiz
+      {/* Host controls — floating so they never push content off the screen */}
+      <div className="fixed bottom-24 right-4 z-50 flex flex-col items-stretch gap-2">
+        {!timerStarted && (
+          <Button
+            onClick={handleStartTimer}
+            className="h-12 px-6 text-base font-bold bg-primary hover:bg-primary/80 text-primary-foreground rounded-xl flex items-center gap-2"
+          >
+            <PlayCircle className="w-5 h-5" />
+            Start Timer
+          </Button>
+        )}
+        {!showAnswer && timerStarted && (
+          <Button
+            onClick={handleReveal}
+            className="h-12 px-6 text-base font-bold bg-accent hover:bg-accent/80 text-accent-foreground rounded-xl flex items-center gap-2"
+          >
+            <Eye className="w-5 h-5" />
+            Reveal Answer
+          </Button>
+        )}
+        {showAnswer && (
+          <Button
+            onClick={handleNextQuestion}
+            className="h-12 px-6 text-base font-bold bg-primary hover:bg-primary/80 text-primary-foreground rounded-xl flex items-center gap-2"
+          >
+            <SkipForward className="w-5 h-5" />
+            Next Question
+          </Button>
+        )}
+        <div className="text-right text-xs text-muted-foreground/50">
+          <kbd className="px-2 py-0.5 bg-muted rounded">Space</kbd> reveal
+        </div>
       </div>
 
       {/* Keyboard listener for revealing answer */}
