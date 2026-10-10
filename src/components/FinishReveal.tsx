@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { cn } from '@/lib/utils';
-import { getPredefinedAvatarForName } from '@/data/players';
+import { getPredefinedAvatarForName, isImageAvatar } from '@/data/players';
+import type React from 'react';
 
 interface P { id: string; name: string; score: number; avatar?: string | null }
 
-const isImg = (a?: string | null) => !!a && (a.startsWith('/') || a.startsWith('http') || a.startsWith('data:'));
+const isImg = (a?: string | null) => !!a && isImageAvatar(a);
 
 // Reveals the final standings one by one from last place up, then crowns the two finalists.
 export function FinishReveal({ players, onFinale }: { players: P[]; onFinale?: () => void }) {
