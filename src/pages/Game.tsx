@@ -17,7 +17,8 @@ import { BottomNav } from '@/components/BottomNav';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import confetti from 'canvas-confetti';
-import { supabase } from '@/integrations/supabase/client';
+import { sendPlayerHeartbeat } from '@/lib/quizApi';
+import { getPlayerToken } from '@/lib/quizSession';
 
 const Game = () => {
   const navigate = useNavigate();
@@ -49,10 +50,13 @@ const Game = () => {
     if (!currentPlayer) return;
 
     const updateLastSeen = async () => {
-      await supabase
-        .from('players')
-        .update({ last_seen_at: new Date().toISOString() })
-        .eq('name', currentPlayer);
+      const token = getPlayerToken(currentPlayer);
+      if (!token) return;
+      try {
+        await sendPlayerHeartbeat(token);
+      } catch (error) {
+        console.error('Error updating player activity:', error);
+      }
     };
 
     // Update immediately on mount

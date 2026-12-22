@@ -76,6 +76,22 @@ export type Database = {
         }
         Relationships: []
       }
+      host_credentials: {
+        Row: {
+          id: boolean
+          password_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          password_hash: string
+        }
+        Update: {
+          id?: boolean
+          password_hash?: string
+        }
+        Relationships: []
+      }
       players: {
         Row: {
           avatar: string | null
@@ -104,12 +120,97 @@ export type Database = {
         }
         Relationships: []
       }
+      quiz_sessions: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          is_host: boolean
+          player_name: string
+          token_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at: string
+          id?: string
+          is_host?: boolean
+          player_name: string
+          token_hash: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          is_host?: boolean
+          player_name?: string
+          token_hash?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_answer_count: { Args: { p_question_id: number }; Returns: number }
+      get_faceoff_answers: {
+        Args: { p_token?: string }
+        Returns: {
+          is_correct: boolean
+          player_name: string
+          question_id: number
+          selected_option: string
+        }[]
+      }
+      get_my_answers: {
+        Args: { p_token: string }
+        Returns: {
+          answered_at: string
+          id: string
+          is_correct: boolean
+          player_name: string
+          question_id: number
+          selected_option: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "answers"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      host_action: {
+        Args: {
+          p_action: string
+          p_current_index?: number
+          p_faceoff_index?: number
+          p_finalists?: string[]
+          p_token: string
+        }
+        Returns: undefined
+      }
+      host_login: { Args: { p_password: string }; Returns: string }
+      join_quiz: {
+        Args: { p_avatar: string; p_existing_token?: string; p_name: string }
+        Returns: string
+      }
+      player_heartbeat: { Args: { p_token: string }; Returns: undefined }
+      quiz_session_name: {
+        Args: { p_is_host?: boolean; p_token: string }
+        Returns: string
+      }
+      quiz_token_hash: { Args: { p_token: string }; Returns: string }
+      submit_quiz_answer: {
+        Args: {
+          p_is_correct: boolean
+          p_points: number
+          p_question_id: number
+          p_selected_option: string
+          p_token: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never

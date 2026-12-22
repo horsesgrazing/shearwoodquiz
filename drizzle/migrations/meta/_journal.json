@@ -22,6 +22,13 @@
       "when": 1791588483573,
       "tag": "0002_add_question_revealed",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797982659556,
+      "tag": "0003_secure_quiz_sessions_and_writes",
+      "breakpoints": true
     }
   ]
 }

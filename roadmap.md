@@ -8,5 +8,6 @@
 - Elton John also appears in the music round (real-name riddle) and the picture round mash-up — confirm those stay.
 
 ## Done
+- Selected open-access Security tab issue fixed: player and host sessions now protect all quiz writes; rescan clear and rolled-back access tests passed.
 - Each non-finalist gets a playful consolation fact during the TV standings reveal; all nine prizes and the finalist announcement verified without changing the live game.
 - Picture round photos supplied by Geoff and shown on the TV: young Judi Dench (Q26), young Helen Mirren (Q22), baby Neil (Q30, answer Neil).

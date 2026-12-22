@@ -1,56 +1,52 @@
 import { useCallback, useEffect, useState } from 'react';
-import { supabase } from '@/integrations/supabase/client';
 import { faceoffQuestions, allFaceoffQuestions, FACEOFF_ID_OFFSET } from '@/data/faceoff';
+import {
+  fetchFaceoffAnswers,
+  hostAction,
+  submitQuizAnswer,
+  type FaceoffAnswer,
+} from '@/lib/quizApi';
+import { getCurrentPlayerToken } from '@/lib/quizSession';
 
-export interface FaceoffAnswer {
-  player_name: string;
-  question_id: number;
-  selected_option: string;
-  is_correct: boolean;
-}
+export type { FaceoffAnswer } from '@/lib/quizApi';
 
 /** Live face-off answers + per-finalist tallies. Polls so every screen stays in sync. */
 export const useFaceoff = (finalists: string[], index = 0, revealed = false) => {
   const [answers, setAnswers] = useState<FaceoffAnswer[]>([]);
 
   const fetchAnswers = useCallback(async () => {
-    const { data } = await supabase
-      .from('answers')
-      .select('player_name, question_id, selected_option, is_correct')
-      .gt('question_id', FACEOFF_ID_OFFSET);
-    if (data) setAnswers(data as FaceoffAnswer[]);
+    try {
+      setAnswers(await fetchFaceoffAnswers(getCurrentPlayerToken() ?? undefined));
+    } catch (error) {
+      console.error('Error fetching face-off answers:', error);
+    }
   }, []);
 
   useEffect(() => {
     fetchAnswers();
-    const t = setInterval(fetchAnswers, 1500);
-    return () => clearInterval(t);
+    const timer = setInterval(fetchAnswers, 1500);
+    return () => clearInterval(timer);
   }, [fetchAnswers]);
 
-  // Only count questions whose answer has been revealed, so scores never spoil the reveal
   const lastCounted = FACEOFF_ID_OFFSET + index + (revealed ? 1 : 0);
   const scoreFor = (name: string) =>
-    answers.filter((a) => a.player_name === name && a.is_correct && a.question_id <= lastCounted).length;
+    answers.filter((answer) => answer.player_name === name && answer.is_correct && answer.question_id <= lastCounted).length;
 
   const answerFor = (name: string, questionId: number) =>
-    answers.find((a) => a.player_name === name && a.question_id === questionId);
+    answers.find((answer) => answer.player_name === name && answer.question_id === questionId);
 
   const submit = async (name: string, questionId: number, option: string) => {
-    const q = allFaceoffQuestions.find((x) => x.id === questionId);
-    if (!q || answerFor(name, questionId)) return false;
-    const is_correct = q.correctOption === option;
-    const { error } = await supabase.from('answers').insert({
-      player_name: name,
-      question_id: questionId,
-      selected_option: option,
-      is_correct,
-    });
-    if (error) throw error;
+    const question = allFaceoffQuestions.find((item) => item.id === questionId);
+    const token = getCurrentPlayerToken();
+    if (!question || !token || answerFor(name, questionId)) return false;
+
+    const isCorrect = question.correctOption === option;
+    await submitQuizAnswer(token, questionId, option, isCorrect, 0);
     await fetchAnswers();
-    return is_correct;
+    return isCorrect;
   };
 
-  const scores = finalists.map((n) => ({ name: n, score: scoreFor(n) }));
+  const scores = finalists.map((name) => ({ name, score: scoreFor(name) }));
   const [a, b] = scores;
   const winner = a && b ? (a.score > b.score ? a.name : b.score > a.score ? b.name : null) : null;
 
@@ -59,33 +55,16 @@ export const useFaceoff = (finalists: string[], index = 0, revealed = false) => 
 
 export const faceoffControls = {
   start: async (finalists: string[]) => {
-    await supabase.from('answers').delete().gt('question_id', FACEOFF_ID_OFFSET);
-    await supabase.from('game_state').update({
-      status: 'faceoff',
-      faceoff_players: finalists,
-      faceoff_index: 0,
-      faceoff_revealed: false,
-      updated_at: new Date().toISOString(),
-    }).eq('id', 1);
+    await hostAction('faceoff_start', { finalists });
   },
   goTo: async (index: number) => {
-    const i = Math.max(0, Math.min(index, allFaceoffQuestions.length - 1));
-    await supabase.from('game_state').update({
-      faceoff_index: i,
-      faceoff_revealed: false,
-      updated_at: new Date().toISOString(),
-    }).eq('id', 1);
+    const faceoffIndex = Math.max(0, Math.min(index, allFaceoffQuestions.length - 1));
+    await hostAction('faceoff_go_to', { faceoffIndex });
   },
   reveal: async () => {
-    await supabase.from('game_state').update({
-      faceoff_revealed: true,
-      updated_at: new Date().toISOString(),
-    }).eq('id', 1);
+    await hostAction('faceoff_reveal');
   },
   crown: async () => {
-    await supabase.from('game_state').update({
-      status: 'champion',
-      updated_at: new Date().toISOString(),
-    }).eq('id', 1);
+    await hostAction('crown');
   },
 };

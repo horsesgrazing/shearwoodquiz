@@ -57,17 +57,5 @@ export const useGameState = () => {
     setLoading(false);
   };
 
-  const updateGameState = async (updates: Partial<Omit<GameState, 'id'>>) => {
-    const { error } = await supabase
-      .from('game_state')
-      .update({ ...updates, updated_at: new Date().toISOString() })
-      .eq('id', 1);
-    
-    if (error) {
-      console.error('Error updating game state:', error);
-      throw error;
-    }
-  };
-
-  return { gameState, loading, updateGameState, refetch: fetchGameState };
+  return { gameState, loading, refetch: fetchGameState };
 };

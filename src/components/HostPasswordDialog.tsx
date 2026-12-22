@@ -10,34 +10,31 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
 
-const HOST_PASSWORD = 'caspian';
-
 interface HostPasswordDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onSuccess: () => void;
+  onSuccess: (password: string) => Promise<void>;
 }
 
 export const HostPasswordDialog = ({ open, onOpenChange, onSuccess }: HostPasswordDialogProps) => {
   const [password, setPassword] = useState('');
   const [isChecking, setIsChecking] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsChecking(true);
-    
-    setTimeout(() => {
-      if (password.toLowerCase() === HOST_PASSWORD.toLowerCase()) {
-        toast.success('Welcome, Quizmaster!');
-        onSuccess();
-        onOpenChange(false);
-        setPassword('');
-      } else {
-        toast.error('Incorrect password');
-        setPassword('');
-      }
+
+    try {
+      await onSuccess(password);
+      toast.success('Welcome, Quizmaster!');
+      onOpenChange(false);
+      setPassword('');
+    } catch {
+      toast.error('Incorrect password');
+      setPassword('');
+    } finally {
       setIsChecking(false);
-    }, 500);
+    }
   };
 
   return (

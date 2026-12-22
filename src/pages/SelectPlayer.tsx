@@ -24,27 +24,27 @@ const SelectPlayer = () => {
       return;
     }
     
-    await proceedWithLogin(name, avatar, false);
-  };
-
-  const proceedWithLogin = async (name: string, avatar: string, isHostUser: boolean) => {
     try {
-      await joinGame(name, avatar);
-      setCurrentPlayer(name, avatar);
-      
-      if (isHostUser) {
-        navigate('/host');
-      } else {
-        navigate('/game');
-      }
-    } catch (error) {
+      await proceedWithLogin(name, avatar, false);
+    } catch {
       toast.error('Failed to join game. Please try again.');
     }
   };
 
-  const handleHostPasswordSuccess = () => {
+  const proceedWithLogin = async (name: string, avatar: string, isHostUser: boolean, hostPassword?: string) => {
+    await joinGame(name, avatar, hostPassword);
+    setCurrentPlayer(name, avatar);
+
+    if (isHostUser) {
+      navigate('/host');
+    } else {
+      navigate('/game');
+    }
+  };
+
+  const handleHostPasswordSuccess = async (password: string) => {
     if (pendingHostSelection) {
-      proceedWithLogin(pendingHostSelection.name, pendingHostSelection.avatar, true);
+      await proceedWithLogin(pendingHostSelection.name, pendingHostSelection.avatar, true, password);
       setPendingHostSelection(null);
     }
   };

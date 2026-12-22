@@ -1,1 +1,2 @@
 - Championship face-off lives in game_state (status 'faceoff'/'champion', faceoff_players, faceoff_index, faceoff_revealed) and reuses the answers table with question ids > 1000 — keeps it separate from main-quiz scores without new tables.
+- Quiz mutations use token-checking RPCs through src/lib/quizApi.ts; anon/authenticated roles have no direct table writes, so player and host ownership stays enforced in the database.

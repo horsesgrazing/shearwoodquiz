@@ -1,18 +1,17 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/integrations/supabase/client';
 import { questions } from '@/data/questions';
-
-interface Answer {
-  id: string;
-  player_name: string;
-  question_id: number;
-  selected_option: string;
-  is_correct: boolean;
-  answered_at: string;
-}
+import { getPredefinedAvatarForName, isHost } from '@/data/players';
+import {
+  fetchOwnAnswers,
+  joinQuiz,
+  loginHost,
+  submitQuizAnswer,
+  type QuizAnswer,
+} from '@/lib/quizApi';
+import { getPlayerToken, setHostToken, setPlayerToken } from '@/lib/quizSession';
 
 export const usePlayer = (playerName: string | null) => {
-  const [answers, setAnswers] = useState<Answer[]>([]);
+  const [answers, setAnswers] = useState<QuizAnswer[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -21,164 +20,103 @@ export const usePlayer = (playerName: string | null) => {
     }
   }, [playerName]);
 
+  const ensurePlayerSession = async (): Promise<string> => {
+    if (!playerName || isHost(playerName)) throw new Error('No player selected.');
+    const existingToken = getPlayerToken(playerName);
+    if (existingToken) return existingToken;
+
+    const token = await joinQuiz(playerName, getPredefinedAvatarForName(playerName) ?? '');
+    setPlayerToken(playerName, token);
+    return token;
+  };
+
   const fetchAnswers = async () => {
-    if (!playerName) return;
-    
-    const { data, error } = await supabase
-      .from('answers')
-      .select('*')
-      .eq('player_name', playerName);
-    
-    if (error) {
-      console.error('Error fetching answers:', error);
-    } else {
-      setAnswers(data as Answer[]);
+    if (!playerName || isHost(playerName)) {
+      setLoading(false);
+      return;
     }
-    setLoading(false);
+
+    try {
+      const token = await ensurePlayerSession();
+      setAnswers(await fetchOwnAnswers(token));
+    } catch (error) {
+      console.error('Error fetching answers:', error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const hasAnsweredQuestion = (questionId: number): boolean => {
-    return answers.some(a => a.question_id === questionId);
+    return answers.some((answer) => answer.question_id === questionId);
   };
 
-  const getAnswer = (questionId: number): Answer | undefined => {
-    return answers.find(a => a.question_id === questionId);
+  const getAnswer = (questionId: number): QuizAnswer | undefined => {
+    return answers.find((answer) => answer.question_id === questionId);
   };
 
   const submitAnswer = async (questionId: number, selectedOption: string, questionIndex?: number): Promise<boolean> => {
     if (!playerName) return false;
-    
-    const question = questions.find(q => q.id === questionId);
+
+    const question = questions.find((item) => item.id === questionId);
     if (!question) return false;
 
     const isCorrect = selectedOption === question.correctOption;
+    const isDoublePoints = questionIndex !== undefined && (questionIndex + 1) % 10 === 0;
+    const points = isCorrect ? (question.points ?? 1) * (isDoublePoints ? 2 : 1) : 0;
+    const token = await ensurePlayerSession();
 
-    // Insert answer
-    const { error: answerError } = await supabase
-      .from('answers')
-      .insert({
-        player_name: playerName,
-        question_id: questionId,
-        selected_option: selectedOption,
-        is_correct: isCorrect
-      });
-
-    if (answerError) {
-      console.error('Error submitting answer:', answerError);
-      throw answerError;
-    }
-
-    // Update player score if correct
-    // Double points for every 10th question (index 9, 19, 29, etc.)
-    if (isCorrect) {
-      const isDoublePoints = questionIndex !== undefined && (questionIndex + 1) % 10 === 0;
-      const basePoints = questions.find(q => q.id === questionId)?.points ?? 1;
-      const pointsToAdd = basePoints * (isDoublePoints ? 2 : 1);
-      
-      const { data: player } = await supabase
-        .from('players')
-        .select('score')
-        .eq('name', playerName)
-        .single();
-      
-      if (player) {
-        await supabase
-          .from('players')
-          .update({ score: (player.score || 0) + pointsToAdd })
-          .eq('name', playerName);
-      }
-    }
-
-    // Refresh answers
+    await submitQuizAnswer(token, questionId, selectedOption, isCorrect, points);
     await fetchAnswers();
     return isCorrect;
   };
 
-  const submitMusicAnswer = async (questionId: number, artistGuess: string, yearGuess: number, questionIndex?: number): Promise<number> => {
+  const submitMusicAnswer = async (
+    questionId: number,
+    artistGuess: string,
+    yearGuess: number,
+    questionIndex?: number,
+  ): Promise<number> => {
     if (!playerName) return 0;
-    
-    const question = questions.find(q => q.id === questionId);
+
+    const question = questions.find((item) => item.id === questionId);
     if (!question || question.type !== 'music') return 0;
 
-    // Check if artist is correct (case insensitive)
     const artistCorrect = artistGuess.toLowerCase().trim() === question.artist?.toLowerCase().trim();
-    
-    // Check if year is correct (±1 tolerance)
     const yearCorrect = question.year !== undefined && Math.abs(yearGuess - question.year) <= 1;
-
     let points = (artistCorrect ? 1 : 0) + (yearCorrect ? 1 : 0);
     const isCorrect = points > 0;
 
-    // Double points for every 10th question
-    const isDoublePoints = questionIndex !== undefined && (questionIndex + 1) % 10 === 0;
-    if (isDoublePoints && points > 0) {
-      points = points * 2;
+    if (questionIndex !== undefined && (questionIndex + 1) % 10 === 0 && points > 0) {
+      points *= 2;
     }
 
-    // Store as combined string for retrieval
-    const combinedAnswer = `${artistGuess}|${yearGuess}`;
-
-    // Insert answer
-    const { error: answerError } = await supabase
-      .from('answers')
-      .insert({
-        player_name: playerName,
-        question_id: questionId,
-        selected_option: combinedAnswer,
-        is_correct: isCorrect
-      });
-
-    if (answerError) {
-      console.error('Error submitting answer:', answerError);
-      throw answerError;
-    }
-
-    // Update player score
-    if (points > 0) {
-      const { data: player } = await supabase
-        .from('players')
-        .select('score')
-        .eq('name', playerName)
-        .single();
-      
-      if (player) {
-        await supabase
-          .from('players')
-          .update({ score: (player.score || 0) + points })
-          .eq('name', playerName);
-      }
-    }
-
-    // Refresh answers
+    const token = await ensurePlayerSession();
+    await submitQuizAnswer(token, questionId, `${artistGuess}|${yearGuess}`, isCorrect, points);
     await fetchAnswers();
     return points;
   };
 
-  const joinGame = async (name: string, avatar: string) => {
-    const { error } = await supabase
-      .from('players')
-      .upsert({
-        name,
-        avatar,
-        last_seen_at: new Date().toISOString()
-      }, { 
-        onConflict: 'name'
-      });
-
-    if (error) {
-      console.error('Error joining game:', error);
-      throw error;
+  const joinGame = async (name: string, avatar: string, hostPassword?: string) => {
+    if (isHost(name)) {
+      if (!hostPassword) throw new Error('Enter the host password.');
+      const hostToken = await loginHost(hostPassword);
+      setHostToken(hostToken);
+      await joinQuiz(name, avatar, hostToken);
+      return;
     }
+
+    const token = await joinQuiz(name, avatar, getPlayerToken(name) ?? undefined);
+    setPlayerToken(name, token);
   };
 
-  return { 
-    answers, 
-    loading, 
-    hasAnsweredQuestion, 
-    getAnswer, 
+  return {
+    answers,
+    loading,
+    hasAnsweredQuestion,
+    getAnswer,
     submitAnswer,
     submitMusicAnswer,
     joinGame,
-    refetch: fetchAnswers 
+    refetch: fetchAnswers,
   };
 };
