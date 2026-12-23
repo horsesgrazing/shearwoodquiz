@@ -61,8 +61,7 @@ export const usePlayer = (playerName: string | null) => {
     if (!question) return false;
 
     const isCorrect = selectedOption === question.correctOption;
-    const isDoublePoints = questionIndex !== undefined && (questionIndex + 1) % 10 === 0;
-    const points = isCorrect ? (question.points ?? 1) * (isDoublePoints ? 2 : 1) : 0;
+    const points = isCorrect ? 1 : 0;
     const token = await ensurePlayerSession();
 
     await submitQuizAnswer(token, questionId, selectedOption, isCorrect, points);

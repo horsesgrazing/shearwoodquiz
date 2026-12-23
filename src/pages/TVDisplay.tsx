@@ -362,11 +362,6 @@ const TVDisplay = () => {
             <div className="bg-primary text-primary-foreground font-sans uppercase tracking-[0.25em] text-xs font-bold px-4 py-1.5 rounded-full">
               2x POINTS </div>
           )}
-          {(currentQuestion.points ?? 1) > 1 && (
-            <div className="bg-accent text-accent-foreground font-sans uppercase tracking-[0.25em] text-xs font-bold px-4 py-1.5 rounded-full border-2 border-foreground">
-              {currentQuestion.points} POINTS</div>
-          )}
-
           {/* Timer */}
           <div className={cn(
             "flex items-center gap-2 px-5 py-1.5 rounded-full font-display text-2xl font-bold transition-all",

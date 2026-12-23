@@ -6,7 +6,7 @@ import eltonPuppet from '@/assets/quiz/puppets/elton.png.asset.json';
 
 export interface Question {
   id: number;
-  roundId: string;
+  roundId?: string;
   round: string;
   question: string;
   options: { A: string; B: string; C: string; D?: string };

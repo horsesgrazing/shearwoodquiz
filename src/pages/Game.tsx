@@ -326,10 +326,6 @@ const Game = () => {
               <span className="text-xs font-bold text-primary-foreground uppercase tracking-[0.2em] bg-primary px-3 py-1 rounded-full">
                 2x POINTS </span>
             )}
-            {(currentQuestion.points ?? 1) > 1 && (
-              <span className="text-xs font-bold text-accent-foreground uppercase tracking-[0.2em] bg-accent px-3 py-1 rounded-full">
-                {currentQuestion.points} PTS </span>
-            )}
             <span className="text-xs text-muted-foreground font-medium">
               Q{gameState.current_question_index + 1}/{mainQuestions.length}
             </span>
