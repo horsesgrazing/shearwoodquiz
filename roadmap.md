@@ -1,11 +1,12 @@
 # Roadmap
 
+## In progress
+- Replace the old set with the uploaded seven-round, 70-question quiz; one point per main answer and no old questions carried over.
+- Add the unscored Ray and Marie bonus, alternating Five to Win finale, and numerical closest-answer knockout.
+- Wire in Taylor.png, becks.png, gordon.png, snoop.png and elton.png once available; six other puppet pictures are still needed.
+
 ## Waiting on Geoff
-- Tie-Breaker bonus questions (ids 61-62): still the old Easter ones, need replacement content.
-- Sudden death: now multiple choice with three spaced options; Geoff may want a true typed-in closest answer.
-- Face-off turn order: both finalists answer every question; Geoff originally said "in turns" — confirm which he wants.
-- Grand final questions are Geoff's five (Ottawa, Ian McKellen, largest US state, Dire Straits, Roger Bannister) plus sudden death — ask him to check them before the party.
-- Elton John also appears in the music round (real-name riddle) and the picture round mash-up — confirm those stay.
+- Puppet pictures for Adele, Lewis Hamilton, Claudia Winkleman, Cillian Murphy, Mike Tyson, and the Ray and Marie bonus.
 
 ## Done
 - Selected open-access Security tab issue fixed: player and host sessions now protect all quiz writes; rescan clear and rolled-back access tests passed.

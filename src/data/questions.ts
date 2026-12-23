@@ -1,578 +1,1065 @@
+import taylorPuppet from '@/assets/quiz/puppets/taylor.png.asset.json';
+import becksPuppet from '@/assets/quiz/puppets/becks.png.asset.json';
+import gordonPuppet from '@/assets/quiz/puppets/gordon.png.asset.json';
+import snoopPuppet from '@/assets/quiz/puppets/snoop.png.asset.json';
+import eltonPuppet from '@/assets/quiz/puppets/elton.png.asset.json';
+
 export interface Question {
   id: number;
+  roundId: string;
   round: string;
   question: string;
-  options: {
-    A: string;
-    B: string;
-    C: string;
-    D?: string;
-  };
+  options: { A: string; B: string; C: string; D?: string };
   correctOption: 'A' | 'B' | 'C' | 'D';
   type: 'multiple-choice' | 'music';
-  /** Points for a correct answer (default 1). Doubled on every 10th question. */
-  points?: number;
-  /** Optional per-question timer override in seconds */
+  /** Optional quoted clue, used by Guess the Lyric. */
+  clue?: string;
+  /** Artist shown only after the host reveals a lyric answer. */
+  artist?: string;
   timerSeconds?: number;
-  /** What the quizmaster plays on the TV for audio rounds */
   clip?: string;
-  /** Optional audio file URL for the clip */
   audio?: string;
   image?: string;
-  artist?: string;
   year?: number;
+  /** Bonus questions never change the main 70-point score. */
+  unscored?: boolean;
 }
 
+export const quizRounds = [
+  { id: 'geography', name: 'Geography' },
+  { id: 'history', name: 'History' },
+  { id: 'general-knowledge', name: 'General Knowledge' },
+  { id: 'merseyside-football', name: 'Merseyside Football' },
+  { id: 'food-and-drink', name: 'Food and Drink' },
+  { id: 'its-a-puppet', name: "It's a Puppet" },
+  { id: 'guess-the-lyric', name: 'Guess the Lyric' },
+] as const;
+
+export const MAIN_QUESTION_COUNT = 70;
+
 export const questions: Question[] = [
-  // ROUND 1: Eight Decades of Ray (10 questions)
   {
-    id: 1,
-    round: "Eight Decades of Ray",
-    question: "Ray was born in the 1940s. Which famous British wartime Prime Minister was still in office at the end of the Second World War in 1945?",
-    options: { A: "Neville Chamberlain", B: "Winston Churchill", C: "Clement Attlee" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 1,
+    "roundId": "geography",
+    "round": "Geography",
+    "question": "Bratislava is the capital of which country?",
+    "options": {
+      "A": "Slovenia",
+      "B": "Slovakia",
+      "C": "Croatia",
+      "D": "Serbia"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 2,
-    round: "Eight Decades of Ray",
-    question: "Which British monarch came to the throne in 1952?",
-    options: { A: "Queen Elizabeth II", B: "King George VI", C: "Queen Victoria" },
-    correctOption: "A",
-    type: "multiple-choice"
+    "id": 2,
+    "roundId": "geography",
+    "round": "Geography",
+    "question": "Which strait separates Spain from Morocco?",
+    "options": {
+      "A": "Strait of Gibraltar",
+      "B": "Bosporus Strait",
+      "C": "Strait of Messina",
+      "D": "Kerch Strait"
+    },
+    "correctOption": "A",
+    "type": "multiple-choice"
   },
   {
-    id: 3,
-    round: "Eight Decades of Ray",
-    question: "Which Liverpool band released \"Love Me Do\" in 1962?",
-    options: { A: "The Rolling Stones", B: "The Searchers", C: "The Beatles" },
-    correctOption: "C",
-    type: "multiple-choice"
+    "id": 3,
+    "roundId": "geography",
+    "round": "Geography",
+    "question": "Which is the largest lake in Africa by surface area?",
+    "options": {
+      "A": "Lake Tanganyika",
+      "B": "Lake Malawi",
+      "C": "Lake Victoria",
+      "D": "Lake Chad"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice"
   },
   {
-    id: 4,
-    round: "Eight Decades of Ray",
-    question: "England won the FIFA World Cup in 1966. Which country did they beat in the final?",
-    options: { A: "Brazil", B: "West Germany", C: "Argentina" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 4,
+    "roundId": "geography",
+    "round": "Geography",
+    "question": "Which country has the longest coastline in the world?",
+    "options": {
+      "A": "Australia",
+      "B": "Indonesia",
+      "C": "Russia",
+      "D": "Canada"
+    },
+    "correctOption": "D",
+    "type": "multiple-choice"
   },
   {
-    id: 5,
-    round: "Eight Decades of Ray",
-    question: "Which film character, first played by Sean Connery in 1962, has the code number 007?",
-    options: { A: "James Bond", B: "Harry Palmer", C: "Austin Powers" },
-    correctOption: "A",
-    type: "multiple-choice"
+    "id": 5,
+    "roundId": "geography",
+    "round": "Geography",
+    "question": "Which of these is one of only two doubly landlocked countries in the world?",
+    "options": {
+      "A": "Mongolia",
+      "B": "Uzbekistan",
+      "C": "Nepal",
+      "D": "Bolivia"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 6,
-    round: "Eight Decades of Ray",
-    question: "Which Swedish group won the Eurovision Song Contest in 1974 with \"Waterloo\"?",
-    options: { A: "Boney M", B: "Ace of Base", C: "ABBA" },
-    correctOption: "C",
-    type: "multiple-choice"
+    "id": 6,
+    "roundId": "geography",
+    "round": "Geography",
+    "question": "Which country has territory in all four hemispheres?",
+    "options": {
+      "A": "Indonesia",
+      "B": "Brazil",
+      "C": "Kiribati",
+      "D": "Ecuador"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice"
   },
   {
-    id: 7,
-    round: "Eight Decades of Ray",
-    question: "In 1981, Prince Charles married which woman at St Paul's Cathedral?",
-    options: { A: "Camilla Parker Bowles", B: "Lady Diana Spencer", C: "Sarah Ferguson" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 7,
+    "roundId": "geography",
+    "round": "Geography",
+    "question": "Which of these national capitals is the furthest south?",
+    "options": {
+      "A": "Canberra",
+      "B": "Buenos Aires",
+      "C": "Wellington",
+      "D": "Cape Town"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice"
   },
   {
-    id: 8,
-    round: "Eight Decades of Ray",
-    question: "Which British band released \"Wonderwall\" in 1995?",
-    options: { A: "Blur", B: "Pulp", C: "Oasis" },
-    correctOption: "C",
-    type: "multiple-choice"
+    "id": 8,
+    "roundId": "geography",
+    "round": "Geography",
+    "question": "Which country has more ancient pyramids than any other country in the world?",
+    "options": {
+      "A": "Egypt",
+      "B": "Mexico",
+      "C": "Sudan",
+      "D": "Peru"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice"
   },
   {
-    id: 9,
-    round: "Eight Decades of Ray",
-    question: "Which company launched the first iPhone in 2007?",
-    options: { A: "Apple", B: "Nokia", C: "Samsung" },
-    correctOption: "A",
-    type: "multiple-choice"
+    "id": 9,
+    "roundId": "geography",
+    "round": "Geography",
+    "question": "Which river flows through four national capital cities, more than any other river?",
+    "options": {
+      "A": "Rhine",
+      "B": "Danube",
+      "C": "Volga",
+      "D": "Dnieper"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 10,
-    round: "Eight Decades of Ray",
-    question: "Which city hosted the 2012 Summer Olympic Games?",
-    options: { A: "Beijing", B: "Rio de Janeiro", C: "London" },
-    correctOption: "C",
-    type: "multiple-choice"
-  },
-
-  // ROUND 2: Across the Decades (10 questions — album covers, who am I, lyrics, Liverpool music)
-  {
-    id: 11,
-    round: "Across the Decades",
-    question: "Take a look at the TV. Name the album.",
-    image: "/quiz/abbey-road.png",
-    options: { A: "Rubber Soul", B: "Abbey Road", C: "Revolver" },
-    correctOption: "B",
-    timerSeconds: 20,
-    type: "multiple-choice"
+    "id": 10,
+    "roundId": "geography",
+    "round": "Geography",
+    "question": "The world's shortest international land border, measuring roughly 150 metres, lies between which two countries?",
+    "options": {
+      "A": "Spain and Morocco",
+      "B": "Botswana and Zambia",
+      "C": "Italy and Vatican City",
+      "D": "Belgium and the Netherlands"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 12,
-    round: "Across the Decades",
-    question: "Take a look at the TV. Which band released this album?",
-    image: "/quiz/dark-side-moon.png",
-    options: { A: "Pink Floyd", B: "Led Zeppelin", C: "Genesis" },
-    correctOption: "A",
-    timerSeconds: 20,
-    type: "multiple-choice"
+    "id": 11,
+    "roundId": "history",
+    "round": "History",
+    "question": "Which monarch was on the English throne during the Great Fire of London in 1666?",
+    "options": {
+      "A": "Charles I",
+      "B": "Charles II",
+      "C": "James II",
+      "D": "William III"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 13,
-    round: "Across the Decades",
-    question: "Who am I? I was born Farrokh Bulsara, fronted one of Britain's biggest bands and performed at Live Aid in 1985.",
-    options: { A: "Elton John", B: "David Bowie", C: "Freddie Mercury" },
-    correctOption: "C",
-    timerSeconds: 20,
-    type: "multiple-choice"
+    "id": 12,
+    "roundId": "history",
+    "round": "History",
+    "question": "Who became the first woman to fly solo across the Atlantic Ocean?",
+    "options": {
+      "A": "Bessie Coleman",
+      "B": "Amelia Earhart",
+      "C": "Amy Johnson",
+      "D": "Valentina Tereshkova"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 14,
-    round: "Across the Decades",
-    question: "Who am I? My real name is Reginald Kenneth Dwight. I have sold hundreds of millions of records and was born in Middlesex in 1947.",
-    options: { A: "Rod Stewart", B: "Elton John", C: "Barry Manilow" },
-    correctOption: "B",
-    timerSeconds: 20,
-    type: "multiple-choice"
+    "id": 13,
+    "roundId": "history",
+    "round": "History",
+    "question": "In which year was the Magna Carta first sealed?",
+    "options": {
+      "A": "1066",
+      "B": "1215",
+      "C": "1314",
+      "D": "1415"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 15,
-    round: "Across the Decades",
-    question: "Finish the lyric — The Beatles: \"Well, she was just seventeen…\"",
-    options: { A: "\"You know what I mean.\"", B: "\"And I love her so.\"", C: "\"She's the girl for me.\"" },
-    correctOption: "A",
-    timerSeconds: 20,
-    type: "multiple-choice"
+    "id": 14,
+    "roundId": "history",
+    "round": "History",
+    "question": "Which Roman city was uncovered centuries after being buried by the eruption of Mount Vesuvius?",
+    "options": {
+      "A": "Pompeii",
+      "B": "Carthage",
+      "C": "Sparta",
+      "D": "Troy"
+    },
+    "correctOption": "A",
+    "type": "multiple-choice"
   },
   {
-    id: 16,
-    round: "Across the Decades",
-    question: "Finish the lyric — Oasis: \"Today is gonna be the day…\"",
-    options: { A: "\"Backbeat, the word is on the street.\"", B: "\"I don't believe that anybody feels the way I do.\"", C: "\"That they're gonna throw it back to you.\"" },
-    correctOption: "C",
-    timerSeconds: 20,
-    type: "multiple-choice"
+    "id": 15,
+    "roundId": "history",
+    "round": "History",
+    "question": "Which country gave the Statue of Liberty to the United States?",
+    "options": {
+      "A": "Britain",
+      "B": "Italy",
+      "C": "France",
+      "D": "Spain"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice"
   },
   {
-    id: 17,
-    round: "Across the Decades",
-    question: "Which Liverpool band had huge 1980s hits with \"Relax\" and \"Two Tribes\"?",
-    options: { A: "Dead or Alive", B: "Frankie Goes to Hollywood", C: "Bronski Beat" },
-    correctOption: "B",
-    timerSeconds: 20,
-    type: "multiple-choice"
+    "id": 16,
+    "roundId": "history",
+    "round": "History",
+    "question": "Which British prime minister announced that Britain was at war with Germany in September 1939?",
+    "options": {
+      "A": "Winston Churchill",
+      "B": "Clement Attlee",
+      "C": "Neville Chamberlain",
+      "D": "Stanley Baldwin"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice"
   },
   {
-    id: 18,
-    round: "Across the Decades",
-    question: "Which Liverpool-born singer had hits including \"Anyone Who Had a Heart\" and later became the presenter of Blind Date?",
-    options: { A: "Cilla Black", B: "Lulu", C: "Dusty Springfield" },
-    correctOption: "A",
-    timerSeconds: 20,
-    type: "multiple-choice"
+    "id": 17,
+    "roundId": "history",
+    "round": "History",
+    "question": "Which treaty helped end the War of the Spanish Succession in 1713?",
+    "options": {
+      "A": "Treaty of Utrecht",
+      "B": "Treaty of Tordesillas",
+      "C": "Treaty of Westphalia",
+      "D": "Treaty of Paris"
+    },
+    "correctOption": "A",
+    "type": "multiple-choice"
   },
   {
-    id: 19,
-    round: "Across the Decades",
-    question: "Which Swedish group became international stars after winning Eurovision in 1974 with \"Waterloo\"?",
-    options: { A: "Roxette", B: "Ace of Base", C: "ABBA" },
-    correctOption: "C",
-    timerSeconds: 20,
-    type: "multiple-choice"
+    "id": 18,
+    "roundId": "history",
+    "round": "History",
+    "question": "Mansa Musa, believed to have been one of the wealthiest people in history, ruled which empire?",
+    "options": {
+      "A": "Mali Empire",
+      "B": "Ottoman Empire",
+      "C": "Roman Empire",
+      "D": "Mughal Empire"
+    },
+    "correctOption": "A",
+    "type": "multiple-choice"
   },
   {
-    id: 20,
-    round: "Across the Decades",
-    question: "The hard one: which was the first Beatles single to reach Number One on the UK singles chart?",
-    options: { A: "\"Please Please Me\"", B: "\"From Me to You\"", C: "\"She Loves You\"" },
-    correctOption: "B",
-    timerSeconds: 20,
-    type: "multiple-choice"
-  },
-
-  // ROUND 3: Who's That? Hard Mode (10 questions — photo round)
-  {
-    id: 21,
-    round: "Who's That? Hard Mode",
-    question: "Which music icon is this?",
-    image: "/quiz/question-21.jpg",
-    options: { A: "Freddie Mercury", B: "Elvis Presley", C: "Frank Sinatra" },
-    correctOption: "A",
-    type: "multiple-choice"
+    "id": 19,
+    "roundId": "history",
+    "round": "History",
+    "question": "Which language appeared on the Rosetta Stone alongside the two ancient Egyptian scripts?",
+    "options": {
+      "A": "Latin",
+      "B": "Ancient Greek",
+      "C": "Hebrew",
+      "D": "Persian"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 22,
-    round: "Who's That? Hard Mode",
-    question: "Who is this?",
-    image: "/quiz/question-22.jpg",
-    options: { A: "Maggie Smith", B: "Vanessa Redgrave", C: "Helen Mirren" },
-    correctOption: "C",
-    type: "multiple-choice"
+    "id": 20,
+    "roundId": "history",
+    "round": "History",
+    "question": "Which English monarch is remembered as the \"Nine Days' Queen\"?",
+    "options": {
+      "A": "Mary I",
+      "B": "Anne",
+      "C": "Lady Jane Grey",
+      "D": "Elizabeth I"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice"
   },
   {
-    id: 23,
-    round: "Who's That? Hard Mode",
-    question: "Who do these belong to?",
-    image: "/quiz/question-23.jpg",
-    options: { A: "Paul McCartney", B: "John Lennon", C: "George Harrison" },
-    correctOption: "A",
-    type: "multiple-choice"
+    "id": 21,
+    "roundId": "general-knowledge",
+    "round": "General Knowledge",
+    "question": "How many hearts does an octopus have?",
+    "options": {
+      "A": "One",
+      "B": "Two",
+      "C": "Three",
+      "D": "Four"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice"
   },
   {
-    id: 24,
-    round: "Who's That? Hard Mode",
-    question: "Which singer is this?",
-    image: "/quiz/question-24.jpg",
-    options: { A: "Rod Stewart", B: "Mick Jagger", C: "David Bowie" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 22,
+    "roundId": "general-knowledge",
+    "round": "General Knowledge",
+    "question": "How many spots are there in total on a standard pair of six-sided dice?",
+    "options": {
+      "A": "36",
+      "B": "42",
+      "C": "48",
+      "D": "54"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 25,
-    round: "Who's That? Hard Mode",
-    question: "Who is this?",
-    image: "/quiz/question-25.jpg",
-    options: { A: "Sean Connery", B: "Roger Moore", C: "Michael Caine" },
-    correctOption: "C",
-    type: "multiple-choice"
+    "id": 23,
+    "roundId": "general-knowledge",
+    "round": "General Knowledge",
+    "question": "Which element has the chemical symbol W?",
+    "options": {
+      "A": "Zinc",
+      "B": "Tin",
+      "C": "Titanium",
+      "D": "Tungsten"
+    },
+    "correctOption": "D",
+    "type": "multiple-choice"
   },
   {
-    id: 26,
-    round: "Who's That? Hard Mode",
-    question: "Which famous British actor is this?",
-    image: "/quiz/question-26.jpg",
-    options: { A: "Judi Dench", B: "Julie Andrews", C: "Angela Lansbury" },
-    correctOption: "A",
-    type: "multiple-choice"
+    "id": 24,
+    "roundId": "general-knowledge",
+    "round": "General Knowledge",
+    "question": "Which planet has the shortest day in our solar system?",
+    "options": {
+      "A": "Jupiter",
+      "B": "Mercury",
+      "C": "Mars",
+      "D": "Saturn"
+    },
+    "correctOption": "A",
+    "type": "multiple-choice"
   },
   {
-    id: 27,
-    round: "Who's That? Hard Mode",
-    question: "Name both people.",
-    image: "/quiz/question-27.jpg",
-    options: { A: "David Bowie and Elton John", B: "David Bowie and Rod Stewart", C: "Elton John and Freddie Mercury" },
-    correctOption: "A",
-    points: 2,
-    type: "multiple-choice"
+    "id": 25,
+    "roundId": "general-knowledge",
+    "round": "General Knowledge",
+    "question": "Who painted *The Persistence of Memory*, famous for its melting clocks?",
+    "options": {
+      "A": "Pablo Picasso",
+      "B": "Rene Magritte",
+      "C": "Salvador Dali",
+      "D": "Vincent van Gogh"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice"
   },
   {
-    id: 28,
-    round: "Who's That? Hard Mode",
-    question: "Which sporting legend is this?",
-    image: "/quiz/question-28.jpg",
-    options: { A: "Mike Tyson", B: "Muhammad Ali", C: "Joe Frazier" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 26,
+    "roundId": "general-knowledge",
+    "round": "General Knowledge",
+    "question": "Which novel begins with the words \"Call me Ishmael\"?",
+    "options": {
+      "A": "Treasure Island",
+      "B": "Moby-Dick",
+      "C": "The Old Man and the Sea",
+      "D": "Robinson Crusoe"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 29,
-    round: "Who's That? Hard Mode",
-    question: "Which Liverpool legend is this?",
-    image: "/quiz/question-29.jpg",
-    options: { A: "Kevin Keegan", B: "Ian Rush", C: "Kenny Dalglish" },
-    correctOption: "C",
-    type: "multiple-choice"
+    "id": 27,
+    "roundId": "general-knowledge",
+    "round": "General Knowledge",
+    "question": "Which letter does not appear in the name of any US state?",
+    "options": {
+      "A": "X",
+      "B": "Z",
+      "C": "J",
+      "D": "Q"
+    },
+    "correctOption": "D",
+    "type": "multiple-choice"
   },
   {
-    id: 30,
-    round: "Who's That? Hard Mode",
-    question: "Baby photo! Which member of the family is this?",
-    image: "/quiz/question-30.jpg",
-    options: { A: "Ray", B: "Neil", C: "Ray Jr" },
-    correctOption: "B",
-    points: 2,
-    type: "multiple-choice"
-  },
-
-  // ROUND 4: Liverpool FC, Proper Reds Only (10 questions)
-  {
-    id: 31,
-    round: "Liverpool FC, Proper Reds Only",
-    question: "Which club did Liverpool beat in their first European Cup final in 1977?",
-    options: { A: "Bayern Munich", B: "Borussia Mönchengladbach", C: "Borussia Dortmund" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 28,
+    "roundId": "general-knowledge",
+    "round": "General Knowledge",
+    "question": "Malvolio is a character in which Shakespeare play?",
+    "options": {
+      "A": "Twelfth Night",
+      "B": "The Tempest",
+      "C": "Much Ado About Nothing",
+      "D": "A Midsummer Night's Dream"
+    },
+    "correctOption": "A",
+    "type": "multiple-choice"
   },
   {
-    id: 32,
-    round: "Liverpool FC, Proper Reds Only",
-    question: "Who scored Liverpool's first-ever goal in a European Cup final?",
-    options: { A: "Phil Neal", B: "Kenny Dalglish", C: "Terry McDermott" },
-    correctOption: "C",
-    type: "multiple-choice"
+    "id": 29,
+    "roundId": "general-knowledge",
+    "round": "General Knowledge",
+    "question": "Which number is spelled using letters that appear in alphabetical order?",
+    "options": {
+      "A": "Eight",
+      "B": "Fifty",
+      "C": "Forty",
+      "D": "Ninety"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice"
   },
   {
-    id: 33,
-    round: "Liverpool FC, Proper Reds Only",
-    question: "Which player scored the only goal when Liverpool beat Real Madrid in the 1981 European Cup final?",
-    options: { A: "Kenny Dalglish", B: "Alan Kennedy", C: "Ian Rush" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 30,
+    "roundId": "general-knowledge",
+    "round": "General Knowledge",
+    "question": "What is the typographical name for the dot above a lowercase \"i\" or \"j\"?",
+    "options": {
+      "A": "Glyph",
+      "B": "Tittle",
+      "C": "Serif",
+      "D": "Jot"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 34,
-    round: "Liverpool FC, Proper Reds Only",
-    question: "Which club did Liverpool sign Ian Rush from in 1980?",
-    options: { A: "Chester City", B: "Wrexham", C: "Tranmere Rovers" },
-    correctOption: "A",
-    type: "multiple-choice"
+    "id": 31,
+    "roundId": "merseyside-football",
+    "round": "Merseyside Football",
+    "question": "Liverpool signed Ian Rush from which club in 1980?",
+    "options": {
+      "A": "Wrexham",
+      "B": "Chester City",
+      "C": "Tranmere Rovers",
+      "D": "Crewe Alexandra"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 35,
-    round: "Liverpool FC, Proper Reds Only",
-    question: "Who holds the record for the most competitive appearances for Liverpool?",
-    options: { A: "Steven Gerrard", B: "Jamie Carragher", C: "Ian Callaghan" },
-    correctOption: "C",
-    type: "multiple-choice"
+    "id": 32,
+    "roundId": "merseyside-football",
+    "round": "Merseyside Football",
+    "question": "Who captained Liverpool to their first European Cup victory in 1977?",
+    "options": {
+      "A": "Phil Thompson",
+      "B": "Tommy Smith",
+      "C": "Emlyn Hughes",
+      "D": "Ian Callaghan"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice"
   },
   {
-    id: 36,
-    round: "Liverpool FC, Proper Reds Only",
-    question: "Which Liverpool manager became the first manager to win the European Cup three times?",
-    options: { A: "Bill Shankly", B: "Bob Paisley", C: "Joe Fagan" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 33,
+    "roundId": "merseyside-football",
+    "round": "Merseyside Football",
+    "question": "Who scored the only goal when Liverpool defeated Club Brugge in the 1978 European Cup final?",
+    "options": {
+      "A": "Graeme Souness",
+      "B": "Kenny Dalglish",
+      "C": "Terry McDermott",
+      "D": "David Fairclough"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 37,
-    round: "Liverpool FC, Proper Reds Only",
-    question: "Who captained Liverpool in the 1984 European Cup final against Roma?",
-    options: { A: "Kenny Dalglish", B: "Phil Neal", C: "Graeme Souness" },
-    correctOption: "C",
-    type: "multiple-choice"
+    "id": 34,
+    "roundId": "merseyside-football",
+    "round": "Merseyside Football",
+    "question": "Which player holds Liverpool's record for the most first-team appearances?",
+    "options": {
+      "A": "Jamie Carragher",
+      "B": "Ian Callaghan",
+      "C": "Steven Gerrard",
+      "D": "Billy Liddell"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 38,
-    round: "Liverpool FC, Proper Reds Only",
-    question: "Which Liverpool player became the first from the club to win the Ballon d'Or?",
-    options: { A: "Michael Owen", B: "Steven Gerrard", C: "Robbie Fowler" },
-    correctOption: "A",
-    type: "multiple-choice"
+    "id": 35,
+    "roundId": "merseyside-football",
+    "round": "Merseyside Football",
+    "question": "Who scored Liverpool's winning goal against Real Madrid in the 1981 European Cup final?",
+    "options": {
+      "A": "Alan Kennedy",
+      "B": "Phil Neal",
+      "C": "Ray Kennedy",
+      "D": "Sammy Lee"
+    },
+    "correctOption": "A",
+    "type": "multiple-choice"
   },
   {
-    id: 39,
-    round: "Liverpool FC, Proper Reds Only",
-    question: "Liverpool completed the League and FA Cup double in 1986. Who scored twice in the FA Cup final against Everton?",
-    options: { A: "Kenny Dalglish", B: "Ian Rush", C: "John Wark" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 36,
+    "roundId": "merseyside-football",
+    "round": "Merseyside Football",
+    "question": "Which Everton legend scored a record 60 league goals during the 1927-28 season?",
+    "options": {
+      "A": "Tommy Lawton",
+      "B": "Dixie Dean",
+      "C": "Alex Young",
+      "D": "Bob Latchford"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 40,
-    round: "Liverpool FC, Proper Reds Only",
-    question: "Which Liverpool goalkeeper famously used the 'spaghetti legs' routine during the penalty shootout in the 1984 European Cup final?",
-    options: { A: "Ray Clemence", B: "Jerzy Dudek", C: "Bruce Grobbelaar" },
-    correctOption: "C",
-    type: "multiple-choice"
-  },
-
-  // ROUND 5: Screen, Stage & Culture (10 questions)
-  {
-    id: 41,
-    round: "Screen, Stage & Culture",
-    question: "Which actor played Del Boy in Only Fools and Horses?",
-    options: { A: "Nicholas Lyndhurst", B: "David Jason", C: "John Sullivan" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 37,
+    "roundId": "merseyside-football",
+    "round": "Merseyside Football",
+    "question": "Before moving to Goodison Park in 1892, at which ground did Everton play?",
+    "options": {
+      "A": "Anfield",
+      "B": "Prenton Park",
+      "C": "Stanley Park",
+      "D": "Walton Hall Park"
+    },
+    "correctOption": "A",
+    "type": "multiple-choice"
   },
   {
-    id: 42,
-    round: "Screen, Stage & Culture",
-    question: "What was the name of the pub regularly visited by the characters in The Royle Family?",
-    options: { A: "The Feathers", B: "The Rovers Return", C: "The Queen Vic" },
-    correctOption: "A",
-    type: "multiple-choice"
+    "id": 38,
+    "roundId": "merseyside-football",
+    "round": "Merseyside Football",
+    "question": "Everton defeated which club in the 1985 European Cup Winners' Cup final?",
+    "options": {
+      "A": "Bayern Munich",
+      "B": "Anderlecht",
+      "C": "Rapid Vienna",
+      "D": "Sporting Lisbon"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice"
   },
   {
-    id: 43,
-    round: "Screen, Stage & Culture",
-    question: "Which actor played Alf Garnett in Till Death Us Do Part?",
-    options: { A: "Tom Courtenay", B: "Warren Mitchell", C: "Albert Finney" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 39,
+    "roundId": "merseyside-football",
+    "round": "Merseyside Football",
+    "question": "Which player holds Everton's record for the most first-team appearances?",
+    "options": {
+      "A": "Brian Labone",
+      "B": "Kevin Ratcliffe",
+      "C": "Howard Kendall",
+      "D": "Neville Southall"
+    },
+    "correctOption": "D",
+    "type": "multiple-choice"
   },
   {
-    id: 44,
-    round: "Screen, Stage & Culture",
-    question: "Which long-running ITV soap first aired in December 1960?",
-    options: { A: "Emmerdale Farm", B: "Coronation Street", C: "Crossroads" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 40,
+    "roundId": "merseyside-football",
+    "round": "Merseyside Football",
+    "question": "In which season did Everton most recently win the English league championship?",
+    "options": {
+      "A": "1984-85",
+      "B": "1985-86",
+      "C": "1986-87",
+      "D": "1987-88"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice"
   },
   {
-    id: 45,
-    round: "Screen, Stage & Culture",
-    question: "Who played the title character in the original 1969 film The Italian Job?",
-    options: { A: "Noël Coward", B: "Michael Caine", C: "Tommy Steele" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 41,
+    "roundId": "food-and-drink",
+    "round": "Food and Drink",
+    "question": "What is the main ingredient in traditional hummus?",
+    "options": {
+      "A": "Lentils",
+      "B": "Chickpeas",
+      "C": "Butter beans",
+      "D": "Split peas"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 46,
-    round: "Screen, Stage & Culture",
-    question: "Which comedian created and starred as Alan Partridge?",
-    options: { A: "Steve Coogan", B: "Chris Morris", C: "Ricky Gervais" },
-    correctOption: "A",
-    type: "multiple-choice"
+    "id": 42,
+    "roundId": "food-and-drink",
+    "round": "Food and Drink",
+    "question": "Creme de cassis is made using which fruit?",
+    "options": {
+      "A": "Blackcurrants",
+      "B": "Cherries",
+      "C": "Blackberries",
+      "D": "Plums"
+    },
+    "correctOption": "A",
+    "type": "multiple-choice"
   },
   {
-    id: 47,
-    round: "Screen, Stage & Culture",
-    question: "What was the name of the fictional holiday camp in the sitcom Hi-de-Hi!?",
-    options: { A: "Butlin's", B: "Maplins", C: "Pontin's" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 43,
+    "roundId": "food-and-drink",
+    "round": "Food and Drink",
+    "question": "Pecorino cheese is traditionally made using the milk of which animal?",
+    "options": {
+      "A": "Sheep",
+      "B": "Goat",
+      "C": "Cow",
+      "D": "Buffalo"
+    },
+    "correctOption": "A",
+    "type": "multiple-choice"
   },
   {
-    id: 48,
-    round: "Screen, Stage & Culture",
-    question: "Which actor played Inspector Morse in the original television series?",
-    options: { A: "Alec Guinness", B: "John Thaw", C: "Alan Bates" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 44,
+    "roundId": "food-and-drink",
+    "round": "Food and Drink",
+    "question": "Which type of pastry is used to make profiteroles?",
+    "options": {
+      "A": "Puff pastry",
+      "B": "Shortcrust pastry",
+      "C": "Filo pastry",
+      "D": "Choux pastry"
+    },
+    "correctOption": "D",
+    "type": "multiple-choice"
   },
   {
-    id: 49,
-    round: "Screen, Stage & Culture",
-    question: "Which Liverpool-born comedian hosted Blind Date for nearly two decades?",
-    options: { A: "Cilla Black", B: "Ken Dodd", C: "Les Dawson" },
-    correctOption: "A",
-    type: "multiple-choice"
+    "id": 45,
+    "roundId": "food-and-drink",
+    "round": "Food and Drink",
+    "question": "In Liverpool cuisine, \"blind scouse\" is a version of scouse made without which ingredient?",
+    "options": {
+      "A": "Potatoes",
+      "B": "Onions",
+      "C": "Meat",
+      "D": "Gravy"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice"
   },
   {
-    id: 50,
-    round: "Screen, Stage & Culture",
-    question: "Which British comedy duo were responsible for the catchphrase 'Bring me sunshine'?",
-    options: { A: "The Two Ronnies", B: "Fry and Laurie", C: "Morecambe and Wise" },
-    correctOption: "C",
-    type: "multiple-choice"
-  },
-
-  // ROUND 6: The Ray & Marie Files (10 questions)
-  {
-    id: 51,
-    round: "The Ray & Marie Files",
-    question: "In what year was Ray born?",
-    options: { A: "1946", B: "1948", C: "1950" },
-    correctOption: "A",
-    type: "multiple-choice"
+    "id": 46,
+    "roundId": "food-and-drink",
+    "round": "Food and Drink",
+    "question": "Halloumi cheese originated on which Mediterranean island?",
+    "options": {
+      "A": "Sicily",
+      "B": "Cyprus",
+      "C": "Crete",
+      "D": "Sardinia"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 52,
-    round: "The Ray & Marie Files",
-    question: "What did Ray deliver in his early days?",
-    options: { A: "Newspapers", B: "Milk", C: "Bread" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 47,
+    "roundId": "food-and-drink",
+    "round": "Food and Drink",
+    "question": "Which herb traditionally gives Bearnaise sauce its distinctive flavour?",
+    "options": {
+      "A": "Basil",
+      "B": "Sage",
+      "C": "Tarragon",
+      "D": "Rosemary"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice"
   },
   {
-    id: 53,
-    round: "The Ray & Marie Files",
-    question: "What was the door number of Ray and Marie's first flat?",
-    options: { A: "12", B: "26", C: "16" },
-    correctOption: "C",
-    type: "multiple-choice"
+    "id": 48,
+    "roundId": "food-and-drink",
+    "round": "Food and Drink",
+    "question": "A traditional Negroni contains gin, sweet vermouth and which other ingredient?",
+    "options": {
+      "A": "Aperol",
+      "B": "Amaretto",
+      "C": "Campari",
+      "D": "Angostura bitters"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice"
   },
   {
-    id: 54,
-    round: "The Ray & Marie Files",
-    question: "Where did Ray first meet Marie?",
-    options: { A: "At a dance", B: "At a wedding", C: "At work" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 49,
+    "roundId": "food-and-drink",
+    "round": "Food and Drink",
+    "question": "Vanilla comes from the fruit of which type of plant?",
+    "options": {
+      "A": "Orchid",
+      "B": "Lily",
+      "C": "Cactus",
+      "D": "Fern"
+    },
+    "correctOption": "A",
+    "type": "multiple-choice"
   },
   {
-    id: 55,
-    round: "The Ray & Marie Files",
-    question: "What school did Ray go to?",
-    options: { A: "Saint Wilfred's", B: "Saint Hugh's", C: "Saint Joseph's" },
-    correctOption: "A",
-    type: "multiple-choice"
+    "id": 50,
+    "roundId": "food-and-drink",
+    "round": "Food and Drink",
+    "question": "Which herbal liqueur was originally created by Carthusian monks and is reportedly made using 130 plants and herbs?",
+    "options": {
+      "A": "Benedictine",
+      "B": "Chartreuse",
+      "C": "Jagermeister",
+      "D": "Galliano"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice"
   },
   {
-    id: 56,
-    round: "The Ray & Marie Files",
-    question: "What was Ray and Marie's wedding song?",
-    options: { A: "Twist and Shout by The Beatles", B: "I Saw Her Standing There by The Beatles", C: "Can't Buy Me Love by The Beatles" },
-    correctOption: "B",
-    points: 2,
-    type: "multiple-choice"
+    "id": 51,
+    "roundId": "its-a-puppet",
+    "round": "It's a Puppet",
+    "question": "Who is this puppet?",
+    "options": {
+      "A": "Sabrina Carpenter",
+      "B": "Taylor Swift",
+      "C": "Carrie Underwood",
+      "D": "Blake Lively"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice",
+    "image": taylorPuppet.url
   },
   {
-    id: 57,
-    round: "The Ray & Marie Files",
-    question: "What song was Number One in the month Ray and Marie got married?",
-    options: { A: "A Hard Day's Night by The Beatles", B: "Reach Out I'll Be There by The Four Tops", C: "Downtown by Petula Clark" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 52,
+    "roundId": "its-a-puppet",
+    "round": "It's a Puppet",
+    "question": "Who is this puppet?",
+    "options": {
+      "A": "Jamie Redknapp",
+      "B": "Olivier Giroud",
+      "C": "David Beckham",
+      "D": "Robbie Savage"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice",
+    "image": becksPuppet.url
   },
   {
-    id: 58,
-    round: "The Ray & Marie Files",
-    question: "Where was Ray living when he first met Marie?",
-    options: { A: "16 Upper Mann Street", B: "43 Bradley Road", C: "22 Knotty Ash Road" },
-    correctOption: "C",
-    type: "multiple-choice"
+    "id": 53,
+    "roundId": "its-a-puppet",
+    "round": "It's a Puppet",
+    "question": "Who is this puppet?",
+    "options": {
+      "A": "Gordon Ramsay",
+      "B": "James Martin",
+      "C": "Tom Kerridge",
+      "D": "Marco Pierre White"
+    },
+    "correctOption": "A",
+    "type": "multiple-choice",
+    "image": gordonPuppet.url
   },
   {
-    id: 59,
-    round: "The Ray & Marie Files",
-    question: "Who played the organ at Ray and Marie's wedding?",
-    options: { A: "Marie's old headmistress", B: "The church verger", C: "Ray's sister" },
-    correctOption: "A",
-    points: 2,
-    type: "multiple-choice"
+    "id": 54,
+    "roundId": "its-a-puppet",
+    "round": "It's a Puppet",
+    "question": "Who is this puppet?",
+    "options": {
+      "A": "Wiz Khalifa",
+      "B": "Coolio",
+      "C": "Flavor Flav",
+      "D": "Snoop Dogg"
+    },
+    "correctOption": "D",
+    "type": "multiple-choice",
+    "image": snoopPuppet.url
   },
   {
-    id: 60,
-    round: "The Ray & Marie Files",
-    question: "What was the name of the street that Marie lived on?",
-    options: { A: "Bradley Road", B: "Knotty Ash Road", C: "Upper Mann Street" },
-    correctOption: "C",
-    type: "multiple-choice"
-  },
-
-  // BONUS ROUND: Tie-Breaker
-  {
-    id: 61,
-    round: "Tie-Breaker",
-    question: "How many Easter eggs are sold in the UK each year (approximately)?",
-    options: { A: "60 million", B: "80 million", C: "100 million" },
-    correctOption: "B",
-    type: "multiple-choice"
+    "id": 55,
+    "roundId": "its-a-puppet",
+    "round": "It's a Puppet",
+    "question": "Who is this puppet?",
+    "options": {
+      "A": "Barry Manilow",
+      "B": "Elton John",
+      "C": "Liberace",
+      "D": "Rod Stewart"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice",
+    "image": eltonPuppet.url
   },
   {
-    id: 62,
-    round: "Tie-Breaker",
-    question: "The longest Wales vs England rugby match streak was how many consecutive Welsh wins?",
-    options: { A: "8", B: "10", C: "12" },
-    correctOption: "C",
-    type: "multiple-choice"
+    "id": 56,
+    "roundId": "its-a-puppet",
+    "round": "It's a Puppet",
+    "question": "Who is this puppet?",
+    "options": {
+      "A": "Kelly Clarkson",
+      "B": "Meghan Trainor",
+      "C": "Adele",
+      "D": "Paloma Faith"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice",
+    "image": "/quiz/puppets/06-adele.png"
+  },
+  {
+    "id": 57,
+    "roundId": "its-a-puppet",
+    "round": "It's a Puppet",
+    "question": "Who is this puppet?",
+    "options": {
+      "A": "Lewis Hamilton",
+      "B": "Anthony Joshua",
+      "C": "Chris Eubank Jr.",
+      "D": "Thierry Henry"
+    },
+    "correctOption": "A",
+    "type": "multiple-choice",
+    "image": "/quiz/puppets/07-lewis-hamilton.png"
+  },
+  {
+    "id": 58,
+    "roundId": "its-a-puppet",
+    "round": "It's a Puppet",
+    "question": "Who is this puppet?",
+    "options": {
+      "A": "Davina McCall",
+      "B": "Dawn O'Porter",
+      "C": "Anna Richardson",
+      "D": "Claudia Winkleman"
+    },
+    "correctOption": "D",
+    "type": "multiple-choice",
+    "image": "/quiz/puppets/08-claudia-winkleman.png"
+  },
+  {
+    "id": 59,
+    "roundId": "its-a-puppet",
+    "round": "It's a Puppet",
+    "question": "Who is this puppet?",
+    "options": {
+      "A": "Andrew Scott",
+      "B": "Cillian Murphy",
+      "C": "Jonathan Rhys Meyers",
+      "D": "Aidan Turner"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice",
+    "image": "/quiz/puppets/09-cillian-murphy.png"
+  },
+  {
+    "id": 60,
+    "roundId": "its-a-puppet",
+    "round": "It's a Puppet",
+    "question": "Who is this puppet?",
+    "options": {
+      "A": "Evander Holyfield",
+      "B": "Lennox Lewis",
+      "C": "Mike Tyson",
+      "D": "George Foreman"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice",
+    "image": "/quiz/puppets/10-mike-tyson.png"
+  },
+  {
+    "id": 61,
+    "roundId": "guess-the-lyric",
+    "round": "Guess the Lyric",
+    "question": "Which song contains this lyric?",
+    "options": {
+      "A": "Daydream Believer",
+      "B": "I'm a Believer",
+      "C": "Last Train to Clarksville"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice",
+    "clue": "“I thought love was only true in fairy tales”",
+    "artist": "The Monkees"
+  },
+  {
+    "id": 62,
+    "roundId": "guess-the-lyric",
+    "round": "Guess the Lyric",
+    "question": "Which song contains this lyric?",
+    "options": {
+      "A": "Rosanna",
+      "B": "Hold the Line",
+      "C": "Africa"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice",
+    "clue": "“I bless the rains down in Africa”",
+    "artist": "Toto"
+  },
+  {
+    "id": 63,
+    "roundId": "guess-the-lyric",
+    "round": "Guess the Lyric",
+    "question": "Which song contains this lyric?",
+    "options": {
+      "A": "Set Fire to the Rain",
+      "B": "Rolling in the Deep",
+      "C": "Rumour Has It"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice",
+    "clue": "“We could have had it all, rolling in the deep”",
+    "artist": "Adele"
+  },
+  {
+    "id": 64,
+    "roundId": "guess-the-lyric",
+    "round": "Guess the Lyric",
+    "question": "Which song contains this lyric?",
+    "options": {
+      "A": "Go Your Own Way",
+      "B": "Dreams",
+      "C": "The Chain"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice",
+    "clue": "“Thunder only happens when it's raining”",
+    "artist": "Fleetwood Mac"
+  },
+  {
+    "id": 65,
+    "roundId": "guess-the-lyric",
+    "round": "Guess the Lyric",
+    "question": "Which song contains this lyric?",
+    "options": {
+      "A": "Paradise City",
+      "B": "November Rain",
+      "C": "Sweet Child o' Mine"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice",
+    "clue": "“She's got a smile that it seems to me”",
+    "artist": "Guns N' Roses"
+  },
+  {
+    "id": 66,
+    "roundId": "guess-the-lyric",
+    "round": "Guess the Lyric",
+    "question": "Which song contains this lyric?",
+    "options": {
+      "A": "This Charming Man",
+      "B": "There Is a Light That Never Goes Out",
+      "C": "How Soon Is Now?"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice",
+    "clue": "“Take me out tonight, where there's music and there's people”",
+    "artist": "The Smiths"
+  },
+  {
+    "id": 67,
+    "roundId": "guess-the-lyric",
+    "round": "Guess the Lyric",
+    "question": "Which song contains this lyric?",
+    "options": {
+      "A": "Hotel California",
+      "B": "Life in the Fast Lane",
+      "C": "New Kid in Town"
+    },
+    "correctOption": "A",
+    "type": "multiple-choice",
+    "clue": "“Her mind is Tiffany-twisted, she got the Mercedes bends”",
+    "artist": "Eagles"
+  },
+  {
+    "id": 68,
+    "roundId": "guess-the-lyric",
+    "round": "Guess the Lyric",
+    "question": "Which song contains this lyric?",
+    "options": {
+      "A": "Rat Trap",
+      "B": "I Don't Like Mondays",
+      "C": "Someone's Looking at You"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice",
+    "clue": "“The silicon chip inside her head gets switched to overload”",
+    "artist": "The Boomtown Rats"
+  },
+  {
+    "id": 69,
+    "roundId": "guess-the-lyric",
+    "round": "Guess the Lyric",
+    "question": "Which song contains this lyric?",
+    "options": {
+      "A": "Strawberry Fields Forever",
+      "B": "Lucy in the Sky with Diamonds",
+      "C": "I Am the Walrus"
+    },
+    "correctOption": "C",
+    "type": "multiple-choice",
+    "clue": "“Sitting on a cornflake, waiting for the van to come”",
+    "artist": "The Beatles"
+  },
+  {
+    "id": 70,
+    "roundId": "guess-the-lyric",
+    "round": "Guess the Lyric",
+    "question": "Which song contains this lyric?",
+    "options": {
+      "A": "People Are Strange",
+      "B": "Riders on the Storm",
+      "C": "The End"
+    },
+    "correctOption": "B",
+    "type": "multiple-choice",
+    "clue": "“There's a killer on the road, his brain is squirming”",
+    "artist": "The Doors"
   }
 ];
 
-export const getQuestionById = (id: number): Question | undefined => {
-  return questions.find(q => q.id === id);
+export const bonusQuestion: Question = {
+  "id": 71,
+  "roundId": "bonus-family-ambush",
+  "round": "Bonus Family Ambush",
+  "question": "Which famous couple are these?",
+  "options": {
+    "A": "Richard Burton and Elizabeth Taylor",
+    "B": "Ray and Marie Shearwood",
+    "C": "Paul Newman and Joanne Woodward"
+  },
+  "correctOption": "B",
+  "type": "multiple-choice",
+  "image": "/quiz/puppets/11-ray-marie-shearwood-bonus.png",
+  "unscored": true
 };
 
-export const getTotalQuestions = (): number => {
-  return questions.length;
-};
+export const getQuestionById = (id: number): Question | undefined =>
+  id === bonusQuestion.id ? bonusQuestion : questions.find((question) => question.id === id);
 
-export const getMainQuestions = (): Question[] => {
-  return questions.filter(q => q.round !== "Tie-Breaker");
-};
-
-export const getTieBreakerQuestions = (): Question[] => {
-  return questions.filter(q => q.round === "Tie-Breaker");
-};
+export const getTotalQuestions = (): number => questions.length;
+export const getMainQuestions = (): Question[] => questions;
+export const getRoundQuestions = (roundNumber: number): Question[] =>
+  questions.slice((roundNumber - 1) * 10, roundNumber * 10);
