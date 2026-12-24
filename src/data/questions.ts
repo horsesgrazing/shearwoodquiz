@@ -3,6 +3,12 @@ import becksPuppet from '@/assets/quiz/puppets/becks.png.asset.json';
 import gordonPuppet from '@/assets/quiz/puppets/gordon.png.asset.json';
 import snoopPuppet from '@/assets/quiz/puppets/snoop.png.asset.json';
 import eltonPuppet from '@/assets/quiz/puppets/elton.png.asset.json';
+import adelePuppet from '@/assets/quiz/puppets/adele.png.asset.json';
+import lewisPuppet from '@/assets/quiz/puppets/lewisham.png.asset.json';
+import claudiaPuppet from '@/assets/quiz/puppets/claudia.png.asset.json';
+import cillianPuppet from '@/assets/quiz/puppets/cillian.png.asset.json';
+import tysonPuppet from '@/assets/quiz/puppets/tyson.png.asset.json';
+import rayAndMariePuppet from '@/assets/quiz/puppets/rayandmari.png.asset.json';
 
 export interface Question {
   id: number;
@@ -826,7 +832,7 @@ export const questions: Question[] = [
     },
     "correctOption": "C",
     "type": "multiple-choice",
-    "image": "/quiz/puppets/06-adele.png"
+    "image": adelePuppet.url
   },
   {
     "id": 57,
@@ -841,7 +847,7 @@ export const questions: Question[] = [
     },
     "correctOption": "A",
     "type": "multiple-choice",
-    "image": "/quiz/puppets/07-lewis-hamilton.png"
+    "image": lewisPuppet.url
   },
   {
     "id": 58,
@@ -856,7 +862,7 @@ export const questions: Question[] = [
     },
     "correctOption": "D",
     "type": "multiple-choice",
-    "image": "/quiz/puppets/08-claudia-winkleman.png"
+    "image": claudiaPuppet.url
   },
   {
     "id": 59,
@@ -871,7 +877,7 @@ export const questions: Question[] = [
     },
     "correctOption": "B",
     "type": "multiple-choice",
-    "image": "/quiz/puppets/09-cillian-murphy.png"
+    "image": cillianPuppet.url
   },
   {
     "id": 60,
@@ -886,7 +892,7 @@ export const questions: Question[] = [
     },
     "correctOption": "C",
     "type": "multiple-choice",
-    "image": "/quiz/puppets/10-mike-tyson.png"
+    "image": tysonPuppet.url
   },
   {
     "id": 61,
@@ -1052,7 +1058,7 @@ export const bonusQuestion: Question = {
   },
   "correctOption": "B",
   "type": "multiple-choice",
-  "image": "/quiz/puppets/11-ray-marie-shearwood-bonus.png",
+  "image": rayAndMariePuppet.url,
   "unscored": true
 };
 
